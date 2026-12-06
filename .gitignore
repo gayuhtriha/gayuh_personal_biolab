@@ -1,4 +1,4 @@
-# State/biner hidup di cabang state-lengkap.
+# State/biner hidup di cabang state-lengkap / Cloudflare VAULT_R2.
 node_modules/
 *venv*/
 __pycache__/
@@ -7,6 +7,8 @@ __pycache__/
 dist/
 dist-cvm/
 .space-build/
+cloudflare-pages/functions/_bundle/
+cloudflare-pages/functions/_wasm/
 blobs/
 *.db
 *.pdf
@@ -17,6 +19,7 @@ laporan_terbaru.json
 sync_status.json
 status_backup_github.json
 chat_context.json
+nexus_manifest.json
 raw/
 vault/
 .vault_key

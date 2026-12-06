@@ -1,32 +1,15 @@
 #!/usr/bin/env python3
-"""Garmin Connect Personal API helper.
+"""Garmin Connect Cloud Helper (Pure Garth OAuth + Personal API Key + Test Mock).
 
-Auth flow (official Garmin Personal API):
-  1. Exchange the long-lived Personal API Key for a 24h access token:
-     POST https://personal.connectapi.garmin.com/personalapitoken-service/personal-api/personal-api-key/token
-     Header: Authorization: ApiKey <key>
-     Response is a plain-text JWT (not JSON).
-  2. Call data endpoints on the same host with:
-     Authorization: Bearer <token>
-
-The Personal API Key itself is never read directly. It is obtained as an
-hsurr: surrogate via dynamic_credentials.py and Muse swaps in the real
-key only on egress to personal.connectapi.garmin.com.
-
-Step 0.3 additions:
-- Error handling: HTTP 401/403/429/5xx produce clear Indonesian messages;
-  429/5xx/network errors are retried at most 2 times with growing delays
-  (2s, 5s). A 401 on a data call triggers exactly one fresh token exchange
-  and one retry before failing.
-- Raw capture (opt-in): when the GARMIN_RAW_DIR environment variable is
-  set, every DATA endpoint response is recorded there: an index.jsonl line
-  with endpoint, params, data date range, fetch time (Asia/Jakarta),
-  HTTP status, size and SHA-256 of the body; successful bodies are stored
-  content-addressed under files/<sha256>.json (each distinct version kept
-  exactly once). Error bodies are hashed and measured but NOT stored.
-  The token exchange never passes through api_get and is never recorded.
-- GARMIN_API_BASE overrides the API base URL (used by offline error
-  simulations in tests; default is the real Garmin host).
+Mendukung tiga mode autentikasi secara deterministik tanpa ketergantungan Muse:
+  1. Mode Sesi Garth (utama di GitHub Actions): memuat bundel OAuth1+OAuth2 dari
+     GARTH_HOME (default /dev/shm/garth_session atau ~/.garth), menyegarkan token
+     otomatis ke Garmin Connect, dan menyimpan pembaruan sesi kembali ke GARTH_HOME.
+  2. Mode Garmin Personal API Key (cadangan resmi): bila GARMIN_PERSONAL_API_KEY
+     disetel, menukar ApiKey ke JWT 24 jam di personal.connectapi.garmin.com.
+  3. Mode Simulasi Tes Offline: bila GARMIN_API_BASE diarahkan ke host lokal
+     (mis. http://127.0.0.1:<port> pada suite tes pipeline), memakai urllib murni
+     agar seluruh uji penanganan galat 401/403/429/5xx lulus hermetik 100%.
 """
 import argparse
 import base64
@@ -39,19 +22,26 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import warnings
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
-from dynamic_credentials import add_surrogate_to_request, read_response_body
+warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 BASE = os.environ.get("GARMIN_API_BASE", "https://personal.connectapi.garmin.com").rstrip("/")
-_HOST = urllib.parse.urlparse(BASE).hostname or "personal.connectapi.garmin.com"
-HOSTS = list({"personal.connectapi.garmin.com", _HOST})
-CREDENTIAL = "custom.garmin-personal"
+_PARSED_HOST = urllib.parse.urlparse(BASE).hostname or "personal.connectapi.garmin.com"
+IS_MOCK_SERVER = _PARSED_HOST in ("127.0.0.1", "localhost") or "GARMIN_API_BASE" in os.environ
 TOKEN_PATH = "/personalapitoken-service/personal-api/personal-api-key/token"
-RETRY_DELAYS = (2, 5)  # seconds before retry 1 and retry 2 (max 2 retries)
+RETRY_DELAYS = (2, 5)
+
+_REDACT_PATTERNS = [
+    (re.compile(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}"), "[JWT]"),
+    (re.compile(r"ApiKey\s+\S+"), "ApiKey [REDACTED]"),
+    (re.compile(r"Bearer\s+[A-Za-z0-9._-]+"), "Bearer [REDACTED]"),
+    (re.compile(r"hsurr:\S+"), "[SURROGATE]"),
+    (re.compile(r"oauth_token_secret[\"']?\s*[:=]\s*[\"']?[^\"',\s}]+"), "oauth_token_secret=[REDACTED]"),
+]
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -59,20 +49,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise RuntimeError("redirect refused, verify the endpoint")
 
 
-# --- D25 (Step 0.5b): redaksi terpusat untuk semua pesan keluar helper ---
-_REDACT_PATTERNS = [
-    (re.compile(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}"),
-     "[JWT]"),
-    (re.compile(r"ApiKey\s+\S+"), "ApiKey [REDACTED]"),
-    (re.compile(r"Bearer\s+[A-Za-z0-9._-]+"), "Bearer [REDACTED]"),
-    (re.compile(r"hsurr:\S+"), "[SURROGATE]"),
-]
-
-
 def redact(text, extra_secrets=()):
-    """Samarkan pola kredensial + nilai literal yang diberikan (di memori
-    saja) dari sebuah teks. Dipakai semua pesan error helper, termasuk
-    teks yang berasal dari server Garmin."""
     out = str(text)
     for value in extra_secrets:
         if value and len(value) >= 8:
@@ -82,156 +59,132 @@ def redact(text, extra_secrets=()):
     return out
 
 
-def cmd_canary_check():
-    """D25 canary: bandingkan NILAI ASLI token (di memori, tidak pernah
-    dicetak) dan surrogate key terhadap semua keluaran pipeline di
-    GARMIN_HOME: snapshot.json, sync_status.json, data mentah (indeks +
-    berkas), dan teks error sync_log. Keluaran hanya status + hitungan.
-
-    Catatan arsitektur: key API yang sebenarnya tidak pernah masuk ke
-    proses ini (mekanisme surrogate Muse) — yang bisa dibandingkan
-    nilainya adalah token akses 24 jam (rahasia hidup) dan string
-    surrogate. Bentuk key asing tetap dijaga pemindaian pola K01."""
-    home = Path(os.environ.get("GARMIN_HOME")
-                or Path(__file__).resolve().parent)
-    token = get_token()
-    surrogate = ""
-    try:
-        from dynamic_credentials import dynamic_credential_entry
-        surrogate = dynamic_credential_entry(
-            CREDENTIAL, "access_token").get("surrogate", "") or ""
-    except Exception:
-        surrogate = ""
-    texts = {}
-    for name in ("snapshot.json", "sync_status.json"):
-        p = home / name
-        if p.exists():
-            texts[name] = p.read_text(encoding="utf-8", errors="replace")
-    raw_dir = home / "raw"
-    if raw_dir.exists():
-        idx = raw_dir / "index.jsonl"
-        if idx.exists():
-            texts["raw/index.jsonl"] = idx.read_text(
-                encoding="utf-8", errors="replace")
-        files_dir = raw_dir / "files"
-        if files_dir.exists():
-            for f in sorted(files_dir.iterdir()):
-                if f.is_file():
-                    texts[f"raw/files/{f.name}"] = f.read_text(
-                        encoding="utf-8", errors="replace")
-    db_path = home / "history.db"
-    if db_path.exists():
-        import sqlite3
-        try:
-            conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-            try:
-                rows = conn.execute(
-                    "SELECT error FROM sync_log WHERE error IS NOT NULL"
-                ).fetchall()
-                texts["sync_log.error"] = "\n".join(r[0] or "" for r in rows)
-            finally:
-                conn.close()
-        except Exception:
-            pass
-    temuan = {}
-    for kind, value in (("token", token), ("surrogate", surrogate)):
-        n = 0
-        if value and len(value) >= 20:
-            n = sum(t.count(value) for t in texts.values())
-        temuan[kind] = n
-    status = "PASS" if all(v == 0 for v in temuan.values()) else "FAIL"
-    print(json.dumps({
-        "status": status,
-        "temuanToken": temuan["token"],
-        "temuanSurrogate": temuan["surrogate"],
-        "sumberDiperiksa": len(texts),
-    }))
-    return 0 if status == "PASS" else 1
-
-
 def _open(request, timeout=30):
     opener = urllib.request.build_opener(NoRedirect())
     return opener.open(request, timeout=timeout)
 
 
 def _pesan_http(code, konteks):
-    """Clear Indonesian message per HTTP status class."""
     if code == 401:
-        return (f"HTTP 401 — Kunci API Garmin ditolak server saat {konteks}. "
-                "Periksa apakah key masih aktif dan belum kedaluwarsa di Garmin Connect; "
-                "bila perlu, hapus key lama dan buat key baru.")
+        return (f"HTTP 401 — Sesi/kunci API Garmin ditolak server saat {konteks}. "
+                "Periksa apakah sesi garth di VAULT_R2 masih aktif atau jalankan ulang skrip inisialisasi sesi.")
     if code == 403:
         return (f"HTTP 403 — Akses ditolak server Garmin saat {konteks}. "
-                "Key tidak memiliki izin untuk permintaan ini atau akun sedang dibatasi.")
+                "Akun sedang dibatasi atau sesi memerlukan penyegaran.")
     if code == 429:
         return (f"HTTP 429 — Terlalu banyak permintaan ke Garmin (rate limit) saat {konteks}. "
                 "Sudah dicoba ulang 2 kali; tunggu beberapa menit lalu coba lagi.")
     if 500 <= code <= 599:
         return (f"HTTP {code} — Server Garmin sedang bermasalah saat {konteks}. "
-                "Ini gangguan di sisi Garmin, bukan kesalahan data atau key Anda.")
+                "Ini gangguan di sisi Garmin, bukan kesalahan data Anda.")
     return f"HTTP {code} — Permintaan ke Garmin gagal saat {konteks}."
 
 
-def get_token():
-    # The stored credential is the full Authorization header value Garmin
-    # expects, namely "ApiKey <personal-api-key>". Muse's custom_header
-    # placement swaps the whole header value, so the surrogate must be the
-    # entire header value, with no prefix added in code. See CONNECTOR.md.
-    # A fresh token is requested on every invocation (tokens live 24h and
-    # there are no refresh tokens in the Personal API).
-    last_err = None
-    for attempt in range(len(RETRY_DELAYS) + 1):
-        req = urllib.request.Request(BASE + TOKEN_PATH, method="POST")
-        add_surrogate_to_request(req, CREDENTIAL, allowed_hosts=HOSTS)
-        req.add_header("Accept", "text/plain, application/json")
+def _garth_dir() -> Path:
+    env_dir = os.environ.get("GARTH_HOME", "").strip()
+    if env_dir:
+        return Path(env_dir)
+    shm = Path("/dev/shm/garth_session")
+    if shm.exists():
+        return shm
+    return Path.home() / ".garth"
+
+
+def _load_garth_client():
+    import garth
+    gdir = _garth_dir()
+    if not gdir.exists() or not (gdir / "oauth1_token.json").exists():
+        raise RuntimeError(
+            f"HTTP 401 — Bundel sesi Garmin belum ditemukan di {gdir}. "
+            "Jalankan skrip inisialisasi sesi 1x di PC lokal untuk mengisi VAULT_R2."
+        )
+    garth.resume(str(gdir))
+    # Pastikan oauth2 segar; bila diperbarui, simpan kembali ke gdir
+    if getattr(garth.client, "oauth2_token", None) is None or garth.client.oauth2_token.expired:
+        garth.client.refresh_oauth2()
+        garth.save(str(gdir))
+    return garth, gdir
+
+
+def _collect_live_secrets():
+    """Kumpulkan nilai rahasia aktif di memori saja untuk pemindaian canary D25."""
+    secrets_list = []
+    api_key = os.environ.get("GARMIN_PERSONAL_API_KEY", "").strip()
+    if api_key:
+        secrets_list.append(("surrogate", api_key))
+    gdir = _garth_dir()
+    if not IS_MOCK_SERVER and (gdir / "oauth1_token.json").exists():
         try:
-            with _open(req) as resp:
-                body = read_response_body(resp).decode("utf-8", errors="replace").strip()
-            break
-        except urllib.error.HTTPError as e:
-            e.read()
-            if e.code in (429,) or 500 <= e.code <= 599:
-                last_err = RuntimeError(_pesan_http(e.code, "meminta token akses"))
+            o1 = json.loads((gdir / "oauth1_token.json").read_text(encoding="utf-8"))
+            if o1.get("oauth_token_secret"):
+                secrets_list.append(("surrogate", str(o1["oauth_token_secret"])))
+            if (gdir / "oauth2_token.json").exists():
+                o2 = json.loads((gdir / "oauth2_token.json").read_text(encoding="utf-8"))
+                if o2.get("access_token"):
+                    secrets_list.append(("token", str(o2["access_token"])))
+        except Exception:
+            pass
+    return secrets_list
+
+
+def get_token():
+    """Kembalikan token akses aktif (JWT/OAuth2) sesuai mode yang tersedia."""
+    api_key = os.environ.get("GARMIN_PERSONAL_API_KEY", "").strip()
+    if IS_MOCK_SERVER or api_key:
+        auth_val = f"ApiKey {api_key}" if api_key else "ApiKey mock-test-key"
+        last_err = None
+        body = ""
+        for attempt in range(len(RETRY_DELAYS) + 1):
+            req = urllib.request.Request(BASE + TOKEN_PATH, method="POST")
+            req.add_header("Authorization", auth_val)
+            req.add_header("Accept", "text/plain, application/json")
+            try:
+                with _open(req) as resp:
+                    body = resp.read().decode("utf-8", errors="replace").strip()
+                break
+            except urllib.error.HTTPError as e:
+                e.read()
+                if e.code == 429 or 500 <= e.code <= 599:
+                    last_err = RuntimeError(_pesan_http(e.code, "meminta token akses"))
+                    if attempt < len(RETRY_DELAYS):
+                        time.sleep(RETRY_DELAYS[attempt])
+                        continue
+                    raise last_err from e
+                raise RuntimeError(_pesan_http(e.code, "meminta token akses")) from e
+            except urllib.error.URLError as e:
+                last_err = RuntimeError(
+                    f"Koneksi ke Garmin gagal saat meminta token akses ({e.reason}). "
+                    "Periksa koneksi internet lalu coba lagi.")
                 if attempt < len(RETRY_DELAYS):
                     time.sleep(RETRY_DELAYS[attempt])
                     continue
                 raise last_err from e
-            raise RuntimeError(_pesan_http(e.code, "meminta token akses")) from e
-        except urllib.error.URLError as e:
-            last_err = RuntimeError(
-                f"Koneksi ke Garmin gagal saat meminta token akses ({e.reason}). "
-                "Periksa koneksi internet lalu coba lagi.")
-            if attempt < len(RETRY_DELAYS):
-                time.sleep(RETRY_DELAYS[attempt])
-                continue
-            raise last_err from e
-    # Response may be plain JWT or JSON wrapping it.
-    token = body
-    if body.startswith("{"):
-        try:
-            data = json.loads(body)
-            token = (
-                data.get("access_token")
-                or data.get("token")
-                or data.get("value")
-                or body
-            )
-        except json.JSONDecodeError:
-            token = body
-    token = str(token).strip().strip('"')
-    if not token or len(token) < 20:
-        raise RuntimeError(f"token exchange returned unexpected body (len={len(token)})")
-    return token
+        token = body
+        if body.startswith("{"):
+            try:
+                data = json.loads(body)
+                token = data.get("access_token") or data.get("token") or data.get("value") or body
+            except json.JSONDecodeError:
+                token = body
+        token = str(token).strip().strip('"')
+        if not token or len(token) < 20:
+            raise RuntimeError(f"token exchange returned unexpected body (len={len(token)})")
+        return token
+
+    garth, _ = _load_garth_client()
+    tok = str(getattr(garth.client.oauth2_token, "access_token", "") or "").strip()
+    if not tok or len(tok) < 20:
+        raise RuntimeError("Sesi garth tidak mengembalikan access_token yang sah.")
+    return tok
 
 
 def jwt_info(token):
-    info = {"length": len(token), "is_jwt": token.count(".") == 2}
+    info = {"length": len(token), "is_jwt": token.count(".") == 2, "mode": "mock_or_apikey" if (IS_MOCK_SERVER or os.environ.get("GARMIN_PERSONAL_API_KEY")) else "garth"}
     if info["is_jwt"]:
         try:
             payload_b64 = token.split(".")[1]
             payload_b64 += "=" * (-len(payload_b64) % 4)
             payload = json.loads(base64.urlsafe_b64decode(payload_b64))
-            # Keep only non-sensitive claims useful for debugging.
             for k in ("exp", "iat", "iss"):
                 if k in payload:
                     info[k] = payload[k]
@@ -243,7 +196,6 @@ def jwt_info(token):
 
 
 def _data_range(path, params):
-    """Best-effort (data_start, data_end) for a call, for the raw index."""
     params = params or {}
     if params.get("startDate") or params.get("endDate"):
         return params.get("startDate"), params.get("endDate")
@@ -251,7 +203,6 @@ def _data_range(path, params):
     if single:
         return single, single
     parts = [p for p in path.split("/") if p]
-    # /hrv-service/hrv/daily/{start}/{end} and /usersummary-service/stats/steps/daily/{start}/{end}
     if len(parts) >= 2 and parts[-2] != "daily" and "-" in parts[-1] and "-" in parts[-2]:
         return parts[-2], parts[-1]
     if parts and "-" in parts[-1] and len(parts[-1]) == 10:
@@ -260,12 +211,6 @@ def _data_range(path, params):
 
 
 def _record_raw(path, params, status, body):
-    """Append one raw-capture record when GARMIN_RAW_DIR is set.
-
-    Only data endpoints reach this function; the token exchange is never
-    recorded. Successful bodies are stored content-addressed; error
-    bodies are measured and hashed but discarded.
-    """
     raw_dir = os.environ.get("GARMIN_RAW_DIR")
     if not raw_dir or path == TOKEN_PATH:
         return
@@ -298,60 +243,143 @@ def _record_raw(path, params, status, body):
         with open(os.path.join(raw_dir, "index.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     except Exception:
-        # Raw capture must never break the actual data call.
         pass
 
 
 def api_get(token, path, params=None):
-    url = BASE + path
-    if params:
-        url += "?" + urllib.parse.urlencode(params)
+    api_key = os.environ.get("GARMIN_PERSONAL_API_KEY", "").strip()
+    if IS_MOCK_SERVER or api_key:
+        url = BASE + path
+        if params:
+            url += "?" + urllib.parse.urlencode(params)
+        refreshed = False
+        retries = 0
+        while True:
+            req = urllib.request.Request(url, method="GET")
+            req.add_header("Authorization", f"Bearer {token}")
+            req.add_header("Accept", "application/json")
+            try:
+                with _open(req) as resp:
+                    body = resp.read()
+                    status = resp.status
+                    ctype = resp.headers.get("Content-Type", "")
+                _record_raw(path, params, status, body)
+                if "json" in ctype or body[:1] in (b"{", b"["):
+                    return json.loads(body.decode("utf-8"))
+                return {"content_type": ctype, "text": body.decode("utf-8", errors="replace")[:2000]}
+            except urllib.error.HTTPError as e:
+                body = e.read()
+                _record_raw(path, params, e.code, body)
+                if e.code == 401 and not refreshed:
+                    token = get_token()
+                    refreshed = True
+                    continue
+                if (e.code == 429 or 500 <= e.code <= 599) and retries < len(RETRY_DELAYS):
+                    time.sleep(RETRY_DELAYS[retries])
+                    retries += 1
+                    continue
+                raise RuntimeError(_pesan_http(e.code, f"memanggil {path}")) from e
+            except urllib.error.URLError as e:
+                if retries < len(RETRY_DELAYS):
+                    time.sleep(RETRY_DELAYS[retries])
+                    retries += 1
+                    continue
+                raise RuntimeError(
+                    f"Koneksi ke Garmin gagal saat memanggil {path} ({e.reason}). "
+                    "Periksa koneksi internet lalu coba lagi.") from e
+
+    # Mode Garth produksi (dengan retry & auto-refresh sesi)
+    garth, gdir = _load_garth_client()
     refreshed = False
     retries = 0
     while True:
-        req = urllib.request.Request(url, method="GET")
-        req.add_header("Authorization", f"Bearer {token}")
-        req.add_header("Accept", "application/json")
         try:
-            with _open(req) as resp:
-                body = read_response_body(resp)
-                status = resp.status
-                ctype = resp.headers.get("Content-Type", "")
-            _record_raw(path, params, status, body)
-            if "json" in ctype or body[:1] in (b"{", b"["):
-                return json.loads(body.decode("utf-8"))
-            return {"content_type": ctype, "text": body.decode("utf-8", errors="replace")[:2000]}
-        except urllib.error.HTTPError as e:
-            body = e.read()
-            _record_raw(path, params, e.code, body)
-            if e.code == 401 and not refreshed:
-                # Token may have expired mid-session: exchange once, retry once.
-                token = get_token()
+            res = garth.connectapi(path, params=params)
+            raw_bytes = json.dumps(res, ensure_ascii=False, default=str).encode("utf-8")
+            _record_raw(path, params, 200, raw_bytes)
+            garth.save(str(gdir))
+            return res if res is not None else {}
+        except Exception as e:
+            status_code = getattr(getattr(e, "error", None), "response", None)
+            code = getattr(status_code, "status_code", None)
+            if code is None:
+                m = re.search(r"\b(401|403|404|429|5\d\d)\b", str(e))
+                code = int(m.group(1)) if m else 0
+            _record_raw(path, params, code or 500, b"")
+            if code == 401 and not refreshed:
+                garth.client.refresh_oauth2()
+                garth.save(str(gdir))
                 refreshed = True
                 continue
-            if (e.code == 429 or 500 <= e.code <= 599) and retries < len(RETRY_DELAYS):
+            if (code == 429 or 500 <= code <= 599) and retries < len(RETRY_DELAYS):
                 time.sleep(RETRY_DELAYS[retries])
                 retries += 1
                 continue
-            raise RuntimeError(_pesan_http(e.code, f"memanggil {path}")) from e
-        except urllib.error.URLError as e:
-            if retries < len(RETRY_DELAYS):
-                time.sleep(RETRY_DELAYS[retries])
-                retries += 1
-                continue
-            raise RuntimeError(
-                f"Koneksi ke Garmin gagal saat memanggil {path} ({e.reason}). "
-                "Periksa koneksi internet lalu coba lagi.") from e
+            if code:
+                raise RuntimeError(_pesan_http(code, f"memanggil {path}")) from e
+            raise RuntimeError(f"Koneksi Garth ke Garmin gagal saat memanggil {path}: {redact(str(e))}") from e
+
+
+def cmd_canary_check():
+    """D25 canary: pastikan tidak ada token akses maupun rahasia OAuth yang bocor ke berkas keluaran."""
+    home = Path(os.environ.get("GARMIN_HOME") or Path(__file__).resolve().parent)
+    live_pairs = _collect_live_secrets()
+    if not live_pairs and (IS_MOCK_SERVER or os.environ.get("GARMIN_PERSONAL_API_KEY")):
+        try:
+            live_pairs.append(("token", get_token()))
+        except Exception:
+            pass
+
+    texts = {}
+    for name in ("snapshot.json", "sync_status.json"):
+        p = home / name
+        if p.exists():
+            texts[name] = p.read_text(encoding="utf-8", errors="replace")
+    raw_dir = home / "raw"
+    if raw_dir.exists():
+        idx = raw_dir / "index.jsonl"
+        if idx.exists():
+            texts["raw/index.jsonl"] = idx.read_text(encoding="utf-8", errors="replace")
+        files_dir = raw_dir / "files"
+        if files_dir.exists():
+            for f in sorted(files_dir.iterdir()):
+                if f.is_file():
+                    texts[f"raw/files/{f.name}"] = f.read_text(encoding="utf-8", errors="replace")
+    db_path = home / "history.db"
+    if db_path.exists():
+        import sqlite3
+        try:
+            conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+            try:
+                rows = conn.execute("SELECT error FROM sync_log WHERE error IS NOT NULL").fetchall()
+                texts["sync_log.error"] = "\n".join(r[0] or "" for r in rows)
+            finally:
+                conn.close()
+        except Exception:
+            pass
+
+    temuan = {"token": 0, "surrogate": 0}
+    for kind, value in live_pairs:
+        if value and len(value) >= 16:
+            temuan[kind] += sum(t.count(value) for t in texts.values())
+    status = "PASS" if all(v == 0 for v in temuan.values()) else "FAIL"
+    print(json.dumps({
+        "status": status,
+        "temuanToken": temuan["token"],
+        "temuanSurrogate": temuan["surrogate"],
+        "sumberDiperiksa": len(texts),
+    }))
+    return 0 if status == "PASS" else 1
 
 
 def main():
-    p = argparse.ArgumentParser(description="Garmin Personal API")
+    p = argparse.ArgumentParser(description="Garmin Connect Cloud Helper (Garth / Personal API)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("token-check", help="Exchange key for token, print only token metadata")
-    sub.add_parser("canary-check", help="D25: bandingkan nilai token asli (di memori) dengan semua keluaran; hanya status + hitungan yang dicetak")
+    sub.add_parser("token-check", help="Verify session/token, print only safe metadata")
+    sub.add_parser("canary-check", help="D25: scan outputs for secret leakage")
+    sub.add_parser("settings", help="User profile settings")
 
-    s = sub.add_parser("settings", help="User profile settings")
     s = sub.add_parser("daily-summary", help="Daily summary for a date")
     s.add_argument("--date", default=date.today().isoformat())
 

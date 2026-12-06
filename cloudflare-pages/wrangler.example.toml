@@ -1,0 +1,14 @@
+name = "gayuh-biolab"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "dist"
+
+[[r2_buckets]]
+binding = "VAULT_R2"
+bucket_name = "tricore-nexus-vault"
+
+[[kv_namespaces]]
+binding = "NEXUS_KV"
+id = "c7aac4db7ab2463b87954d9d9c40dbb8"
+
+[ai]
+binding = "AI"

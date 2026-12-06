@@ -20,7 +20,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 JKT = ZoneInfo("Asia/Jakarta")
 HERE = Path(__file__).resolve().parent
-SPACE = Path.home() / "workspace" / "ts-spaces" / "gayuh-biolab-graph"
+SPACE = Path(os.environ.get("BIOLAB_SPACE_DIR") or (Path.home() / "workspace" / "ts-spaces" / "gayuh-biolab-graph"))
 MIRROR_BAWAAN = Path.home() / "workspace" / "github_mirror_biolab"
 REMOTE_PRODUKSI = "https://github.com/gayuhtriha/gayuh_personal_biolab.git"
 CFG_DIR = Path.home() / ".config" / "biolab_github"

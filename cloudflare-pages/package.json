@@ -1,0 +1,29 @@
+{
+  "name": "gayuh-biolab-cloudflare-pages",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "deploy": "wrangler pages deploy dist --project-name gayuh-biolab"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.1.0",
+    "@fontsource/barlow-condensed": "^5.1.0",
+    "@tanstack/react-query": "5.66.0",
+    "drizzle-orm": "0.45.2",
+    "lucide-react": "^0.475.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "recharts": "2.15.1",
+    "sql.js": "^1.12.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "@tailwindcss/cli": "4.1.13",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "4.1.13",
+    "tailwindcss-safe-area": "1.3.0",
+    "wrangler": "3.114.17"
+  }
+}
