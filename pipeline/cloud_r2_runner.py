@@ -393,6 +393,8 @@ def main():
             env["GARTH_HOME"] = str(sess_dir)
             env.setdefault("GARMIN_STAT_VENV_PYTHON", sys.executable)
             env.setdefault("GARMIN_REPORT_VENV_PYTHON", sys.executable)
+            if (HERE / "deploy_tools.py").exists() and (HERE / "config.json").exists():
+                subprocess.run([sys.executable, str(HERE / "deploy_tools.py"), "write-manifest"], cwd=str(HERE), env=env, check=True)
             cmd = [sys.executable, str(HERE / "sync.py"), "--trigger", args.trigger]
             if args.days and args.days > 0:
                 cmd += ["--days", str(args.days)]
