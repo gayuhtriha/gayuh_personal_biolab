@@ -128,7 +128,7 @@ def setup_shm_session(s3, bucket: str, vault_key_str: str):
 
 
 def save_refreshed_session_to_r2(s3, bucket: str, vk_path: Path, sess_dir: Path):
-    if not sess_dir.exists() or not (sess_dir / "oauth1_token.json").exists():
+    if not sess_dir.exists() or not ((sess_dir / "garmin_tokens.json").exists() or (sess_dir / "oauth1_token.json").exists()):
         return
     shm_base = vk_path.parent
     tgz_path = shm_base / f"gsess_out_{os.getpid()}.tar.gz"

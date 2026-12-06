@@ -1,31 +1,116 @@
 #!/usr/bin/env python3
-"""login_garmin.py — Panduan Interaktif 1x Login Garmin Connect dari Laptop Rumah.
+"""sambung_garmin.py — Versi 3.0 Anti-429 (garminconnect 0.3.21+ DI OAuth2 + curl_cffi + Browser Fallback).
 
-100% Pure Python (tanpa memanggil subprocess git/openssl eksternal sehingga bebas dari
-masalah izin folder Temp / exit status 128 di Windows 11 & Python 3.14):
-1. Membaca .vault_key langsung dari berkas biolab_git_penuh.bundle di memori lewat zlib.
-2. Login 1x ke Garmin Connect dari IP rumah Anda.
-3. Mengenkripsi sesi OAuth Garmin (AES-256-CBC PBKDF2 10.000 iterasi, format Salted__).
-4. Mengunggah ke Cloudflare VAULT_R2 & memicu sinkronisasi otomatis pertama di GitHub Actions.
+Mengatasi pemblokiran HTTP 429 pada pustaka garth lama (GCM_ANDROID_DARK) yang telah dipensiunkan Maret 2026:
+1. Otomatis memasang/memperbarui garminconnect>=0.3.21, curl_cffi, ua-generator, dan cryptography.
+2. Menjalankan 5 lapis strategi login anti-429 (iOS TLS Safari impersonation + SSO Embed Widget + Portal).
+3. Jika akun masih terkena rate-limit 429 sementara dari percobaan lama, otomatis membuka jalur Login Browser
+   Resmi (Chrome/Edge) dan membaca tiket ST-...-cas langsung dari Clipboard Windows cukup dengan tekan Enter.
+4. Mengenkripsi garmin_tokens.json (AES-256-CBC PBKDF2 10.000 iterasi) ke Cloudflare VAULT_R2 & memicu GitHub Actions.
 """
 import getpass
 import hashlib
+import importlib
 import io
 import json
 import os
+import re
+import site
 import struct
+import subprocess
+import sys
 import tarfile
 import tempfile
 import urllib.request
 import warnings
+import webbrowser
 import zlib
 from pathlib import Path
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+SSO_EMBED_LOGIN_URL = (
+    "https://sso.garmin.com/sso/embed"
+    "?id=gauth-widget&embedWidget=true"
+    "&gauthHost=https%3A%2F%2Fsso.garmin.com%2Fsso"
+    "&service=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed"
+    "&source=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed"
+    "&redirectAfterAccountLoginUrl=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed"
+    "&redirectAfterAccountCreationUrl=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed"
+)
 
 
-def encrypt_openssl_salted(plaintext: bytes, passphrase_line: str, iterations: int = 10000) -> bytes:
+def ensure_modern_garmin_deps():
+    need_install = False
+    try:
+        import curl_cffi  # noqa: F401
+        import cryptography  # noqa: F401
+        import garminconnect.client as _gc_client  # noqa: F401
+    except ImportError:
+        need_install = True
+
+    if need_install:
+        print("[*] Memasang mesin login Garmin 2026 anti-429 (garminconnect + curl_cffi)...")
+        subprocess.check_call(
+            [
+                sys.executable,
+                "-m",
+                "pip",
+                "install",
+                "--quiet",
+                "--upgrade",
+                "garminconnect>=0.3.21",
+                "curl_cffi",
+                "ua-generator",
+                "cryptography",
+            ]
+        )
+        importlib.invalidate_caches()
+        try:
+            usp = site.getusersitepackages()
+            if usp and usp not in sys.path:
+                sys.path.insert(0, usp)
+        except Exception:
+            pass
+        try:
+            for sp in site.getsitepackages():
+                if sp and sp not in sys.path:
+                    sys.path.insert(0, sp)
+        except Exception:
+            pass
+        for mod_name in list(sys.modules):
+            if mod_name == "garminconnect" or mod_name.startswith("garminconnect."):
+                del sys.modules[mod_name]
+
+
+def read_clipboard_text():
+    try:
+        import tkinter as tk
+
+        root = tk.Tk()
+        root.withdraw()
+        txt = root.clipboard_get()
+        root.destroy()
+        if txt:
+            return str(txt)
+    except Exception:
+        pass
+    if os.name == "nt":
+        try:
+            r = subprocess.run(
+                ["powershell", "-NoProfile", "-Command", "Get-Clipboard"],
+                capture_output=True,
+                text=True,
+                timeout=5,
+            )
+            if r.returncode == 0 and r.stdout:
+                return r.stdout
+        except Exception:
+            pass
+    return ""
+
+
+def encrypt_openssl_salted(plaintext, passphrase_line, iterations=10000):
     from cryptography.hazmat.primitives import padding
     from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
@@ -41,7 +126,7 @@ def encrypt_openssl_salted(plaintext: bytes, passphrase_line: str, iterations: i
     return b"Salted__" + salt + ciphertext
 
 
-def _apply_git_delta(base: bytes, delta: bytes) -> bytes:
+def _apply_git_delta(base, delta):
     idx = 0
     while delta[idx] & 0x80:
         idx += 1
@@ -87,7 +172,7 @@ def _apply_git_delta(base: bytes, delta: bytes) -> bytes:
     return bytes(out)
 
 
-def extract_vault_key_from_bundle_pure(bundle_path: Path) -> str:
+def extract_vault_key_from_bundle_pure(bundle_path):
     data = bundle_path.read_bytes()
     pack_idx = data.find(b"PACK\x00\x00\x00\x02")
     if pack_idx < 0:
@@ -197,7 +282,14 @@ def extract_vault_key_from_bundle_pure(bundle_path: Path) -> str:
     return vk_bytes.decode("utf-8").strip()
 
 
-def auto_resolve_vault_key() -> str:
+def clean_ps_path(raw_in):
+    s = raw_in.strip()
+    if s.startswith("&"):
+        s = s[1:].strip()
+    return s.strip('"').strip("'").strip()
+
+
+def auto_resolve_vault_key():
     env_vk = (os.environ.get("BIOLAB_VAULT_KEY") or "").strip()
     if env_vk:
         return env_vk
@@ -205,78 +297,145 @@ def auto_resolve_vault_key() -> str:
     home = Path.home()
     search_dirs = [
         Path.cwd(),
-        Path.cwd().parent,
         home / "Downloads",
         home / "Desktop",
+        home / "Documents",
+        home,
+        home / "gayuh_personal_biolab",
         home / "OneDrive" / "Downloads",
         home / "OneDrive" / "Desktop",
+        Path("C:/Users/LENOVO/Downloads"),
+        Path("C:/Users/LENOVO/Desktop"),
+        Path("C:/Users/LENOVO"),
+        Path("D:/Downloads"),
+        Path("D:/"),
     ]
     candidates = []
     for d in search_dirs:
-        if d.is_dir():
-            exact = d / "biolab_git_penuh.bundle"
-            if exact.is_file():
-                candidates.append(exact)
-            for b in sorted(d.glob("*biolab*bundle*")):
-                if b.is_file() and b not in candidates:
-                    candidates.append(b)
+        try:
+            if d.is_dir():
+                exact = d / "biolab_git_penuh.bundle"
+                if exact.is_file() and exact not in candidates:
+                    candidates.append(exact)
+                for b in sorted(d.glob("*biolab*bundle*")):
+                    if b.is_file() and b not in candidates:
+                        candidates.append(b)
+        except Exception:
+            pass
 
     for cand in candidates:
         try:
             vk = extract_vault_key_from_bundle_pure(cand)
             if vk:
-                print(f"[OK] Kunci enkripsi ditemukan otomatis dari: {cand}")
+                print(f"[OK] Berkas bundel otomatis ditemukan di: {cand}")
                 return vk
         except Exception:
             pass
 
-    print("\nSeret (drag & drop) file biolab_git_penuh.bundle ke jendela PowerShell ini lalu tekan Enter:")
-    raw_in = input("> ").strip()
-    if raw_in.startswith("&"):
-        raw_in = raw_in[1:].strip()
-    raw_in = raw_in.strip('"').strip("'")
-    p = Path(raw_in).expanduser()
-    if p.is_file():
-        print("Membaca kunci enkripsi langsung di memori (tanpa git eksternal)...")
-        vk = extract_vault_key_from_bundle_pure(p)
-        print(f"[OK] Kunci enkripsi berhasil dibaca dari: {p}")
-        return vk
-    return raw_in
+    while True:
+        print("\nSeret (drag & drop) file biolab_git_penuh.bundle ke jendela hitam ini lalu tekan Enter:")
+        raw_in = clean_ps_path(input("> "))
+        if not raw_in:
+            continue
+        p = Path(raw_in).expanduser()
+        if p.is_file():
+            print("[*] Membaca kunci enkripsi langsung di memori (100% tanpa git)...")
+            vk = extract_vault_key_from_bundle_pure(p)
+            print(f"[OK] Kunci enkripsi berhasil dibaca dari: {p}")
+            return vk
+        if len(raw_in) >= 32 and os.path.sep not in raw_in and "/" not in raw_in:
+            return raw_in
+        print(f"[!] File tidak ditemukan di '{p}'. Silakan seret ulang berkasnya.")
 
 
-def main():
-    import garth
+def browser_ticket_fallback(api_client, tdir):
+    print("\n============================================================")
+    print("  JALUR LOGIN BROWSER RESMI GARMIN (BEBAS BLOKIR 429)")
+    print("============================================================")
+    print("Server API Garmin masih menahan login otomatis karena percobaan garth sebelumnya.")
+    print("Kita selesaikan lewat browser Chrome/Edge biasa (pasti tembus):")
+    print("  1. Jendela browser akan terbuka otomatis ke halaman login Garmin.")
+    print("  2. Login seperti biasa (masukkan OTP bila diminta) sampai muncul halaman putih bertuliskan 'Success'.")
+    print("  3. Di halaman 'Success' itu, tekan Ctrl+U (View Source), lalu tekan Ctrl+A dan Ctrl+C (Copy).")
+    print("  4. Kembali ke jendela hitam ini lalu cukup tekan ENTER (skrip otomatis membaca Clipboard Anda)!")
+    try:
+        webbrowser.open(SSO_EMBED_LOGIN_URL)
+    except Exception:
+        print("\nBuka tautan ini di browser Anda:\n" + SSO_EMBED_LOGIN_URL)
 
-    print("\n========================================================")
-    print("  PENYAMBUNGAN 1X AKUN GARMIN CONNECT -> GAYUH BIOLAB   ")
-    print("========================================================\n")
+    ticket_re = re.compile(r"(ST-[A-Za-z0-9_-]+-cas)")
+    while True:
+        ans = input("\nSetelah menyalin (Ctrl+U -> Ctrl+A -> Ctrl+C) halaman 'Success', tekan ENTER di sini: ").strip()
+        blob = ans + "\n" + read_clipboard_text()
+        m = ticket_re.search(blob)
+        if m:
+            ticket = m.group(1)
+            print(f"[OK] Tiket sesi resmi Garmin terdeteksi ({ticket[:12]}...)! Menukar ke token DI OAuth2...")
+            api_client._establish_session(ticket, service_url="https://sso.garmin.com/sso/embed")
+            api_client.dump(str(tdir))
+            return
+        print("[!] Tiket ST-...-cas belum ditemukan di Clipboard. Pastikan di halaman 'Success' Anda sudah menekan Ctrl+U lalu Ctrl+A lalu Ctrl+C, kemudian tekan Enter lagi.")
+
+
+def run_garmin_setup():
+    print("\n============================================================")
+    print("  SAMBUNG GARMIN v3.0 (MESIN 2026 ANTI-429 + BROWSER BACKUP)")
+    print(f"  Python aktif : {sys.executable}")
+    print("============================================================\n")
+
+    ensure_modern_garmin_deps()
+    from garminconnect import Garmin
+    from garminconnect.exceptions import GarminConnectTooManyRequestsError
 
     vault_key = auto_resolve_vault_key()
     if not vault_key:
-        raise SystemExit("Gagal: kunci .vault_key kosong.")
+        print("Gagal: kunci .vault_key kosong.")
+        return
 
     sync_token = (os.environ.get("BIOLAB_SYNC_TOKEN") or "").strip()
     if not sync_token:
-        sync_token = getpass.getpass("Tempel BIOLAB_SYNC_TOKEN Anda (klik kanan untuk paste, lalu tekan Enter): ").strip()
+        print("\nTempel BIOLAB_SYNC_TOKEN Anda (klik kanan di jendela ini lalu tekan Enter):")
+        sync_token = input("> ").strip()
     if not sync_token:
-        raise SystemExit("Gagal: BIOLAB_SYNC_TOKEN kosong.")
+        print("Gagal: BIOLAB_SYNC_TOKEN kosong.")
+        return
 
-    email = (os.environ.get("GARMIN_EMAIL") or "").strip() or input("Email Garmin Connect: ").strip()
-    password = os.environ.get("GARMIN_PASSWORD") or getpass.getpass("Password Garmin Connect (ketik lalu Enter, karakter memang tersembunyi): ")
+    email = (os.environ.get("GARMIN_EMAIL") or "").strip() or input("\nEmail Garmin Connect: ").strip()
+    password = os.environ.get("GARMIN_PASSWORD")
+    if not password:
+        try:
+            password = getpass.getpass("Password Garmin Connect (ketik lalu Enter, huruf disembunyikan): ")
+        except Exception:
+            password = input("Password Garmin Connect: ")
+    if not password:
+        password = input("Password Garmin Connect (mode terlihat): ").strip()
 
-    nexus_url = (os.environ.get("NEXUS_BASE_URL") or "https://tricore-nexus.pages.dev").strip().rstrip("/")
-    biolab_url = (os.environ.get("BIOLAB_PAGES_URL") or "https://gayuh-biolab.pages.dev").strip().rstrip("/")
-
-    print("\n[1/4] Login ke Garmin Connect dari koneksi rumah Anda...")
-    garth.login(
-        email,
-        password,
-        prompt_mfa=lambda: input("Masukkan kode OTP/MFA Garmin (cek email/SMS Anda): ").strip(),
-    )
+    nexus_url = "https://tricore-nexus.pages.dev"
+    biolab_url = "https://gayuh-biolab.pages.dev"
 
     with tempfile.TemporaryDirectory() as tmp:
         tdir = Path(tmp)
-        garth.save(str(tdir))
+        print("\n[1/4] Login ke Garmin Connect dengan 5 lapis strategi anti-429 (tunggu 5-25 detik)...")
+        api = Garmin(
+            email,
+            password,
+            prompt_mfa=lambda: input("Masukkan kode OTP 6 digit dari email/SMS Garmin: ").strip(),
+        )
+        try:
+            api.login(str(tdir))
+            api.client.dump(str(tdir))
+            print("      Login langsung berhasil! Halo,", getattr(api, "display_name", "") or email)
+        except GarminConnectTooManyRequestsError:
+            browser_ticket_fallback(api.client, tdir)
+        except Exception as e:
+            if "429" in str(e):
+                browser_ticket_fallback(api.client, tdir)
+            else:
+                raise
+
+        if not (tdir / "garmin_tokens.json").is_file():
+            api.client.dump(str(tdir))
+
         buf = io.BytesIO()
         with tarfile.open(fileobj=buf, mode="w:gz") as tf:
             for f in sorted(tdir.iterdir()):
@@ -284,10 +443,10 @@ def main():
                     tf.add(f, arcname=f.name)
         tgz_bytes = buf.getvalue()
 
-    print("[2/4] Mengenkripsi sesi OAuth Garmin (AES-256-CBC PBKDF2 10.000 iterasi)...")
+    print("[2/4] Mengenkripsi sesi DI OAuth2 Garmin (AES-256-CBC PBKDF2 10.000 iterasi)...")
     enc_bytes = encrypt_openssl_salted(tgz_bytes, vault_key, iterations=10000)
 
-    print("[3/4] Menyimpan sesi terenkripsi ke Cloudflare VAULT_R2...")
+    print("[3/4] Mengunggah sesi terenkripsi ke Cloudflare VAULT_R2...")
     req = urllib.request.Request(
         f"{nexus_url}/v1/biolab-sync?mode=upload_session",
         data=enc_bytes,
@@ -317,13 +476,12 @@ def main():
         with urllib.request.urlopen(req_trig, timeout=25) as rt:
             print("      Sinkronisasi GitHub Actions aktif (HTTP", rt.status, ")!")
     except Exception as e:
-        print("      Catatan pemicu awal (jadwal 07:45 & 12:30 WIB tetap aktif):", e)
+        print("      Catatan pemicu awal (jadwal rutin 07:45 & 12:30 WIB tetap berjalan):", e)
 
-    print("\n========================================================")
-    print("  BERHASIL 100%! AKUN GARMIN SUDAH TERSAMBUNG OTOMATIS  ")
-    print("  Jadwal 07:45 & 12:30 WIB kini berjalan mandiri setiap hari.")
-    print("========================================================\n")
+    print("\n============================================================")
+    print("  BERHASIL 100%! AKUN GARMIN SUDAH TERSAMBUNG OTOMATIS")
+    print("  Jadwal sinkronisasi 07:45 & 12:30 WIB kini aktif mandiri.")
+    print("============================================================\n")
 
 
-if __name__ == "__main__":
-    main()
+run_garmin_setup()

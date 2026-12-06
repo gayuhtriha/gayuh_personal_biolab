@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Garmin Connect Cloud Helper (Pure Garth OAuth + Personal API Key + Test Mock).
+"""Garmin Connect Cloud Helper (GarminConnect DI OAuth2 + Legacy Garth + Personal API Key + Test Mock).
 
-Mendukung tiga mode autentikasi secara deterministik tanpa ketergantungan Muse:
-  1. Mode Sesi Garth (utama di GitHub Actions): memuat bundel OAuth1+OAuth2 dari
-     GARTH_HOME (default /dev/shm/garth_session atau ~/.garth), menyegarkan token
-     otomatis ke Garmin Connect, dan menyimpan pembaruan sesi kembali ke GARTH_HOME.
-  2. Mode Garmin Personal API Key (cadangan resmi): bila GARMIN_PERSONAL_API_KEY
+Mendukung empat mode autentikasi secara deterministik tanpa ketergantungan Muse:
+  1. Mode Sesi DI OAuth2 garminconnect >= 0.3.21 (utama 2026 di GitHub Actions):
+     memuat garmin_tokens.json (di_token + di_refresh_token) dari GARTH_HOME,
+     menyegarkan token otomatis via diauth.garmin.com + curl_cffi, dan menyimpan
+     pembaruan sesi kembali ke GARTH_HOME untuk dienkripsi ulang ke VAULT_R2.
+  2. Mode Sesi Garth Warisan (kompatibilitas mundur oauth1_token.json).
+  3. Mode Garmin Personal API Key (cadangan resmi): bila GARMIN_PERSONAL_API_KEY
      disetel, menukar ApiKey ke JWT 24 jam di personal.connectapi.garmin.com.
-  3. Mode Simulasi Tes Offline: bila GARMIN_API_BASE diarahkan ke host lokal
+  4. Mode Simulasi Tes Offline: bila GARMIN_API_BASE diarahkan ke host lokal
      (mis. http://127.0.0.1:<port> pada suite tes pipeline), memakai urllib murni
      agar seluruh uji penanganan galat 401/403/429/5xx lulus hermetik 100%.
 """
@@ -41,6 +43,7 @@ _REDACT_PATTERNS = [
     (re.compile(r"Bearer\s+[A-Za-z0-9._-]+"), "Bearer [REDACTED]"),
     (re.compile(r"hsurr:\S+"), "[SURROGATE]"),
     (re.compile(r"oauth_token_secret[\"']?\s*[:=]\s*[\"']?[^\"',\s}]+"), "oauth_token_secret=[REDACTED]"),
+    (re.compile(r"di_refresh_token[\"']?\s*[:=]\s*[\"']?[^\"',\s}]+"), "di_refresh_token=[REDACTED]"),
 ]
 
 
@@ -67,7 +70,7 @@ def _open(request, timeout=30):
 def _pesan_http(code, konteks):
     if code == 401:
         return (f"HTTP 401 — Sesi/kunci API Garmin ditolak server saat {konteks}. "
-                "Periksa apakah sesi garth di VAULT_R2 masih aktif atau jalankan ulang skrip inisialisasi sesi.")
+                "Periksa apakah sesi Garmin di VAULT_R2 masih aktif atau jalankan ulang skrip inisialisasi sesi.")
     if code == 403:
         return (f"HTTP 403 — Akses ditolak server Garmin saat {konteks}. "
                 "Akun sedang dibatasi atau sesi memerlukan penyegaran.")
@@ -75,35 +78,49 @@ def _pesan_http(code, konteks):
         return (f"HTTP 429 — Terlalu banyak permintaan ke Garmin (rate limit) saat {konteks}. "
                 "Sudah dicoba ulang 2 kali; tunggu beberapa menit lalu coba lagi.")
     if 500 <= code <= 599:
-        return (f"HTTP {code} — Server Garmin sedang bermasalah saat {konteks}. "
+        return (f"HTTP {code} — Server Garmin sedang bermalaman/bermasalah saat {konteks}. "
                 "Ini gangguan di sisi Garmin, bukan kesalahan data Anda.")
     return f"HTTP {code} — Permintaan ke Garmin gagal saat {konteks}."
 
 
-def _garth_dir() -> Path:
+def _session_dir() -> Path:
     env_dir = os.environ.get("GARTH_HOME", "").strip()
     if env_dir:
         return Path(env_dir)
     shm = Path("/dev/shm/garth_session")
     if shm.exists():
         return shm
+    gc_dir = Path.home() / ".garminconnect"
+    if (gc_dir / "garmin_tokens.json").exists():
+        return gc_dir
     return Path.home() / ".garth"
 
 
-def _load_garth_client():
-    import garth
-    gdir = _garth_dir()
-    if not gdir.exists() or not (gdir / "oauth1_token.json").exists():
-        raise RuntimeError(
-            f"HTTP 401 — Bundel sesi Garmin belum ditemukan di {gdir}. "
-            "Jalankan skrip inisialisasi sesi 1x di PC lokal untuk mengisi VAULT_R2."
-        )
-    garth.resume(str(gdir))
-    # Pastikan oauth2 segar; bila diperbarui, simpan kembali ke gdir
-    if getattr(garth.client, "oauth2_token", None) is None or garth.client.oauth2_token.expired:
-        garth.client.refresh_oauth2()
-        garth.save(str(gdir))
-    return garth, gdir
+def _load_session_backend():
+    sdir = _session_dir()
+    if sdir.exists() and (sdir / "garmin_tokens.json").exists():
+        from garminconnect.client import Client as GarminClient
+
+        gclient = GarminClient()
+        gclient.load(str(sdir))
+        if gclient.di_refresh_token and gclient._token_expires_soon():
+            gclient._refresh_session()
+            gclient.dump(str(sdir))
+        return "garminconnect", gclient, sdir
+
+    if sdir.exists() and (sdir / "oauth1_token.json").exists():
+        import garth
+
+        garth.resume(str(sdir))
+        if getattr(garth.client, "oauth2_token", None) is None or garth.client.oauth2_token.expired:
+            garth.client.refresh_oauth2()
+            garth.save(str(sdir))
+        return "garth", garth, sdir
+
+    raise RuntimeError(
+        f"HTTP 401 — Bundel sesi Garmin belum ditemukan di {sdir}. "
+        "Jalankan skrip penyambungan 1x di PC lokal untuk mengisi VAULT_R2."
+    )
 
 
 def _collect_live_secrets():
@@ -112,23 +129,33 @@ def _collect_live_secrets():
     api_key = os.environ.get("GARMIN_PERSONAL_API_KEY", "").strip()
     if api_key:
         secrets_list.append(("surrogate", api_key))
-    gdir = _garth_dir()
-    if not IS_MOCK_SERVER and (gdir / "oauth1_token.json").exists():
-        try:
-            o1 = json.loads((gdir / "oauth1_token.json").read_text(encoding="utf-8"))
-            if o1.get("oauth_token_secret"):
-                secrets_list.append(("surrogate", str(o1["oauth_token_secret"])))
-            if (gdir / "oauth2_token.json").exists():
-                o2 = json.loads((gdir / "oauth2_token.json").read_text(encoding="utf-8"))
-                if o2.get("access_token"):
-                    secrets_list.append(("token", str(o2["access_token"])))
-        except Exception:
-            pass
+    sdir = _session_dir()
+    if not IS_MOCK_SERVER:
+        if (sdir / "garmin_tokens.json").exists():
+            try:
+                gt = json.loads((sdir / "garmin_tokens.json").read_text(encoding="utf-8"))
+                if gt.get("di_token"):
+                    secrets_list.append(("token", str(gt["di_token"])))
+                if gt.get("di_refresh_token"):
+                    secrets_list.append(("surrogate", str(gt["di_refresh_token"])))
+            except Exception:
+                pass
+        if (sdir / "oauth1_token.json").exists():
+            try:
+                o1 = json.loads((sdir / "oauth1_token.json").read_text(encoding="utf-8"))
+                if o1.get("oauth_token_secret"):
+                    secrets_list.append(("surrogate", str(o1["oauth_token_secret"])))
+                if (sdir / "oauth2_token.json").exists():
+                    o2 = json.loads((sdir / "oauth2_token.json").read_text(encoding="utf-8"))
+                    if o2.get("access_token"):
+                        secrets_list.append(("token", str(o2["access_token"])))
+            except Exception:
+                pass
     return secrets_list
 
 
 def get_token():
-    """Kembalikan token akses aktif (JWT/OAuth2) sesuai mode yang tersedia."""
+    """Kembalikan token akses aktif (JWT/DI OAuth2) sesuai mode yang tersedia."""
     api_key = os.environ.get("GARMIN_PERSONAL_API_KEY", "").strip()
     if IS_MOCK_SERVER or api_key:
         auth_val = f"ApiKey {api_key}" if api_key else "ApiKey mock-test-key"
@@ -171,15 +198,19 @@ def get_token():
             raise RuntimeError(f"token exchange returned unexpected body (len={len(token)})")
         return token
 
-    garth, _ = _load_garth_client()
-    tok = str(getattr(garth.client.oauth2_token, "access_token", "") or "").strip()
+    kind, backend, _ = _load_session_backend()
+    if kind == "garminconnect":
+        tok = str(backend.di_token or backend.jwt_web or "").strip()
+    else:
+        tok = str(getattr(backend.client.oauth2_token, "access_token", "") or "").strip()
     if not tok or len(tok) < 20:
-        raise RuntimeError("Sesi garth tidak mengembalikan access_token yang sah.")
+        raise RuntimeError("Sesi Garmin tidak mengembalikan access_token yang sah.")
     return tok
 
 
 def jwt_info(token):
-    info = {"length": len(token), "is_jwt": token.count(".") == 2, "mode": "mock_or_apikey" if (IS_MOCK_SERVER or os.environ.get("GARMIN_PERSONAL_API_KEY")) else "garth"}
+    mode = "mock_or_apikey" if (IS_MOCK_SERVER or os.environ.get("GARMIN_PERSONAL_API_KEY")) else "di_oauth2"
+    info = {"length": len(token), "is_jwt": token.count(".") == 2, "mode": mode}
     if info["is_jwt"]:
         try:
             payload_b64 = token.split(".")[1]
@@ -246,6 +277,33 @@ def _record_raw(path, params, status, body):
         pass
 
 
+def _cffi_connectapi_fallback(gclient, path, params=None):
+    from curl_cffi import requests as cffi_requests
+
+    url = f"{gclient._connectapi}/{path.lstrip('/')}"
+    resp = cffi_requests.get(
+        url,
+        params=params,
+        headers=gclient.get_api_headers(),
+        impersonate="chrome",
+        timeout=30,
+    )
+    if resp.status_code == 401:
+        gclient._refresh_session()
+        resp = cffi_requests.get(
+            url,
+            params=params,
+            headers=gclient.get_api_headers(),
+            impersonate="chrome",
+            timeout=30,
+        )
+    if resp.status_code == 204:
+        return {}
+    if resp.status_code >= 400:
+        raise RuntimeError(f"API Error {resp.status_code}")
+    return resp.json()
+
+
 def api_get(token, path, params=None):
     api_key = os.environ.get("GARMIN_PERSONAL_API_KEY", "").strip()
     if IS_MOCK_SERVER or api_key:
@@ -288,16 +346,27 @@ def api_get(token, path, params=None):
                     f"Koneksi ke Garmin gagal saat memanggil {path} ({e.reason}). "
                     "Periksa koneksi internet lalu coba lagi.") from e
 
-    # Mode Garth produksi (dengan retry & auto-refresh sesi)
-    garth, gdir = _load_garth_client()
+    kind, backend, sdir = _load_session_backend()
     refreshed = False
     retries = 0
     while True:
         try:
-            res = garth.connectapi(path, params=params)
+            if kind == "garminconnect":
+                try:
+                    res = backend.connectapi(path, params=params)
+                except Exception as first_err:
+                    m_first = re.search(r"\b(403|429)\b", str(first_err))
+                    if m_first:
+                        res = _cffi_connectapi_fallback(backend, path, params=params)
+                    else:
+                        raise
+                backend.dump(str(sdir))
+            else:
+                res = backend.connectapi(path, params=params)
+                backend.save(str(sdir))
+
             raw_bytes = json.dumps(res, ensure_ascii=False, default=str).encode("utf-8")
             _record_raw(path, params, 200, raw_bytes)
-            garth.save(str(gdir))
             return res if res is not None else {}
         except Exception as e:
             status_code = getattr(getattr(e, "error", None), "response", None)
@@ -307,8 +376,12 @@ def api_get(token, path, params=None):
                 code = int(m.group(1)) if m else 0
             _record_raw(path, params, code or 500, b"")
             if code == 401 and not refreshed:
-                garth.client.refresh_oauth2()
-                garth.save(str(gdir))
+                if kind == "garminconnect":
+                    backend._refresh_session()
+                    backend.dump(str(sdir))
+                else:
+                    backend.client.refresh_oauth2()
+                    backend.save(str(sdir))
                 refreshed = True
                 continue
             if (code == 429 or 500 <= code <= 599) and retries < len(RETRY_DELAYS):
@@ -317,7 +390,7 @@ def api_get(token, path, params=None):
                 continue
             if code:
                 raise RuntimeError(_pesan_http(code, f"memanggil {path}")) from e
-            raise RuntimeError(f"Koneksi Garth ke Garmin gagal saat memanggil {path}: {redact(str(e))}") from e
+            raise RuntimeError(f"Koneksi ke Garmin gagal saat memanggil {path}: {redact(str(e))}") from e
 
 
 def cmd_canary_check():
@@ -373,7 +446,7 @@ def cmd_canary_check():
 
 
 def main():
-    p = argparse.ArgumentParser(description="Garmin Connect Cloud Helper (Garth / Personal API)")
+    p = argparse.ArgumentParser(description="Garmin Connect Cloud Helper (DI OAuth2 / Garth / Personal API)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("token-check", help="Verify session/token, print only safe metadata")
