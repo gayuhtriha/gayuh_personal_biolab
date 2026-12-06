@@ -36,11 +36,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+          cache-dependency-path: 'pipeline/requirements.txt'
 
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install garth boto3 cryptography ruptures==1.1.10 pingouin reportlab pypdf
+          pip install -r pipeline/requirements.txt
 
       - name: Execute BioLab R2 + Nexus Sync Pipeline
         env:

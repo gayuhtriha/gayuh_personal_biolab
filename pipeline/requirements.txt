@@ -1,0 +1,7 @@
+garth>=0.4.46
+boto3>=1.35.0
+cryptography>=42.0.0
+ruptures==1.1.10
+pingouin>=0.5.4
+reportlab>=4.0.0
+pypdf>=4.0.0
