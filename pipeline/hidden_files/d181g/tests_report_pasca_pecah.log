@@ -1,0 +1,18 @@
+[PASS] R01 mingguan: cap 'Data sampai' (hari lengkap terakhir) + 'Dibuat ... WIB' tampil
+[PASS] R01 bulanan: cap 'Data sampai' (hari lengkap terakhir) + 'Dibuat ... WIB' tampil
+[PASS] R01 klinis: cap 'Data sampai' (hari lengkap terakhir) + 'Dibuat ... WIB' tampil
+[PASS] R02 mingguan: halaman 3 dalam harapan dari isi 3-3, byte cocok — segmen 1: 166.1 mm; segmen 2: 447.6 mm
+[PASS] R02 bulanan: halaman 5 dalam harapan dari isi 5-5, byte cocok — segmen 1: 181.4 mm; segmen 2: 149.2 mm; segmen 3: 196.5 mm; segmen 4: 202.7 mm; segmen 5: 84.1 mm
+[PASS] R02 klinis: halaman 2 dalam harapan dari isi 2-2, byte cocok — segmen 1: 256.3 mm; segmen 2: 140.3 mm
+[PASS] R03 pembuatan bertanggal X hanya memakai data <= X-1 (baris ekstrem hari X tidak mengubah angka) — tidur tengah tanpa hari X: 4,4 jam; langkah tengah tanpa 2.108, bila ikut 2.198; penanda 99.999
+[PASS] R04 korelasi napas->HRV tampil dengan rho hitung ulang independen + label guardrail — rho -0,81, N 30
+[PASS] R05a mingguan: nilai tengah tidur cocok hitungan mentah DB (SI-20, D140-G) — 4,4 jam
+[PASS] R05b bulanan: total langkah 30 hari cocok hitungan mentah DB — 150.491
+[PASS] R05c klinis: rata-rata detak istirahat bulan penuh terakhir cocok hitungan mentah DB — November 2026: 52 bpm
+[PASS] R06 klinis: MCU & kejadian hidup kosong berlabel jujur
+[PASS] R07 retensi: maks 7 berkas per format sesudah pembuatan; format lain utuh — sisa mingguan: 7
+[PASS] R08 klinis terbangun rapi tanpa snapshot (bagian snapshot kosong jujur) — 2 halaman
+[PASS] R16 baris kejadian hidup PDF: label + jam/durasi terhitung; teks asli tidak dirender (SI-72) — 30 Nov 2026: perjalanan darat keluar kota (05:00–11:00, 360 menit)
+[PASS] R09 nama tampilan periode benar di ketiga PDF; tidak ada 'Laporan Harian'
+
+16/16 PASS

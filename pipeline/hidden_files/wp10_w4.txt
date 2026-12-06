@@ -1,0 +1,35 @@
+PASS W01: satu asOf per run: status=2026-11-28T12:00:00+07:00, snapshot=2026-11-28T12:00:00+07:00, generatedForDate=2026-11-28
+PASS W02: pergantian hari: exit 0/0, daily=15, counts={'new': 1, 'changed': 0, 'same': 14}
+PASS W03: run 23:59 melewati tengah malam: asOf tetap 2026-11-28T23:59:00+07:00, generatedForDate=2026-11-28
+PASS W04: cron 40 detik lebih awal diterima: exit=0, trigger tercatat=otomatis
+PASS W05: pergantian bulan: generatedForDate=2026-12-01, jendela 2026-11-18..2026-12-01, daily=15
+FAIL W06: blokir deterministik x2: exit 1/1, blocked={'since': '2026-11-28T12:00:00.172472+07:00', 'testId': 'FASE', 'reason': 'Fase backfill gagal (exit 1, kelas deterministik): nt call last):\n  File "/tmp/w-w06-vc81zyb7/backfill_history.py", line 426, in <module>\n    main()\n  File "/tmp/w-w06-vc81zyb7/backfill_history.py", l', 'consecutive': 2}, S01 FAIL tercatat=False
+PASS W07: lock: sibuk exit=3, takeover yatim='umur lock 150 menit > 15 menit', isi lock sesudah run='', takeover run bersih=None
+PASS W08: manifest: exit 0/1, error='Kode produksi berubah di luar deploy (manifest D24): sync.py berubah di luar dep'
+PASS W09: redaksi D25: JWT palsu di stderr helper; run gagal sesaat=sesaat, token absen dari status/snapshot/log=True, placeholder [JWT] tercatat=True
+FAIL W10: dua sinkron identik: hash kanonis sama=False, counts run2={'new': 0, 'changed': 0, 'same': 14}
+FAIL W12: 14 run berurutan: exit codes=[0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+PASS W13: record hilang -> G01 blokir menyebut ['2026-11-25']; sembuh exit=0
+FAIL W14: unggahan terlambat: siang PARSIAL->STANDAR, riwayat=2, finalitas SEMENTARA->(2 sinkron stabil + 48j) SEMENTARA
+PASS W15: aktivitas diedit: counts={'new': 0, 'changed': 1, 'same': 14}, proksi1 10.5->10.67, durasi tersimpan=2400.0 (acuan 1800 -> tes acuan FAIL sebagai PERINGATAN, tidak diganti)
+PASS W16: tombstone: absen1 tombstone=0 absensi=1; absen2 tombstone=1 pada 2026-11-28T14:00:00+07:00; total baris aktivitas tetap 3 (G01 lulus); proksi1 11.0->10.0 (keluar perhitungan)
+PASS W17: 3 aktivitas hilang -> exit 1 (DB utuh: True); 1 harian hilang -> exit 1 (DB utuh: True)
+PASS W18: endpoint wajib 503: exit=1, kelas=sesaat, retry=True, DB utuh=True
+PASS W19: null-guard: sinkron1 langkah=6000 (ditahan, pending=1); sinkron2 langkah=None (diterima), alasan=DIHAPUS_DI_GARMIN
+PASS W20: nol vs absen: {('2026-11-24', 'bb'): (1, 'NOL_ASLI'), ('2026-11-24', 'langkah'): (1, 'NOL_ASLI'), ('2026-11-25', 'bb'): (0, 'TIDAK_DIPAKAI'), ('2026-11-25', 'langkah'): (0, 'TIDAK_DIPAKAI')}
+PASS W21: 5 hari masuk sekaligus: total daily=19 (exit 0)
+PASS W22: konsumen FINAL-saja: FINAL=37, histogram=37 (semua hari=40), nHari usulan=37
+PASS W23: konfirmasi kedaluwarsa: aktif=0, riwayat kedaluwarsa=1, status kembali=LENGKAP (aturan=LENGKAP), antrean memuat 2026-11-25: True
+PASS W24: pengaman liburan: 40% pola_menyimpang -> ditunda=1, shadow=0, events=['kalibrasi ditunda (pengaman liburan: 10/25 hari tak biasa > 30%)']
+PASS W25: pekan ISO 2026-W53: weekStart=2026-12-28, hari=['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'], rangeEnd=2027-01-01 (label ISO selalu bertahun)
+PASS W26: kontrak berjalan: flag hanya 2026-11-28=True, status tersimpan=('LENGKAP', 'STANDAR') (bukan BERJALAN); snapshot 28 Nov dibuka 29 Nov -> tidak tampil BERJALAN
+PASS C1: 503 sekali pada endpoint wajib: exit=0, retried=True, kelas=sesaat, status=sukses, gate=peringatan
+PASS F09: keputusan={'perlu': True, 'berhenti': False, 'ditahan': False, 'alasan': 'tidur/HRV hari ini belum masuk dan lastSyncTimestampGMT belum melewati batas pagi 10:00'}, trigger tercatat=otomatis-susulan, S03=PASS
+PASS F10: keputusan={'perlu': False, 'berhenti': True, 'ditahan': False, 'alasan': 'tidur dan HRV hari ini sudah tersedia di history.db'}
+PASS F11: berhenti={'perlu': False, 'berhenti': True, 'ditahan': False, 'alasan': 'lastSyncTimestampGMT 2026-11-28T11:30:00+07:00 sudah melewati batas pagi 10:00 tanpa rekaman tidur — jam sudah mengunggah data pagi; ketiadaan tidur dinilai TIDAK_DIPAKAI'}, alasan tidur 28 Nov=TIDAK_DIPAKAI
+PASS F12: followupDecision={'perlu': False, 'berhenti': True, 'ditahan': False, 'alasan': 'batas percobaan susulan tercapai (4/4) untuk hari ini', 'percobaanHariIni': 4, 'untukTanggal': '2026-11-28', 'dihitungPada': '2026-11-28T08:00:00+07:00'}, keputusan={'perlu': False, 'berhenti': True, 'ditahan': False, 'alasan': 'batas percobaan susulan tercapai (4/4) untuk hari ini'}
+PASS F13: followupDecision={'perlu': False, 'berhenti': False, 'ditahan': True, 'alasan': 'ditahan: gerbang blokir persisten aktif (S01 sejak 2026-11-28T07:00:14.196348+07:00) — sinkron susulan ditahan sesuai D22', 'percobaanHariIni': 0, 'untukTanggal': '2026-11-28', 'dihitungPada': '2026-11-28T07:00:00+07:00'}, keputusan={'perlu': False, 'berhenti': False, 'ditahan': True, 'alasan': 'ditahan: gerbang blokir persisten aktif (S01 sejak 2026-11-28T07:00:14.196348+07:00) — sinkron susulan ditahan sesuai D22'}
+PASS A6B: alasan ketiadaan 25 Nov: {'bb': 'BELUM_TERSINKRON', 'hrv': 'BELUM_TERSINKRON', 'respirasi': 'BELUM_TERSINKRON', 'tidur': 'BELUM_TERSINKRON'}
+PASS NF1: newlyFinal panggilan 1=['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25'], panggilan 2=['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25']
+
+HARNESS W: 29/33 PASS

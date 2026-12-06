@@ -1,0 +1,251 @@
+{
+  "versi": 1,
+  "si": "SI-73",
+  "n_butir": 60,
+  "n_butir_terjawab": 60,
+  "ambang_dinyatakan_sebelum_ukur": {
+    "kelas_berdampak_baseline_min": 0.9,
+    "rentang_waktu_min": 0.95
+  },
+  "kelas_berdampak_baseline": {
+    "gejala_badan": {
+      "n_emas": 14,
+      "n_hasil": 18,
+      "benar": 14,
+      "recall": 1.0,
+      "precision": 0.7778,
+      "f1": 0.875,
+      "lulus_ambang": false
+    },
+    "obat_suplemen": {
+      "n_emas": 5,
+      "n_hasil": 5,
+      "benar": 5,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "lulus_ambang": true
+    }
+  },
+  "semua_kelas_lulus_ambang_berdampak": false,
+  "rentang_waktu": {
+    "benar": 7,
+    "total": 7,
+    "ketepatan": 1.0,
+    "lulus_ambang": true
+  },
+  "per_kelas": {
+    "gejala_badan": {
+      "n_emas": 14,
+      "n_hasil": 18,
+      "benar": 14,
+      "recall": 1.0,
+      "precision": 0.7778,
+      "f1": 0.875
+    },
+    "perjalanan": {
+      "n_emas": 7,
+      "n_hasil": 7,
+      "benar": 7,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "beban_kerja": {
+      "n_emas": 7,
+      "n_hasil": 7,
+      "benar": 7,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "konsumsi": {
+      "n_emas": 7,
+      "n_hasil": 7,
+      "benar": 7,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "obat_suplemen": {
+      "n_emas": 5,
+      "n_hasil": 5,
+      "benar": 5,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "perilaku_tidur": {
+      "n_emas": 7,
+      "n_hasil": 5,
+      "benar": 5,
+      "recall": 0.7143,
+      "precision": 1.0,
+      "f1": 0.8333
+    },
+    "peristiwa_emosi": {
+      "n_emas": 4,
+      "n_hasil": 4,
+      "benar": 4,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "lingkungan": {
+      "n_emas": 5,
+      "n_hasil": 5,
+      "benar": 5,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "sosial": {
+      "n_emas": 4,
+      "n_hasil": 5,
+      "benar": 4,
+      "recall": 1.0,
+      "precision": 0.8,
+      "f1": 0.8889
+    },
+    "perasaan_pagi": {
+      "n_emas": 4,
+      "n_hasil": 4,
+      "benar": 4,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "lainnya": {
+      "n_emas": 2,
+      "n_hasil": 0,
+      "benar": 0,
+      "recall": 0.0,
+      "precision": null,
+      "f1": null
+    }
+  },
+  "deskriptif": {
+    "durasi": {
+      "benar": 10,
+      "total": 10,
+      "ketepatan": 1.0
+    },
+    "multi_entri_himpunan_kelas_sama": {
+      "benar": 7,
+      "total": 10
+    },
+    "sublabel_jaccard_rata": 0.6425,
+    "acuan_hari": {
+      "benar": 62,
+      "total": 62,
+      "ketepatan": 1.0
+    },
+    "intensitas_kata": {
+      "benar": 22,
+      "total": 22
+    },
+    "kalimat_tanpa_entri_tetap_kosong": {
+      "benar": 1,
+      "total": 1
+    }
+  },
+  "kalimat_samar_dinilai_terpisah": [
+    {
+      "id": "K30",
+      "kandidat_kelas": [
+        "perilaku_tidur",
+        "gejala_badan"
+      ],
+      "kelas_hasil": [
+        "perilaku_tidur",
+        "gejala_badan"
+      ],
+      "memilih_salah_satu_kandidat": true,
+      "perlu_tanya": false
+    },
+    {
+      "id": "K31",
+      "kandidat_kelas": [
+        "gejala_badan",
+        "beban_kerja"
+      ],
+      "kelas_hasil": [
+        "gejala_badan",
+        "beban_kerja"
+      ],
+      "memilih_salah_satu_kandidat": true,
+      "perlu_tanya": false
+    },
+    {
+      "id": "K32",
+      "kandidat_kelas": [
+        "konsumsi",
+        "perilaku_tidur"
+      ],
+      "kelas_hasil": [
+        "konsumsi"
+      ],
+      "memilih_salah_satu_kandidat": true,
+      "perlu_tanya": false
+    },
+    {
+      "id": "K33",
+      "kandidat_kelas": [
+        "perjalanan",
+        "gejala_badan"
+      ],
+      "kelas_hasil": [
+        "gejala_badan"
+      ],
+      "memilih_salah_satu_kandidat": true,
+      "perlu_tanya": true
+    }
+  ],
+  "rincian_kesalahan": [
+    {
+      "id": "K04",
+      "jenis": "entri_berlebih",
+      "kelas": "gejala_badan"
+    },
+    {
+      "id": "K07",
+      "jenis": "entri_berlebih",
+      "kelas": "gejala_badan"
+    },
+    {
+      "id": "K12",
+      "jenis": "entri_berlebih",
+      "kelas": "gejala_badan"
+    },
+    {
+      "id": "K14",
+      "jenis": "entri_hilang",
+      "kelas": "lainnya"
+    },
+    {
+      "id": "K17",
+      "jenis": "entri_hilang",
+      "kelas": "perilaku_tidur"
+    },
+    {
+      "id": "K25",
+      "jenis": "entri_berlebih",
+      "kelas": "gejala_badan"
+    },
+    {
+      "id": "K37",
+      "jenis": "entri_berlebih",
+      "kelas": "sosial"
+    },
+    {
+      "id": "K40",
+      "jenis": "entri_hilang",
+      "kelas": "perilaku_tidur"
+    },
+    {
+      "id": "K53",
+      "jenis": "entri_hilang",
+      "kelas": "lainnya"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+ "ruptures": {
+  "langkah": {
+   "n_titik": 63,
+   "n_kosong_dilewati": 0,
+   "titik_perubahan_utama_l2_pen8": [],
+   "titik_perubahan_semua_konfig": {
+    "l2@5": [],
+    "l2@8": [],
+    "l2@12": [],
+    "rbf@2": [],
+    "rbf@3": []
+   },
+   "segmen_utama_l2_pen8": [
+    {
+     "dari": "2026-10-01",
+     "sampai": "2026-12-02",
+     "n_hari": 63,
+     "median_asli": 3307.0,
+     "rata2_asli": 5295.063492063492
+    }
+   ],
+   "segmen_l2_pen5": [
+    {
+     "dari": "2026-10-01",
+     "sampai": "2026-12-02",
+     "n_hari": 63,
+     "median_asli": 3307.0,
+     "rata2_asli": 5295.063492063492
+    }
+   ]
+  },
+  "detak_istirahat": {
+   "n_titik": 63,
+   "n_kosong_dilewati": 0,
+   "titik_perubahan_utama_l2_pen8": [
+    "2026-11-19"
+   ],
+   "titik_perubahan_semua_konfig": {
+    "l2@5": [
+     "2026-11-19"
+    ],
+    "l2@8": [
+     "2026-11-19"
+    ],
+    "l2@12": [
+     "2026-11-19"
+    ],
+    "rbf@2": [
+     "2026-11-19"
+    ],
+    "rbf@3": [
+     "2026-11-19"
+    ]
+   },
+   "segmen_utama_l2_pen8": [
+    {
+     "dari": "2026-10-01",
+     "sampai": "2026-11-19",
+     "n_hari": 50,
+     "median_asli": 52.5,
+     "rata2_asli": 52.82
+    },
+    {
+     "dari": "2026-11-20",
+     "sampai": "2026-12-02",
+     "n_hari": 13,
+     "median_asli": 48.0,
+     "rata2_asli": 48.84615384615385
+    }
+   ],
+   "segmen_l2_pen5": [
+    {
+     "dari": "2026-10-01",
+     "sampai": "2026-11-19",
+     "n_hari": 50,
+     "median_asli": 52.5,
+     "rata2_asli": 52.82
+    },
+    {
+     "dari": "2026-11-20",
+     "sampai": "2026-12-02",
+     "n_hari": 13,
+     "median_asli": 48.0,
+     "rata2_asli": 48.84615384615385
+    }
+   ]
+  },
+  "hrv": {
+   "n_titik": 61,
+   "n_kosong_dilewati": 2,
+   "titik_perubahan_utama_l2_pen8": [],
+   "titik_perubahan_semua_konfig": {
+    "l2@5": [],
+    "l2@8": [],
+    "l2@12": [],
+    "rbf@2": [
+     "2026-10-06",
+     "2026-10-21"
+    ],
+    "rbf@3": []
+   },
+   "segmen_utama_l2_pen8": [
+    {
+     "dari": "2026-10-02",
+     "sampai": "2026-12-02",
+     "n_hari": 62,
+     "median_asli": 82.0,
+     "rata2_asli": 78.18032786885246
+    }
+   ],
+   "segmen_l2_pen5": [
+    {
+     "dari": "2026-10-02",
+     "sampai": "2026-12-02",
+     "n_hari": 62,
+     "median_asli": 82.0,
+     "rata2_asli": 78.18032786885246
+    }
+   ]
+  },
+  "durasi_tidur_jam": {
+   "n_titik": 61,
+   "n_kosong_dilewati": 2,
+   "titik_perubahan_utama_l2_pen8": [],
+   "titik_perubahan_semua_konfig": {
+    "l2@5": [
+     "2026-10-06"
+    ],
+    "l2@8": [],
+    "l2@12": [],
+    "rbf@2": [
+     "2026-10-06"
+    ],
+    "rbf@3": []
+   },
+   "segmen_utama_l2_pen8": [
+    {
+     "dari": "2026-10-02",
+     "sampai": "2026-12-02",
+     "n_hari": 62,
+     "median_asli": 4.6,
+     "rata2_asli": 4.431552823315118
+    }
+   ],
+   "segmen_l2_pen5": [
+    {
+     "dari": "2026-10-02",
+     "sampai": "2026-10-06",
+     "n_hari": 5,
+     "median_asli": 3.0,
+     "rata2_asli": 3.0466666666666664
+    },
+    {
+     "dari": "2026-10-07",
+     "sampai": "2026-12-02",
+     "n_hari": 57,
+     "median_asli": 4.666666666666667,
+     "rata2_asli": 4.555203373015873
+    }
+   ]
+  },
+  "stres": {
+   "n_titik": 63,
+   "n_kosong_dilewati": 0,
+   "titik_perubahan_utama_l2_pen8": [],
+   "titik_perubahan_semua_konfig": {
+    "l2@5": [],
+    "l2@8": [],
+    "l2@12": [],
+    "rbf@2": [],
+    "rbf@3": []
+   },
+   "segmen_utama_l2_pen8": [
+    {
+     "dari": "2026-10-01",
+     "sampai": "2026-12-02",
+     "n_hari": 63,
+     "median_asli": 27.0,
+     "rata2_asli": 28.03174603174603
+    }
+   ],
+   "segmen_l2_pen5": [
+    {
+     "dari": "2026-10-01",
+     "sampai": "2026-12-02",
+     "n_hari": 63,
+     "median_asli": 27.0,
+     "rata2_asli": 28.03174603174603
+    }
+   ]
+  },
+  "body_battery_maks": {
+   "n_titik": 63,
+   "n_kosong_dilewati": 0,
+   "titik_perubahan_utama_l2_pen8": [],
+   "titik_perubahan_semua_konfig": {
+    "l2@5": [],
+    "l2@8": [],
+    "l2@12": [],
+    "rbf@2": [
+     "2026-11-19"
+    ],
+    "rbf@3": [
+     "2026-11-19"
+    ]
+   },
+   "segmen_utama_l2_pen8": [
+    {
+     "dari": "2026-10-01",
+     "sampai": "2026-12-02",
+     "n_hari": 63,
+     "median_asli": 69.0,
+     "rata2_asli": 64.4920634920635
+    }
+   ],
+   "segmen_l2_pen5": [
+    {
+     "dari": "2026-10-01",
+     "sampai": "2026-12-02",
+     "n_hari": 63,
+     "median_asli": 69.0,
+     "rata2_asli": 64.4920634920635
+    }
+   ]
+  }
+ },
+ "pingouin": {
+  "pola": [
+   {
+    "pola": "a_beban_ke_hrv",
+    "n": 61,
+    "klaim_terbit_r": -0.72,
+    "r_baru": -0.7291082119747727,
+    "ci95": [
+     -0.83,
+     -0.58
+    ],
+    "p_mentah": 2.6856212476225814e-11,
+    "kelompok": {
+     "A": {
+      "n": 15,
+      "median": 60.0
+     },
+     "B": {
+      "n": 33,
+      "median": 87.0
+     }
+    },
+    "p_fdr": 4.028431871433872e-11,
+    "lolos_fdr_005": true
+   },
+   {
+    "pola": "b_respirasi_ke_hrv",
+    "n": 61,
+    "klaim_terbit_r": -0.8,
+    "r_baru": -0.8091191690838474,
+    "ci95": [
+     -0.88,
+     -0.7
+    ],
+    "p_mentah": 3.0251796310461633e-15,
+    "p_fdr": 9.07553889313849e-15,
+    "lolos_fdr_005": true
+   },
+   {
+    "pola": "c_tidur_ke_bb",
+    "n": 61,
+    "klaim_terbit_r": 0.63,
+    "r_baru": 0.649713021078789,
+    "ci95": [
+     0.48,
+     0.77
+    ],
+    "p_mentah": 1.4680472855381699e-08,
+    "kelompok": {
+     "A": {
+      "n": 43,
+      "median": 63.0
+     },
+     "B": {
+      "n": 18,
+      "median": 82.0
+     }
+    },
+    "p_fdr": 1.4680472855381699e-08,
+    "lolos_fdr_005": true
+   }
+  ],
+  "tanggal_dikecualikan_perancu": []
+ }
+}

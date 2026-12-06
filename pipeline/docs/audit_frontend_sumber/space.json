@@ -1,0 +1,20 @@
+{
+  "entry": "client/dist/index.html",
+  "managedCronJobs": [],
+  "name": "Gayuh BioLab Graph",
+  "platformVersion": 31,
+  "runtime": "typescript",
+  "slug": "gayuh-biolab-graph",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ],
+  "widgets": [
+    {
+      "id": "default",
+      "name": "Garmin Hari Ini",
+      "refreshMinutes": 60
+    }
+  ]
+}

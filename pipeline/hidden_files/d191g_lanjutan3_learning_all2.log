@@ -1,0 +1,32 @@
+{
+  "run_diperiksa": 172,
+  "kegagalan_tertaut_pengawal": 24,
+  "risiko_berulang": [
+    {
+      "run": "transformasi-v3-wp9-20261204",
+      "klasifikasi": "kontrak-tes",
+      "cocok_entri": [
+        "E-22",
+        "E-32"
+      ],
+      "ringkasan": "T134 sempat FAIL sesudah baris statusPlugin ditambahkan (konteks terpilih 7.999 > baku 7.979) — diperbaiki struktural: baris plugin dipersingkat + penegakan anggaran konteks terpilih memakai target 40 token lebih ketat; T134 PASS kembali tanpa mengubah ekspektasinya."
+    }
+  ],
+  "kelas_baru_belum_teregistri": [
+    {
+      "run": "d189g-bagian4-orchestrator-20261206",
+      "klasifikasi": "gerbang-manifes-blokir",
+      "ringkasan": "Sinkron resmi 1x (python3 sync.py --trigger manual, 10:57:12-10:57:13 WIB) DIBLOKIR gerbang manifes D24 (testId MANIFEST, exit 1, deterministik): 13 berkas kode D189-G berubah di luar deploy belum terdaftar di manifes. syncId null (tidak ada #87), counts null. Tidak diulang sesuai batas keras (hasil gerbang, bukan infrastruktur). Snapshot tetap v9/61 kunci SHA 588a29af; PDF penunjuk tetap sync_id 86 (isi disk berkode baru dari regenerasi 10:37: byte/SHA cocok penunjuk; Bulanan 6 hlm memuat pola X,X j 39x + label 6 Nov/1 Des + seksi Peta panas ritme hari baris 538). Produksi identik baseline sebelum-sesudah (51d9331b/d875fc99/b9f71ac9). Pemulihan: pendaftaran manifes oleh Verification Gate penutup lalu sinkron ulang 1x atas instruksi koordinator."
+    }
+  ],
+  "entri_registri_tanpa_pengawal_aktif": [
+    "E-22",
+    "E-23",
+    "E-25",
+    "E-26"
+  ]
+}
+OK REGISTRY MD: 36 entri
+OK SCOREBOARD: 172 run
+OK DIGEST: 36 pelajaran, 172 run
+OK INDEKS PESAN: 185 pesan, 148 ditanggapi, 5 terlambat

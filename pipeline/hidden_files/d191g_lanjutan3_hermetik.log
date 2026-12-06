@@ -1,0 +1,94 @@
+H01 PASS — Putar-ulang payload nyata: parse fetch_chunk memetakan medan sesuai payload fixture
+H02 PASS — Simpan fixture lewat upsert_daily: lengkap dan idempoten
+H03 PASS — Insights dari fixture: rata-rata D33, jendela, label, dan zona sesuai hitung-ulang independen
+H04 PASS — Konvensi label celah pita (D136-G): kasus celah berlabel pita bawahnya, dalam-pita tidak berubah
+H05 PASS — Aturan titik perubahan atas seri tetap: angka persis (pendukung, nilai tengah, usia segmen), artefak awal ditahan, ambang pendukung 2 ditahan vs >= 3 terbit (D108-G; angka tetap T93 pindah per D182-G)
+H06 PASS — Ketiadaan jujur: bagian payload yang absen menjadi None, bukan nol atau karangan
+H07 PASS — WP-4 Exit Gate (a): ESS menahan pola positif-palsu berautokorelasi kuat; pola sejati lolos (D173-G)
+H08 PASS — WP-4 Exit Gate (b): pembagi FDR terkunci 47 gabungan (30 W + 17 P); pensiun pola tidak mengubah pembagi (D173-G)
+H09 PASS — WP-4 Exit Gate (c): penjaga resolusi konformal — n kecil berstatus kalibrasi_data tanpa ambang; n cukup menerbitkan ambang kuantil (D173-G)
+H10 PASS — WP-4 Exit Gate (d): ACWR EWMA tak-terkopel ATL/CTL cocok hitung independen; bobot kesiapan + potongan 33 utuh (D173-G)
+H11 PASS — WP-4: stabilitas sekuensial promosi pola baru — tertahan terlihat, lolos pada evaluasi kedua berjarak >= 7 hari atau q <= 0,025 (D173-G)
+S05 PASS — Simulasi dua kelas tes (D9): BLOKIR menahan snapshot, PERINGATAN tetap terbit dan ditandai
+S06 PASS — Regresi S01 (D16): pergantian hari + data baru lolos, sinkron identik lolos, tanggal masa depan FAIL
+S07 PASS — Lonjakan perubahan record tanggal tua (> 2 hari) terdeteksi + field tercatat (A5)
+G01 PASS — Gerbang BLOKIR: jumlah hari/aktivitas tidak turun dibanding sinkron sukses terakhir
+G02 PASS — Gerbang BLOKIR: tanggal snapshot kandidat = hari ini (Asia/Jakarta)
+G03 PASS — Gerbang BLOKIR: 14 hari kandidat sama persis dengan history.db (pra-simpan R07)
+G04 PASS — Gerbang BLOKIR: kandidat tepat 14 hari, tanpa baris di luar jendela (pra-simpan R08)
+E02 PASS — Simulasi sync gagal di tengah jalan: snapshot lama tetap tampil, tidak ada snapshot setengah jadi
+K02 PASS — Sisa hari sebelum key kedaluwarsa tampil dan WARN bila ≤ 14 hari
+AD02 PASS — Simulasi: pola bergeser -> shadow 14 hari -> ambang baru diterapkan otomatis + CHANGELOG
+AD03 PASS — Simulasi: kalibrasi keluar batas aman -> tidak diterapkan otomatis, menunggu persetujuan
+AD05 PASS — Tombol 'Batalkan' mengembalikan ambang sebelumnya; riwayat dihitung ulang
+T01 PASS — Batas kategori stres dari config (D5 v2)
+V01 PASS — Fixture sintetis S1–S11 menghasilkan status yang diharapkan
+V02 PASS — Status tidak berubah jika nilai metrik pada fixture diubah (langkah x0,1)
+V03 PASS — Selisih proksi > 60 menit memunculkan 'perlu konfirmasi'; status tidak berubah
+V04 PASS — Konfirmasi manual tersimpan, mengubah status, tercatat, dan bisa dibatalkan
+V06 PASS — Ketersediaan per metrik: tidur terekam, HRV hilang -> MALAM PARSIAL
+V07 PASS — Penanda proksi relatif: menyimpang > 60 mnt dari offset 28 hari; data < 14 hari toleransi absolut 120 mnt
+V08 PASS — Antrean 'perlu konfirmasi' hanya memuat penanda 7 hari terakhir; sisanya terarsip
+H12 PASS — FP-01 SYNTHETIC_FIXTURE: tidur identik 14 hari -> SRI 100
+H13 PASS — FP-01 SYNTHETIC_FIXTURE: tidur bergantian 6 jam -> SRI rendah + pantau
+H14 PASS — FP-01 SYNTHETIC_FIXTURE: 10 hari < 14 -> objek kalibrasi_data persis
+H15 PASS — FP-01 SYNTHETIC_FIXTURE: titik tengah akhir pekan geser 3 jam -> jetlag 180
+H16 PASS — FP-01 SYNTHETIC_FIXTURE: median titik tengah tidur per kelompok hari
+H17 PASS — FP-01 SYNTHETIC_FIXTURE: tidur siang masuk kisi sirkadian
+H18 PASS — FP-01 SYNTHETIC_FIXTURE: resolusi kisi 5 menit (288 kotak, 12 per jam)
+H19 PASS — FP-01: kontrak FeaturePlugin + registri pusat sah
+H20 PASS — FP-02 SYNTHETIC_FIXTURE: hitung episode lonjakan anaerobik
+H21 PASS — FP-02 SYNTHETIC_FIXTURE: HRR sesudah puncak dari seri sintetis
+H22 PASS — FP-02 SYNTHETIC_FIXTURE: lag pendinginan ditemukan tepat
+H23 PASS — FP-02 SYNTHETIC_FIXTURE: penurunan singkat bukan pendinginan menetap
+H24 PASS — FP-02 SYNTHETIC_FIXTURE: jalan pagi bukan sesi sasaran -> kalibrasi_data
+H25 PASS — FP-02 SYNTHETIC_FIXTURE: relevansi sesi (raket ATAU berakhir >= 17:00)
+H26 PASS — FP-02 SYNTHETIC_FIXTURE: baseline malam median + sd robust (MAD x 1,4826)
+H27 PASS — FP-02 SYNTHETIC_FIXTURE: ujung-ke-ujung ATTACH series.db + lag dari seri malam
+H28 PASS — FP-03 SYNTHETIC_FIXTURE: Heat Index Steadman/Rothfusz nilai acuan
+H29 PASS — FP-03 SYNTHETIC_FIXTURE: Heat Index suhu sedang + kejujuran None
+H30 PASS — FP-03 SYNTHETIC_FIXTURE: EF = kecepatan / detak rata-rata
+H31 PASS — FP-03 SYNTHETIC_FIXTURE: regresi Theil-Sen atas garis lurus persis
+H32 PASS — FP-03 SYNTHETIC_FIXTURE: tanpa cakupan cuaca -> kalibrasi_data persis
+H33 PASS — FP-03 SYNTHETIC_FIXTURE: < 8 sesi -> kurva referensi kalibrasi_personal
+H34 PASS — FP-03 SYNTHETIC_FIXTURE: >= 8 sesi -> Theil-Sen personal menangkap penalti panas
+H35 PASS — FP-03/R-DEV-11 SYNTHETIC_FIXTURE: egress koordinat bulat + gagal-lunak luring
+H36 PASS — FP-04 SYNTHETIC_FIXTURE: matriks 3x3 lengkap + label wajib persis
+H37 PASS — FP-04 SYNTHETIC_FIXTURE: proyeksi konsisten persis dengan kesiapan.py resmi
+H38 PASS — FP-04 SYNTHETIC_FIXTURE: persentil interpolasi linear hitung tangan
+H39 PASS — FP-04 SYNTHETIC_FIXTURE: TSB & ACWR proyeksi identik fungsi resmi beban_trimp
+H40 PASS — FP-04 SYNTHETIC_FIXTURE: rentang konformal hanya aktif bila FINAL >= 60
+H41 PASS — FP-04 SYNTHETIC_FIXTURE: gerbang kecukupan jujur R-DEV-05
+H42 PASS — FP-04 SYNTHETIC_FIXTURE: sel realistis berisiko -> perhatian pantau
+H43 PASS — FP-04 SYNTHETIC_FIXTURE: zona & monotonisitas tidur pada matriks
+H44 PASS — FP-05 SYNTHETIC_FIXTURE: penjadwal ABBA/BAAB seimbang + seed 42 berulang
+H45 PASS — FP-05 SYNTHETIC_FIXTURE: migrasi v5 db_migrations membuat tabel N=1 idempoten
+H46 PASS — FP-05 SYNTHETIC_FIXTURE: CLI kontrak manageN1Trial (buat/catat/status/henti + alias Space) berjalan ujung-ke-ujung
+H47 PASS — FP-05 SYNTHETIC_FIXTURE: uji permutasi menangkap efek tanam +8 HRV
+H48 PASS — FP-05 SYNTHETIC_FIXTURE: uji permutasi menolak derau acak murni
+H49 PASS — FP-05 SYNTHETIC_FIXTURE: anti-intip — < 12 hari patuh nilai-p ditahan
+H50 PASS — FP-05 SYNTHETIC_FIXTURE: Cliff's delta hitung tangan + permutasi deterministik
+H51 PASS — FP-05 SYNTHETIC_FIXTURE: blok snapshot jujur tanpa uji aktif & anti-intip di blok
+H52 PASS — FP-06 SYNTHETIC_FIXTURE: saturasi parasimpatik sintetis menyalakan sinyal
+H53 PASS — FP-06 SYNTHETIC_FIXTURE: beban tinggi dengan CV normal tidak menyalakan sinyal
+H54 PASS — FP-06 SYNTHETIC_FIXTURE: status & penghitung persepsi jujur tanpa catatan
+H55 PASS — FP-06 SYNTHETIC_FIXTURE: CV HRV robust (MAD/median atas ln HRV) hitung tangan
+H56 PASS — FP-06 SYNTHETIC_FIXTURE: z dari distribusi robust hitung tangan
+H57 PASS — FP-06 SYNTHETIC_FIXTURE: dua dari tiga syarat -> perhatian pantau
+H58 PASS — FP-06 SYNTHETIC_FIXTURE: gerbang kecukupan jujur R-DEV-05
+H59 PASS — FP-06 SYNTHETIC_FIXTURE: persepsi siap digabungkan & tidak menyalakan sinyal sendiri
+H60 PASS — FP-07 SYNTHETIC_FIXTURE: 0 pemeriksaan -> status kalibrasi_data 0/2 jujur
+H61 PASS — FP-07 SYNTHETIC_FIXTURE: 1 pemeriksaan -> patokan dasar klinis + jendela wearable hitung tangan
+H62 PASS — FP-07 SYNTHETIC_FIXTURE: >= 2 pemeriksaan -> tabel delta longitudinal biomarker vs wearable hitung tangan
+H63 PASS — FP-07 SYNTHETIC_FIXTURE: median SRI memakai ulang fungsi FP-01 persis
+H64 PASS — FP-07 SYNTHETIC_FIXTURE: kontrak FeaturePlugin penuh di registri (7 plugin)
+H65 PASS — FP-07 SYNTHETIC_FIXTURE: batas jendela 30/90 hari SEBELUM tanggal lab ditegakkan
+H66 PASS — FP-07 SYNTHETIC_FIXTURE: parameter nilai teks (tekanan darah) tampil jujur, tidak ikut delta angka
+H67 PASS — FP-07 SYNTHETIC_FIXTURE: gerbang jujur tanpa sumber data + kontrak syarat minimum
+H68 PASS — WP-9 SYNTHETIC_FIXTURE: pemilih kata kunci chat membuka blok plugin terkait (jetlag -> FP-01), tanpa kata kunci tidak
+H69 PASS — WP-9 SYNTHETIC_FIXTURE: uji mutasi cek-angka v4 — angka plugin (SRI FP-01, jeda pendinginan FP-02) terdaftar lolos, angka karangan tertahan
+H70 PASS — WP-9 SYNTHETIC_FIXTURE: baris status 7 plugin di konteks chat < 180 token & total tetap < 8000
+H71 PASS — D189-G Bagian 3a: peta_panas_detak fixture deterministik + kontrak skema v10
+H72 PASS — D190-G SYNTHETIC_FIXTURE: pola_wawasan atas basis data rekaan beku — daftar ID terbit (W05a, W05b) + jumlah 30 diuji / 2 terbit / 28 ditahan dipatok di lapisan hermetik, deterministik dua jalan
+H73 PASS — D191-G: github_backup dua cabang ke bare repo Git lokal sementara — main masuk, state-lengkap 1 komit bergulir, pulih penuh integrity ok x3, suntikan token ditolak sebelum komit
+LAPISAN HERMETIK: 93 PASS / 0 FAIL dari 93 tes (fixture beku fixture_hermetik_v1.json, jendela 2026-11-16..2026-11-29)

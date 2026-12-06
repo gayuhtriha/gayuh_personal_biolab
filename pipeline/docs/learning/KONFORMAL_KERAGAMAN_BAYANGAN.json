@@ -1,0 +1,1323 @@
+{
+ "versi": 1,
+ "mode": "pengukuran bayangan",
+ "tampilKeUser": false,
+ "usulan": "SI-67 tahap ukur LANGSUNG",
+ "targetCakupanPersen": 90.0,
+ "kriteriaDinyatakanSebelumJalan": "Cara BERAGAM dinyatakan LEBIH BAIK hanya bila |cakupan beragam - 90%| lebih kecil dari |cakupan kronologis - 90%| dengan selisih >= 2,0 poin persen; selain itu vonisnya 'tidak terbukti lebih baik'.",
+ "parameter": {
+  "ukuranSetKalibrasi": 20,
+  "minimumHariSebelumnya": 20,
+  "pengulanganAcakPerHari": 500,
+  "benihAcak": 20261204,
+  "kuantil": "k = ceil((n+1) x 0,90) pada skor kalibrasi terurut naik; tertutup = skor evaluasi <= batas"
+ },
+ "rentangEvaluasi": {
+  "dari": "2026-10-22",
+  "sampai": "2026-12-04",
+  "hariEvaluasi": 44
+ },
+ "ringkasan": {
+  "kronologis": {
+   "hariEvaluasi": 44,
+   "tertutup": 40,
+   "cakupanPersen": 90.91,
+   "kuantilRataRata": 2.8128,
+   "kuantilTakHingga": 0
+  },
+  "beragam": {
+   "hariEvaluasi": 44,
+   "tertutup": 43,
+   "cakupanPersen": 97.73,
+   "kuantilRataRata": 4.065,
+   "kuantilTakHingga": 0
+  },
+  "acak": {
+   "hariEvaluasi": 44,
+   "pengulanganPerHari": 500,
+   "benih": 20261204,
+   "cakupanPersenRataRata": 94.59,
+   "kuantilRataRata": 3.5323
+  },
+  "komboKalibrasiRataRata": {
+   "kronologis": 4.25,
+   "beragam": 5.0
+  }
+ },
+ "cakupanPerJenisHariEvaluasi": {
+  "kronologis": {
+   "hari kerja": {
+    "hariEvaluasi": 32,
+    "tertutup": 29,
+    "cakupanPersen": 90.62
+   },
+   "akhir pekan": {
+    "hariEvaluasi": 12,
+    "tertutup": 11,
+    "cakupanPersen": 91.67
+   },
+   "hari latihan": {
+    "hariEvaluasi": 18,
+    "tertutup": 18,
+    "cakupanPersen": 100.0
+   },
+   "hari istirahat": {
+    "hariEvaluasi": 26,
+    "tertutup": 22,
+    "cakupanPersen": 84.62
+   },
+   "malam lengkap": {
+    "hariEvaluasi": 44,
+    "tertutup": 40,
+    "cakupanPersen": 90.91
+   },
+   "malam tidak lengkap": {
+    "hariEvaluasi": 0,
+    "tertutup": 0,
+    "cakupanPersen": null
+   }
+  },
+  "beragam": {
+   "hari kerja": {
+    "hariEvaluasi": 32,
+    "tertutup": 31,
+    "cakupanPersen": 96.88
+   },
+   "akhir pekan": {
+    "hariEvaluasi": 12,
+    "tertutup": 12,
+    "cakupanPersen": 100.0
+   },
+   "hari latihan": {
+    "hariEvaluasi": 18,
+    "tertutup": 18,
+    "cakupanPersen": 100.0
+   },
+   "hari istirahat": {
+    "hariEvaluasi": 26,
+    "tertutup": 25,
+    "cakupanPersen": 96.15
+   },
+   "malam lengkap": {
+    "hariEvaluasi": 44,
+    "tertutup": 43,
+    "cakupanPersen": 97.73
+   },
+   "malam tidak lengkap": {
+    "hariEvaluasi": 0,
+    "tertutup": 0,
+    "cakupanPersen": null
+   }
+  },
+  "acak": {
+   "hari kerja": {
+    "hariEvaluasi": 32,
+    "cakupanPersenRataRata": 93.79
+   },
+   "akhir pekan": {
+    "hariEvaluasi": 12,
+    "cakupanPersenRataRata": 96.72
+   },
+   "hari latihan": {
+    "hariEvaluasi": 18,
+    "cakupanPersenRataRata": 99.33
+   },
+   "hari istirahat": {
+    "hariEvaluasi": 26,
+    "cakupanPersenRataRata": 91.3
+   },
+   "malam lengkap": {
+    "hariEvaluasi": 44,
+    "cakupanPersenRataRata": 94.59
+   },
+   "malam tidak lengkap": {
+    "hariEvaluasi": 0,
+    "cakupanPersenRataRata": null
+   }
+  }
+ },
+ "vonis": {
+  "jarakKronologisKeTargetPoin": 0.91,
+  "jarakBeragamKeTargetPoin": 7.73,
+  "selisihJarakPoin": -6.82,
+  "ambangSelisihPoin": 2.0,
+  "kesimpulan": "tidak terbukti lebih baik"
+ },
+ "perTanggal": [
+  {
+   "tanggal": "2026-10-22",
+   "skor": 0.0,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 4.05,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 4.05
+  },
+  {
+   "tanggal": "2026-10-23",
+   "skor": 0.34,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 4.05,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 4.05
+  },
+  {
+   "tanggal": "2026-10-24",
+   "skor": -0.67,
+   "kombo": "pekan|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 4.05,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 4.0442
+  },
+  {
+   "tanggal": "2026-10-25",
+   "skor": 0.0,
+   "kombo": "pekan|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 4.05,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 4.0286
+  },
+  {
+   "tanggal": "2026-10-26",
+   "skor": 0.58,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 4.05,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.9967
+  },
+  {
+   "tanggal": "2026-10-27",
+   "skor": -0.88,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 4.05,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.9923
+  },
+  {
+   "tanggal": "2026-10-28",
+   "skor": 2.51,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 4.05,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 0.998,
+   "acakKuantilRataRata": 3.9583
+  },
+  {
+   "tanggal": "2026-10-29",
+   "skor": -0.67,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 4.05,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.9344
+  },
+  {
+   "tanggal": "2026-10-30",
+   "skor": -0.51,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 4.05,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.9071
+  },
+  {
+   "tanggal": "2026-10-31",
+   "skor": 0.0,
+   "kombo": "pekan|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 4.05,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.8934
+  },
+  {
+   "tanggal": "2026-11-01",
+   "skor": 0.94,
+   "kombo": "pekan|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 3.47,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.8461
+  },
+  {
+   "tanggal": "2026-11-02",
+   "skor": 2.36,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 5,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 3.04,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 0.984,
+   "acakKuantilRataRata": 3.8223
+  },
+  {
+   "tanggal": "2026-11-03",
+   "skor": 1.01,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.51,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.7618
+  },
+  {
+   "tanggal": "2026-11-04",
+   "skor": 1.69,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 0.988,
+   "acakKuantilRataRata": 3.7476
+  },
+  {
+   "tanggal": "2026-11-05",
+   "skor": -0.67,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.6934
+  },
+  {
+   "tanggal": "2026-11-06",
+   "skor": -1.01,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.6732
+  },
+  {
+   "tanggal": "2026-11-07",
+   "skor": 0.0,
+   "kombo": "pekan|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.6122
+  },
+  {
+   "tanggal": "2026-11-08",
+   "skor": 0.34,
+   "kombo": "pekan|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.5814
+  },
+  {
+   "tanggal": "2026-11-09",
+   "skor": 0.34,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.5445
+  },
+  {
+   "tanggal": "2026-11-10",
+   "skor": -0.81,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.5502
+  },
+  {
+   "tanggal": "2026-11-11",
+   "skor": 1.54,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 0.988,
+   "acakKuantilRataRata": 3.4817
+  },
+  {
+   "tanggal": "2026-11-12",
+   "skor": -0.67,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.4618
+  },
+  {
+   "tanggal": "2026-11-13",
+   "skor": 0.0,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.4058
+  },
+  {
+   "tanggal": "2026-11-14",
+   "skor": 0.75,
+   "kombo": "pekan|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 3,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.3712
+  },
+  {
+   "tanggal": "2026-11-15",
+   "skor": 0.4,
+   "kombo": "pekan|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.375
+  },
+  {
+   "tanggal": "2026-11-16",
+   "skor": 1.18,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 0.998,
+   "acakKuantilRataRata": 3.3478
+  },
+  {
+   "tanggal": "2026-11-17",
+   "skor": -0.27,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.36,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.3772
+  },
+  {
+   "tanggal": "2026-11-18",
+   "skor": 0.88,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 1.69,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.2577
+  },
+  {
+   "tanggal": "2026-11-19",
+   "skor": 2.13,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 1.69,
+   "tertutupKronologis": false,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 0.876,
+   "acakKuantilRataRata": 3.2409
+  },
+  {
+   "tanggal": "2026-11-20",
+   "skor": -1.08,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.13,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.2516
+  },
+  {
+   "tanggal": "2026-11-21",
+   "skor": -0.46,
+   "kombo": "pekan|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.13,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.1455
+  },
+  {
+   "tanggal": "2026-11-22",
+   "skor": -0.54,
+   "kombo": "pekan|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.13,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.1913
+  },
+  {
+   "tanggal": "2026-11-23",
+   "skor": 0.13,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 1.69,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.1315
+  },
+  {
+   "tanggal": "2026-11-24",
+   "skor": -0.3,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 1.69,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.0894
+  },
+  {
+   "tanggal": "2026-11-25",
+   "skor": 3.5,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 1.54,
+   "tertutupKronologis": false,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 0.3,
+   "acakKuantilRataRata": 3.0366
+  },
+  {
+   "tanggal": "2026-11-26",
+   "skor": -0.38,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.13,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.201
+  },
+  {
+   "tanggal": "2026-11-27",
+   "skor": 0.16,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.13,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.2551
+  },
+  {
+   "tanggal": "2026-11-28",
+   "skor": 3.281,
+   "kombo": "pekan|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 2.13,
+   "tertutupKronologis": false,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 0.606,
+   "acakKuantilRataRata": 3.2316
+  },
+  {
+   "tanggal": "2026-11-29",
+   "skor": -0.233,
+   "kombo": "pekan|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 3.281,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.2988
+  },
+  {
+   "tanggal": "2026-11-30",
+   "skor": -0.567,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 3.281,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.2581
+  },
+  {
+   "tanggal": "2026-12-01",
+   "skor": 2.296,
+   "kombo": "kerja|latihan|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 3.281,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 0.88,
+   "acakKuantilRataRata": 3.2238
+  },
+  {
+   "tanggal": "2026-12-02",
+   "skor": 4.38,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 3.281,
+   "tertutupKronologis": false,
+   "kuantilBeragam": 4.05,
+   "tertutupBeragam": false,
+   "acakFraksiTertutup": 0.0,
+   "acakKuantilRataRata": 3.2587
+  },
+  {
+   "tanggal": "2026-12-03",
+   "skor": 0.319,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 3.5,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.38,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.386
+  },
+  {
+   "tanggal": "2026-12-04",
+   "skor": 0.899,
+   "kombo": "kerja|istirahat|lengkap",
+   "komboKalibrasiKronologis": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboKronologis": 4,
+   "komboKalibrasiBeragam": [
+    "kerja|istirahat|lengkap",
+    "kerja|latihan|lengkap",
+    "kerja|latihan|tidak",
+    "pekan|istirahat|lengkap",
+    "pekan|latihan|lengkap"
+   ],
+   "jumlahKomboBeragam": 5,
+   "kuantilKronologis": 3.5,
+   "tertutupKronologis": true,
+   "kuantilBeragam": 4.38,
+   "tertutupBeragam": true,
+   "acakFraksiTertutup": 1.0,
+   "acakKuantilRataRata": 3.4553
+  }
+ ],
+ "catatan": "Satu hari evaluasi bernilai 100/44 = 2,27 poin persen cakupan, jadi ambang vonis 2,0 poin lebih halus daripada butir data terkecil — vonis dibaca dengan kehati-hatian itu. Hari evaluasi 2026-12-04 adalah hari berjalan (data hari itu belum final pada saat pengukuran). Skor dihitung ulang dari history.db saat modul dijalankan dengan fungsi SI-44 yang sama; skor 2026-12-02 dapat berbeda dari substrat SI-44 beku karena baseline turunan di basis data telah disegarkan sinkron sesudahnya.",
+ "basisData": {
+  "rentangData": {
+   "dari": "2026-10-01",
+   "sampai": "2026-12-04",
+   "jumlahHari": 65,
+   "hariDinilai": 64,
+   "hariTanpaSkor": 1
+  },
+  "skor": "skor ketidakwajaran radar proyek — fungsi yang sama dengan konformal_radar.py (substrat SI-44), dihitung ulang dari history.db saat jalan",
+  "jenisHari": "kerja = Senin-Jumat; latihan = ada aktivitas tercatat pada tanggal itu; malam lengkap = status_malam completeness LENGKAP",
+  "distribusiJenisHari": {
+   "hari kerja": 46,
+   "akhir pekan": 18,
+   "hari latihan": 29,
+   "hari istirahat": 35,
+   "malam lengkap": 63,
+   "malam tidak lengkap": 1
+  }
+ }
+}

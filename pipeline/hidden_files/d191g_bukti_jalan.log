@@ -1,0 +1,6 @@
+BUKTI JALAN D191-G Bagian 1 (Data Ingestion)
+jalan1: main=e0a3616f4d599827613fddf1215f67d50273d91d state=2f29b886f84def323f6f6038c74578ce1e41fd76 berkas=2031 exit 0
+jalan2: main IDENTIK e0a3616f (tanpa komit baru); state bare tetap 1 komit (hash bergulir a3ea8893d64d7cda0a53cb540345896091f328de)
+jalan3 (akhir, sesudah berkas bukti ini dibuat): main=87709411def20886d549ee360af7c5c70108c01b state=edf6e64faa5081aeff0acec28474717d1ce3e953 berkas=2032 exit 0
+suntikan token: exit 4, status dibatalkan-pindai-token, lolosPindaiToken=false, mirror uji tanpa komit
+belum-terkonfigurasi: exit 0 + status belum-terkonfigurasi (mirror uji, remote bawaan GitHub, token absen)

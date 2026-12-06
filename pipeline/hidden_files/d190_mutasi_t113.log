@@ -1,0 +1,16 @@
+[asli] invarian (a) ok=True: 10 tupel (id, arah, kekuatan, SK ESS, pFdr) identik persis
+[asli] invarian (b) ok=True: 10 pola terbit lolos seluruh aturan gerbang terdaftar
+[mutasi-i geser kekuatan/pFdr salinan snapshot] invarian (a) ok=False: tupel berbeda: [('W03', 'negatif', -0.42, (-0.63, -0.16), 0.0021), ('W08', 'negatif', -0.34, (-0.54, -0.1), 0.0172), ('W03', 'negatif', -0.42, (-0.63, -0.16), 0.0499), ('W08', 'negatif', -0.29, (-0.54, -0.1), 0.0172)]
+[mutasi-ii-a SK menyentuh nol] invarian (b) ok=False: W05a: SK [-0.1, 0.9] menyentuh/tidak terbentuk di 0
+[mutasi-ii-b pFdr 0,50] invarian (b) ok=False: W05a: pFdr 0.5 >= 0.05
+[mutasi-ii-c ESS 12] invarian (b) ok=False: W05a: ESS 12.0 < 20
+[asli] T113 utuh status=PASS (11 sub-cek)
+RINGKASAN MUTASI T113:
+  asli_invarian_a: True -> OK
+  asli_invarian_b: True -> OK
+  mutasi_i_invarian_a_gagal: True -> OK
+  mutasi_iia_invarian_b_gagal: True -> OK
+  mutasi_iib_invarian_b_gagal: True -> OK
+  mutasi_iic_invarian_b_gagal: True -> OK
+  asli_t113_pass: True -> OK
+MUTASI_T113_SEMUA_OK

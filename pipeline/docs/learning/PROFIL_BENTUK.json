@@ -1,0 +1,1576 @@
+{
+ "versi": 1,
+ "mode": "bayangan",
+ "tampilKeUser": false,
+ "usulan": "SI-45 tahap bayangan",
+ "status": "terhitung",
+ "metode": {
+  "algoritma": "matrix profile eksak (jarak z-normalisasi Euclidean, tetangga terdekat non-tumpang-tindih di dalam hari yang sama)",
+  "panjangSubsekuens": "15 sampel (30 menit, jeda 120 detik)",
+  "zonaEksklusi": "15 sampel",
+  "cakupan": "64 hari berseri, 33744 titik detak"
+ },
+ "verifikasiSilang": {
+  "silangKasar": {
+   "tanggal": "2026-10-02",
+   "titikDipakai": 200,
+   "selisihProfilMaks": 3.1086244689504383e-15,
+   "lolos": true
+  },
+  "diskordTertanam": {
+   "posisiTanam": 200,
+   "indeksDitemukan": 214,
+   "lolos": true
+  }
+ },
+ "detikDiVenv": 1.58,
+ "diskordTeratas": [
+  {
+   "tanggal": "2026-10-13",
+   "mulai": "08:58",
+   "sampai": "09:26",
+   "skor": 4.07,
+   "segmen": {
+    "rataRata": 69.2,
+    "min": 65,
+    "maks": 74
+   },
+   "tetanggaTerdekat": {
+    "mulai": "15:24",
+    "sampai": "15:52",
+    "rataRata": 68.5
+   },
+   "kalimat": "Segmen pukul 08:58–09:26 pada 2026-10-13 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 4.07); kemiripan terdekatnya pun hanya segmen pukul 15:24–15:52."
+  },
+  {
+   "tanggal": "2026-11-10",
+   "mulai": "01:12",
+   "sampai": "01:40",
+   "skor": 4.0,
+   "segmen": {
+    "rataRata": 49.3,
+    "min": 47,
+    "maks": 51
+   },
+   "tetanggaTerdekat": {
+    "mulai": "18:40",
+    "sampai": "19:08",
+    "rataRata": 89.5
+   },
+   "kalimat": "Segmen pukul 01:12–01:40 pada 2026-11-10 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 4.0); kemiripan terdekatnya pun hanya segmen pukul 18:40–19:08."
+  },
+  {
+   "tanggal": "2026-10-01",
+   "mulai": "19:22",
+   "sampai": "19:50",
+   "skor": 3.96,
+   "segmen": {
+    "rataRata": 65.2,
+    "min": 58,
+    "maks": 72
+   },
+   "tetanggaTerdekat": {
+    "mulai": "22:08",
+    "sampai": "22:36",
+    "rataRata": 59.2
+   },
+   "kalimat": "Segmen pukul 19:22–19:50 pada 2026-10-01 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.96); kemiripan terdekatnya pun hanya segmen pukul 22:08–22:36."
+  },
+  {
+   "tanggal": "2026-10-26",
+   "mulai": "09:38",
+   "sampai": "10:06",
+   "skor": 3.95,
+   "segmen": {
+    "rataRata": 66.5,
+    "min": 61,
+    "maks": 73
+   },
+   "tetanggaTerdekat": {
+    "mulai": "04:44",
+    "sampai": "05:12",
+    "rataRata": 56.1
+   },
+   "kalimat": "Segmen pukul 09:38–10:06 pada 2026-10-26 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.95); kemiripan terdekatnya pun hanya segmen pukul 04:44–05:12."
+  },
+  {
+   "tanggal": "2026-11-02",
+   "mulai": "00:40",
+   "sampai": "01:08",
+   "skor": 3.9,
+   "segmen": {
+    "rataRata": 61.3,
+    "min": 58,
+    "maks": 65
+   },
+   "tetanggaTerdekat": {
+    "mulai": "04:50",
+    "sampai": "05:18",
+    "rataRata": 63.1
+   },
+   "kalimat": "Segmen pukul 00:40–01:08 pada 2026-11-02 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.9); kemiripan terdekatnya pun hanya segmen pukul 04:50–05:18."
+  },
+  {
+   "tanggal": "2026-10-17",
+   "mulai": "05:44",
+   "sampai": "06:12",
+   "skor": 3.88,
+   "segmen": {
+    "rataRata": 56.9,
+    "min": 53,
+    "maks": 61
+   },
+   "tetanggaTerdekat": {
+    "mulai": "02:04",
+    "sampai": "02:32",
+    "rataRata": 57.7
+   },
+   "kalimat": "Segmen pukul 05:44–06:12 pada 2026-10-17 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.88); kemiripan terdekatnya pun hanya segmen pukul 02:04–02:32."
+  },
+  {
+   "tanggal": "2026-10-10",
+   "mulai": "02:40",
+   "sampai": "03:08",
+   "skor": 3.85,
+   "segmen": {
+    "rataRata": 57.5,
+    "min": 54,
+    "maks": 60
+   },
+   "tetanggaTerdekat": {
+    "mulai": "06:04",
+    "sampai": "06:32",
+    "rataRata": 63.2
+   },
+   "kalimat": "Segmen pukul 02:40–03:08 pada 2026-10-10 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.85); kemiripan terdekatnya pun hanya segmen pukul 06:04–06:32."
+  },
+  {
+   "tanggal": "2026-10-11",
+   "mulai": "02:08",
+   "sampai": "02:36",
+   "skor": 3.84,
+   "segmen": {
+    "rataRata": 58.3,
+    "min": 55,
+    "maks": 64
+   },
+   "tetanggaTerdekat": {
+    "mulai": "01:18",
+    "sampai": "01:46",
+    "rataRata": 58.9
+   },
+   "kalimat": "Segmen pukul 02:08–02:36 pada 2026-10-11 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.84); kemiripan terdekatnya pun hanya segmen pukul 01:18–01:46."
+  }
+ ],
+ "perHari": [
+  {
+   "tanggal": "2026-10-01",
+   "jumlahTitik": 127,
+   "diskord": {
+    "tanggal": "2026-10-01",
+    "mulai": "19:22",
+    "sampai": "19:50",
+    "skor": 3.96,
+    "segmen": {
+     "rataRata": 65.2,
+     "min": 58,
+     "maks": 72
+    },
+    "tetanggaTerdekat": {
+     "mulai": "22:08",
+     "sampai": "22:36",
+     "rataRata": 59.2
+    },
+    "kalimat": "Segmen pukul 19:22–19:50 pada 2026-10-01 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.96); kemiripan terdekatnya pun hanya segmen pukul 22:08–22:36."
+   },
+   "motifSkor": 1.74
+  },
+  {
+   "tanggal": "2026-10-02",
+   "jumlahTitik": 597,
+   "diskord": {
+    "tanggal": "2026-10-02",
+    "mulai": "04:10",
+    "sampai": "04:38",
+    "skor": 3.79,
+    "segmen": {
+     "rataRata": 54.0,
+     "min": 48,
+     "maks": 59
+    },
+    "tetanggaTerdekat": {
+     "mulai": "23:04",
+     "sampai": "23:32",
+     "rataRata": 51.7
+    },
+    "kalimat": "Segmen pukul 04:10–04:38 pada 2026-10-02 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.79); kemiripan terdekatnya pun hanya segmen pukul 23:04–23:32."
+   },
+   "motifSkor": 1.02
+  },
+  {
+   "tanggal": "2026-10-03",
+   "jumlahTitik": 654,
+   "diskord": {
+    "tanggal": "2026-10-03",
+    "mulai": "00:16",
+    "sampai": "00:44",
+    "skor": 3.67,
+    "segmen": {
+     "rataRata": 54.0,
+     "min": 49,
+     "maks": 58
+    },
+    "tetanggaTerdekat": {
+     "mulai": "02:08",
+     "sampai": "02:36",
+     "rataRata": 59.7
+    },
+    "kalimat": "Segmen pukul 00:16–00:44 pada 2026-10-03 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.67); kemiripan terdekatnya pun hanya segmen pukul 02:08–02:36."
+   },
+   "motifSkor": 0.97
+  },
+  {
+   "tanggal": "2026-10-04",
+   "jumlahTitik": 564,
+   "diskord": {
+    "tanggal": "2026-10-04",
+    "mulai": "04:30",
+    "sampai": "04:58",
+    "skor": 3.66,
+    "segmen": {
+     "rataRata": 58.0,
+     "min": 53,
+     "maks": 64
+    },
+    "tetanggaTerdekat": {
+     "mulai": "15:48",
+     "sampai": "16:16",
+     "rataRata": 64.6
+    },
+    "kalimat": "Segmen pukul 04:30–04:58 pada 2026-10-04 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.66); kemiripan terdekatnya pun hanya segmen pukul 15:48–16:16."
+   },
+   "motifSkor": 1.12
+  },
+  {
+   "tanggal": "2026-10-05",
+   "jumlahTitik": 523,
+   "diskord": {
+    "tanggal": "2026-10-05",
+    "mulai": "09:28",
+    "sampai": "09:56",
+    "skor": 3.31,
+    "segmen": {
+     "rataRata": 70.2,
+     "min": 63,
+     "maks": 85
+    },
+    "tetanggaTerdekat": {
+     "mulai": "07:48",
+     "sampai": "08:16",
+     "rataRata": 90.9
+    },
+    "kalimat": "Segmen pukul 09:28–09:56 pada 2026-10-05 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.31); kemiripan terdekatnya pun hanya segmen pukul 07:48–08:16."
+   },
+   "motifSkor": 1.16
+  },
+  {
+   "tanggal": "2026-10-06",
+   "jumlahTitik": 650,
+   "diskord": {
+    "tanggal": "2026-10-06",
+    "mulai": "10:12",
+    "sampai": "10:40",
+    "skor": 3.54,
+    "segmen": {
+     "rataRata": 67.2,
+     "min": 62,
+     "maks": 73
+    },
+    "tetanggaTerdekat": {
+     "mulai": "01:10",
+     "sampai": "01:38",
+     "rataRata": 56.1
+    },
+    "kalimat": "Segmen pukul 10:12–10:40 pada 2026-10-06 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.54); kemiripan terdekatnya pun hanya segmen pukul 01:10–01:38."
+   },
+   "motifSkor": 1.0
+  },
+  {
+   "tanggal": "2026-10-07",
+   "jumlahTitik": 620,
+   "diskord": {
+    "tanggal": "2026-10-07",
+    "mulai": "21:44",
+    "sampai": "22:12",
+    "skor": 3.78,
+    "segmen": {
+     "rataRata": 59.9,
+     "min": 53,
+     "maks": 64
+    },
+    "tetanggaTerdekat": {
+     "mulai": "10:56",
+     "sampai": "11:24",
+     "rataRata": 65.9
+    },
+    "kalimat": "Segmen pukul 21:44–22:12 pada 2026-10-07 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.78); kemiripan terdekatnya pun hanya segmen pukul 10:56–11:24."
+   },
+   "motifSkor": 1.08
+  },
+  {
+   "tanggal": "2026-10-08",
+   "jumlahTitik": 577,
+   "diskord": {
+    "tanggal": "2026-10-08",
+    "mulai": "14:52",
+    "sampai": "15:20",
+    "skor": 3.7,
+    "segmen": {
+     "rataRata": 62.7,
+     "min": 58,
+     "maks": 68
+    },
+    "tetanggaTerdekat": {
+     "mulai": "12:18",
+     "sampai": "12:46",
+     "rataRata": 53.5
+    },
+    "kalimat": "Segmen pukul 14:52–15:20 pada 2026-10-08 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.7); kemiripan terdekatnya pun hanya segmen pukul 12:18–12:46."
+   },
+   "motifSkor": 1.2
+  },
+  {
+   "tanggal": "2026-10-09",
+   "jumlahTitik": 589,
+   "diskord": {
+    "tanggal": "2026-10-09",
+    "mulai": "13:02",
+    "sampai": "13:30",
+    "skor": 3.57,
+    "segmen": {
+     "rataRata": 77.7,
+     "min": 66,
+     "maks": 87
+    },
+    "tetanggaTerdekat": {
+     "mulai": "11:54",
+     "sampai": "12:22",
+     "rataRata": 77.1
+    },
+    "kalimat": "Segmen pukul 13:02–13:30 pada 2026-10-09 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.57); kemiripan terdekatnya pun hanya segmen pukul 11:54–12:22."
+   },
+   "motifSkor": 0.99
+  },
+  {
+   "tanggal": "2026-10-10",
+   "jumlahTitik": 445,
+   "diskord": {
+    "tanggal": "2026-10-10",
+    "mulai": "02:40",
+    "sampai": "03:08",
+    "skor": 3.85,
+    "segmen": {
+     "rataRata": 57.5,
+     "min": 54,
+     "maks": 60
+    },
+    "tetanggaTerdekat": {
+     "mulai": "06:04",
+     "sampai": "06:32",
+     "rataRata": 63.2
+    },
+    "kalimat": "Segmen pukul 02:40–03:08 pada 2026-10-10 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.85); kemiripan terdekatnya pun hanya segmen pukul 06:04–06:32."
+   },
+   "motifSkor": 0.75
+  },
+  {
+   "tanggal": "2026-10-11",
+   "jumlahTitik": 363,
+   "diskord": {
+    "tanggal": "2026-10-11",
+    "mulai": "02:08",
+    "sampai": "02:36",
+    "skor": 3.84,
+    "segmen": {
+     "rataRata": 58.3,
+     "min": 55,
+     "maks": 64
+    },
+    "tetanggaTerdekat": {
+     "mulai": "01:18",
+     "sampai": "01:46",
+     "rataRata": 58.9
+    },
+    "kalimat": "Segmen pukul 02:08–02:36 pada 2026-10-11 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.84); kemiripan terdekatnya pun hanya segmen pukul 01:18–01:46."
+   },
+   "motifSkor": 0.89
+  },
+  {
+   "tanggal": "2026-10-12",
+   "jumlahTitik": 627,
+   "diskord": {
+    "tanggal": "2026-10-12",
+    "mulai": "02:04",
+    "sampai": "02:32",
+    "skor": 3.65,
+    "segmen": {
+     "rataRata": 59.4,
+     "min": 57,
+     "maks": 64
+    },
+    "tetanggaTerdekat": {
+     "mulai": "19:36",
+     "sampai": "20:04",
+     "rataRata": 96.5
+    },
+    "kalimat": "Segmen pukul 02:04–02:32 pada 2026-10-12 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.65); kemiripan terdekatnya pun hanya segmen pukul 19:36–20:04."
+   },
+   "motifSkor": 0.89
+  },
+  {
+   "tanggal": "2026-10-13",
+   "jumlahTitik": 441,
+   "diskord": {
+    "tanggal": "2026-10-13",
+    "mulai": "08:58",
+    "sampai": "09:26",
+    "skor": 4.07,
+    "segmen": {
+     "rataRata": 69.2,
+     "min": 65,
+     "maks": 74
+    },
+    "tetanggaTerdekat": {
+     "mulai": "15:24",
+     "sampai": "15:52",
+     "rataRata": 68.5
+    },
+    "kalimat": "Segmen pukul 08:58–09:26 pada 2026-10-13 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 4.07); kemiripan terdekatnya pun hanya segmen pukul 15:24–15:52."
+   },
+   "motifSkor": 1.04
+  },
+  {
+   "tanggal": "2026-10-14",
+   "jumlahTitik": 512,
+   "diskord": {
+    "tanggal": "2026-10-14",
+    "mulai": "03:18",
+    "sampai": "03:46",
+    "skor": 3.26,
+    "segmen": {
+     "rataRata": 62.4,
+     "min": 58,
+     "maks": 67
+    },
+    "tetanggaTerdekat": {
+     "mulai": "14:50",
+     "sampai": "15:18",
+     "rataRata": 69.0
+    },
+    "kalimat": "Segmen pukul 03:18–03:46 pada 2026-10-14 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.26); kemiripan terdekatnya pun hanya segmen pukul 14:50–15:18."
+   },
+   "motifSkor": 1.14
+  },
+  {
+   "tanggal": "2026-10-15",
+   "jumlahTitik": 506,
+   "diskord": {
+    "tanggal": "2026-10-15",
+    "mulai": "23:28",
+    "sampai": "23:56",
+    "skor": 3.56,
+    "segmen": {
+     "rataRata": 58.6,
+     "min": 53,
+     "maks": 63
+    },
+    "tetanggaTerdekat": {
+     "mulai": "09:16",
+     "sampai": "09:44",
+     "rataRata": 65.7
+    },
+    "kalimat": "Segmen pukul 23:28–23:56 pada 2026-10-15 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.56); kemiripan terdekatnya pun hanya segmen pukul 09:16–09:44."
+   },
+   "motifSkor": 1.1
+  },
+  {
+   "tanggal": "2026-10-16",
+   "jumlahTitik": 618,
+   "diskord": {
+    "tanggal": "2026-10-16",
+    "mulai": "04:30",
+    "sampai": "04:58",
+    "skor": 3.49,
+    "segmen": {
+     "rataRata": 60.0,
+     "min": 54,
+     "maks": 67
+    },
+    "tetanggaTerdekat": {
+     "mulai": "15:30",
+     "sampai": "15:58",
+     "rataRata": 63.5
+    },
+    "kalimat": "Segmen pukul 04:30–04:58 pada 2026-10-16 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.49); kemiripan terdekatnya pun hanya segmen pukul 15:30–15:58."
+   },
+   "motifSkor": 0.87
+  },
+  {
+   "tanggal": "2026-10-17",
+   "jumlahTitik": 505,
+   "diskord": {
+    "tanggal": "2026-10-17",
+    "mulai": "05:44",
+    "sampai": "06:12",
+    "skor": 3.88,
+    "segmen": {
+     "rataRata": 56.9,
+     "min": 53,
+     "maks": 61
+    },
+    "tetanggaTerdekat": {
+     "mulai": "02:04",
+     "sampai": "02:32",
+     "rataRata": 57.7
+    },
+    "kalimat": "Segmen pukul 05:44–06:12 pada 2026-10-17 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.88); kemiripan terdekatnya pun hanya segmen pukul 02:04–02:32."
+   },
+   "motifSkor": 1.12
+  },
+  {
+   "tanggal": "2026-10-18",
+   "jumlahTitik": 311,
+   "diskord": {
+    "tanggal": "2026-10-18",
+    "mulai": "01:36",
+    "sampai": "02:04",
+    "skor": 3.83,
+    "segmen": {
+     "rataRata": 56.8,
+     "min": 52,
+     "maks": 61
+    },
+    "tetanggaTerdekat": {
+     "mulai": "03:06",
+     "sampai": "03:34",
+     "rataRata": 59.1
+    },
+    "kalimat": "Segmen pukul 01:36–02:04 pada 2026-10-18 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.83); kemiripan terdekatnya pun hanya segmen pukul 03:06–03:34."
+   },
+   "motifSkor": 0.92
+  },
+  {
+   "tanggal": "2026-10-19",
+   "jumlahTitik": 610,
+   "diskord": {
+    "tanggal": "2026-10-19",
+    "mulai": "23:20",
+    "sampai": "23:48",
+    "skor": 3.71,
+    "segmen": {
+     "rataRata": 58.1,
+     "min": 55,
+     "maks": 63
+    },
+    "tetanggaTerdekat": {
+     "mulai": "08:22",
+     "sampai": "08:50",
+     "rataRata": 78.9
+    },
+    "kalimat": "Segmen pukul 23:20–23:48 pada 2026-10-19 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.71); kemiripan terdekatnya pun hanya segmen pukul 08:22–08:50."
+   },
+   "motifSkor": 1.44
+  },
+  {
+   "tanggal": "2026-10-20",
+   "jumlahTitik": 632,
+   "diskord": {
+    "tanggal": "2026-10-20",
+    "mulai": "08:20",
+    "sampai": "08:48",
+    "skor": 3.62,
+    "segmen": {
+     "rataRata": 67.3,
+     "min": 63,
+     "maks": 70
+    },
+    "tetanggaTerdekat": {
+     "mulai": "10:02",
+     "sampai": "10:30",
+     "rataRata": 63.9
+    },
+    "kalimat": "Segmen pukul 08:20–08:48 pada 2026-10-20 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.62); kemiripan terdekatnya pun hanya segmen pukul 10:02–10:30."
+   },
+   "motifSkor": 1.43
+  },
+  {
+   "tanggal": "2026-10-21",
+   "jumlahTitik": 510,
+   "diskord": {
+    "tanggal": "2026-10-21",
+    "mulai": "10:54",
+    "sampai": "11:22",
+    "skor": 3.77,
+    "segmen": {
+     "rataRata": 59.5,
+     "min": 51,
+     "maks": 63
+    },
+    "tetanggaTerdekat": {
+     "mulai": "01:04",
+     "sampai": "01:32",
+     "rataRata": 67.7
+    },
+    "kalimat": "Segmen pukul 10:54–11:22 pada 2026-10-21 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.77); kemiripan terdekatnya pun hanya segmen pukul 01:04–01:32."
+   },
+   "motifSkor": 1.01
+  },
+  {
+   "tanggal": "2026-10-22",
+   "jumlahTitik": 601,
+   "diskord": {
+    "tanggal": "2026-10-22",
+    "mulai": "01:38",
+    "sampai": "02:06",
+    "skor": 3.46,
+    "segmen": {
+     "rataRata": 58.4,
+     "min": 56,
+     "maks": 62
+    },
+    "tetanggaTerdekat": {
+     "mulai": "09:32",
+     "sampai": "10:00",
+     "rataRata": 65.2
+    },
+    "kalimat": "Segmen pukul 01:38–02:06 pada 2026-10-22 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.46); kemiripan terdekatnya pun hanya segmen pukul 09:32–10:00."
+   },
+   "motifSkor": 0.89
+  },
+  {
+   "tanggal": "2026-10-23",
+   "jumlahTitik": 516,
+   "diskord": {
+    "tanggal": "2026-10-23",
+    "mulai": "01:34",
+    "sampai": "02:02",
+    "skor": 3.84,
+    "segmen": {
+     "rataRata": 56.9,
+     "min": 52,
+     "maks": 59
+    },
+    "tetanggaTerdekat": {
+     "mulai": "13:40",
+     "sampai": "14:08",
+     "rataRata": 74.1
+    },
+    "kalimat": "Segmen pukul 01:34–02:02 pada 2026-10-23 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.84); kemiripan terdekatnya pun hanya segmen pukul 13:40–14:08."
+   },
+   "motifSkor": 1.17
+  },
+  {
+   "tanggal": "2026-10-24",
+   "jumlahTitik": 539,
+   "diskord": {
+    "tanggal": "2026-10-24",
+    "mulai": "10:18",
+    "sampai": "10:46",
+    "skor": 3.49,
+    "segmen": {
+     "rataRata": 69.1,
+     "min": 65,
+     "maks": 73
+    },
+    "tetanggaTerdekat": {
+     "mulai": "03:32",
+     "sampai": "04:00",
+     "rataRata": 52.7
+    },
+    "kalimat": "Segmen pukul 10:18–10:46 pada 2026-10-24 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.49); kemiripan terdekatnya pun hanya segmen pukul 03:32–04:00."
+   },
+   "motifSkor": 1.02
+  },
+  {
+   "tanggal": "2026-10-25",
+   "jumlahTitik": 469,
+   "diskord": {
+    "tanggal": "2026-10-25",
+    "mulai": "02:48",
+    "sampai": "03:16",
+    "skor": 3.69,
+    "segmen": {
+     "rataRata": 56.9,
+     "min": 53,
+     "maks": 61
+    },
+    "tetanggaTerdekat": {
+     "mulai": "05:02",
+     "sampai": "05:30",
+     "rataRata": 57.8
+    },
+    "kalimat": "Segmen pukul 02:48–03:16 pada 2026-10-25 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.69); kemiripan terdekatnya pun hanya segmen pukul 05:02–05:30."
+   },
+   "motifSkor": 0.98
+  },
+  {
+   "tanggal": "2026-10-26",
+   "jumlahTitik": 634,
+   "diskord": {
+    "tanggal": "2026-10-26",
+    "mulai": "09:38",
+    "sampai": "10:06",
+    "skor": 3.95,
+    "segmen": {
+     "rataRata": 66.5,
+     "min": 61,
+     "maks": 73
+    },
+    "tetanggaTerdekat": {
+     "mulai": "04:44",
+     "sampai": "05:12",
+     "rataRata": 56.1
+    },
+    "kalimat": "Segmen pukul 09:38–10:06 pada 2026-10-26 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.95); kemiripan terdekatnya pun hanya segmen pukul 04:44–05:12."
+   },
+   "motifSkor": 1.11
+  },
+  {
+   "tanggal": "2026-10-27",
+   "jumlahTitik": 632,
+   "diskord": {
+    "tanggal": "2026-10-27",
+    "mulai": "02:12",
+    "sampai": "02:40",
+    "skor": 3.72,
+    "segmen": {
+     "rataRata": 55.4,
+     "min": 49,
+     "maks": 60
+    },
+    "tetanggaTerdekat": {
+     "mulai": "04:18",
+     "sampai": "04:46",
+     "rataRata": 54.8
+    },
+    "kalimat": "Segmen pukul 02:12–02:40 pada 2026-10-27 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.72); kemiripan terdekatnya pun hanya segmen pukul 04:18–04:46."
+   },
+   "motifSkor": 1.23
+  },
+  {
+   "tanggal": "2026-10-28",
+   "jumlahTitik": 661,
+   "diskord": {
+    "tanggal": "2026-10-28",
+    "mulai": "09:14",
+    "sampai": "09:42",
+    "skor": 3.57,
+    "segmen": {
+     "rataRata": 72.2,
+     "min": 66,
+     "maks": 76
+    },
+    "tetanggaTerdekat": {
+     "mulai": "08:30",
+     "sampai": "08:58",
+     "rataRata": 74.7
+    },
+    "kalimat": "Segmen pukul 09:14–09:42 pada 2026-10-28 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.57); kemiripan terdekatnya pun hanya segmen pukul 08:30–08:58."
+   },
+   "motifSkor": 1.11
+  },
+  {
+   "tanggal": "2026-10-29",
+   "jumlahTitik": 597,
+   "diskord": {
+    "tanggal": "2026-10-29",
+    "mulai": "01:48",
+    "sampai": "02:16",
+    "skor": 3.56,
+    "segmen": {
+     "rataRata": 53.4,
+     "min": 51,
+     "maks": 57
+    },
+    "tetanggaTerdekat": {
+     "mulai": "23:04",
+     "sampai": "23:32",
+     "rataRata": 57.9
+    },
+    "kalimat": "Segmen pukul 01:48–02:16 pada 2026-10-29 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.56); kemiripan terdekatnya pun hanya segmen pukul 23:04–23:32."
+   },
+   "motifSkor": 1.21
+  },
+  {
+   "tanggal": "2026-10-30",
+   "jumlahTitik": 618,
+   "diskord": {
+    "tanggal": "2026-10-30",
+    "mulai": "10:18",
+    "sampai": "10:46",
+    "skor": 3.6,
+    "segmen": {
+     "rataRata": 64.5,
+     "min": 59,
+     "maks": 72
+    },
+    "tetanggaTerdekat": {
+     "mulai": "02:02",
+     "sampai": "02:30",
+     "rataRata": 59.3
+    },
+    "kalimat": "Segmen pukul 10:18–10:46 pada 2026-10-30 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.6); kemiripan terdekatnya pun hanya segmen pukul 02:02–02:30."
+   },
+   "motifSkor": 1.22
+  },
+  {
+   "tanggal": "2026-10-31",
+   "jumlahTitik": 611,
+   "diskord": {
+    "tanggal": "2026-10-31",
+    "mulai": "01:30",
+    "sampai": "01:58",
+    "skor": 3.47,
+    "segmen": {
+     "rataRata": 58.2,
+     "min": 54,
+     "maks": 65
+    },
+    "tetanggaTerdekat": {
+     "mulai": "23:30",
+     "sampai": "23:58",
+     "rataRata": 56.4
+    },
+    "kalimat": "Segmen pukul 01:30–01:58 pada 2026-10-31 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.47); kemiripan terdekatnya pun hanya segmen pukul 23:30–23:58."
+   },
+   "motifSkor": 0.69
+  },
+  {
+   "tanggal": "2026-11-01",
+   "jumlahTitik": 360,
+   "diskord": {
+    "tanggal": "2026-11-01",
+    "mulai": "03:36",
+    "sampai": "04:04",
+    "skor": 3.45,
+    "segmen": {
+     "rataRata": 58.9,
+     "min": 55,
+     "maks": 67
+    },
+    "tetanggaTerdekat": {
+     "mulai": "05:10",
+     "sampai": "05:38",
+     "rataRata": 58.0
+    },
+    "kalimat": "Segmen pukul 03:36–04:04 pada 2026-11-01 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.45); kemiripan terdekatnya pun hanya segmen pukul 05:10–05:38."
+   },
+   "motifSkor": 1.25
+  },
+  {
+   "tanggal": "2026-11-02",
+   "jumlahTitik": 502,
+   "diskord": {
+    "tanggal": "2026-11-02",
+    "mulai": "00:40",
+    "sampai": "01:08",
+    "skor": 3.9,
+    "segmen": {
+     "rataRata": 61.3,
+     "min": 58,
+     "maks": 65
+    },
+    "tetanggaTerdekat": {
+     "mulai": "04:50",
+     "sampai": "05:18",
+     "rataRata": 63.1
+    },
+    "kalimat": "Segmen pukul 00:40–01:08 pada 2026-11-02 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.9); kemiripan terdekatnya pun hanya segmen pukul 04:50–05:18."
+   },
+   "motifSkor": 1.03
+  },
+  {
+   "tanggal": "2026-11-03",
+   "jumlahTitik": 626,
+   "diskord": {
+    "tanggal": "2026-11-03",
+    "mulai": "16:06",
+    "sampai": "16:34",
+    "skor": 3.41,
+    "segmen": {
+     "rataRata": 76.3,
+     "min": 67,
+     "maks": 83
+    },
+    "tetanggaTerdekat": {
+     "mulai": "04:18",
+     "sampai": "04:46",
+     "rataRata": 59.0
+    },
+    "kalimat": "Segmen pukul 16:06–16:34 pada 2026-11-03 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.41); kemiripan terdekatnya pun hanya segmen pukul 04:18–04:46."
+   },
+   "motifSkor": 0.98
+  },
+  {
+   "tanggal": "2026-11-04",
+   "jumlahTitik": 555,
+   "diskord": {
+    "tanggal": "2026-11-04",
+    "mulai": "02:46",
+    "sampai": "03:14",
+    "skor": 3.57,
+    "segmen": {
+     "rataRata": 62.7,
+     "min": 60,
+     "maks": 67
+    },
+    "tetanggaTerdekat": {
+     "mulai": "04:10",
+     "sampai": "04:38",
+     "rataRata": 63.7
+    },
+    "kalimat": "Segmen pukul 02:46–03:14 pada 2026-11-04 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.57); kemiripan terdekatnya pun hanya segmen pukul 04:10–04:38."
+   },
+   "motifSkor": 1.25
+  },
+  {
+   "tanggal": "2026-11-05",
+   "jumlahTitik": 563,
+   "diskord": {
+    "tanggal": "2026-11-05",
+    "mulai": "03:14",
+    "sampai": "03:42",
+    "skor": 3.6,
+    "segmen": {
+     "rataRata": 54.3,
+     "min": 48,
+     "maks": 59
+    },
+    "tetanggaTerdekat": {
+     "mulai": "02:16",
+     "sampai": "02:44",
+     "rataRata": 60.5
+    },
+    "kalimat": "Segmen pukul 03:14–03:42 pada 2026-11-05 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.6); kemiripan terdekatnya pun hanya segmen pukul 02:16–02:44."
+   },
+   "motifSkor": 0.7
+  },
+  {
+   "tanggal": "2026-11-06",
+   "jumlahTitik": 580,
+   "diskord": {
+    "tanggal": "2026-11-06",
+    "mulai": "17:32",
+    "sampai": "18:00",
+    "skor": 3.64,
+    "segmen": {
+     "rataRata": 137.7,
+     "min": 136,
+     "maks": 139
+    },
+    "tetanggaTerdekat": {
+     "mulai": "04:40",
+     "sampai": "05:08",
+     "rataRata": 56.5
+    },
+    "kalimat": "Segmen pukul 17:32–18:00 pada 2026-11-06 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.64); kemiripan terdekatnya pun hanya segmen pukul 04:40–05:08."
+   },
+   "motifSkor": 1.0
+  },
+  {
+   "tanggal": "2026-11-07",
+   "jumlahTitik": 609,
+   "diskord": {
+    "tanggal": "2026-11-07",
+    "mulai": "09:46",
+    "sampai": "10:14",
+    "skor": 3.36,
+    "segmen": {
+     "rataRata": 72.6,
+     "min": 69,
+     "maks": 78
+    },
+    "tetanggaTerdekat": {
+     "mulai": "22:12",
+     "sampai": "22:40",
+     "rataRata": 61.4
+    },
+    "kalimat": "Segmen pukul 09:46–10:14 pada 2026-11-07 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.36); kemiripan terdekatnya pun hanya segmen pukul 22:12–22:40."
+   },
+   "motifSkor": 0.69
+  },
+  {
+   "tanggal": "2026-11-08",
+   "jumlahTitik": 403,
+   "diskord": {
+    "tanggal": "2026-11-08",
+    "mulai": "13:30",
+    "sampai": "13:58",
+    "skor": 3.63,
+    "segmen": {
+     "rataRata": 70.6,
+     "min": 66,
+     "maks": 75
+    },
+    "tetanggaTerdekat": {
+     "mulai": "03:52",
+     "sampai": "04:20",
+     "rataRata": 57.6
+    },
+    "kalimat": "Segmen pukul 13:30–13:58 pada 2026-11-08 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.63); kemiripan terdekatnya pun hanya segmen pukul 03:52–04:20."
+   },
+   "motifSkor": 1.22
+  },
+  {
+   "tanggal": "2026-11-09",
+   "jumlahTitik": 489,
+   "diskord": {
+    "tanggal": "2026-11-09",
+    "mulai": "02:32",
+    "sampai": "03:00",
+    "skor": 3.6,
+    "segmen": {
+     "rataRata": 57.1,
+     "min": 54,
+     "maks": 60
+    },
+    "tetanggaTerdekat": {
+     "mulai": "07:56",
+     "sampai": "08:24",
+     "rataRata": 82.3
+    },
+    "kalimat": "Segmen pukul 02:32–03:00 pada 2026-11-09 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.6); kemiripan terdekatnya pun hanya segmen pukul 07:56–08:24."
+   },
+   "motifSkor": 1.34
+  },
+  {
+   "tanggal": "2026-11-10",
+   "jumlahTitik": 656,
+   "diskord": {
+    "tanggal": "2026-11-10",
+    "mulai": "01:12",
+    "sampai": "01:40",
+    "skor": 4.0,
+    "segmen": {
+     "rataRata": 49.3,
+     "min": 47,
+     "maks": 51
+    },
+    "tetanggaTerdekat": {
+     "mulai": "18:40",
+     "sampai": "19:08",
+     "rataRata": 89.5
+    },
+    "kalimat": "Segmen pukul 01:12–01:40 pada 2026-11-10 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 4.0); kemiripan terdekatnya pun hanya segmen pukul 18:40–19:08."
+   },
+   "motifSkor": 0.99
+  },
+  {
+   "tanggal": "2026-11-11",
+   "jumlahTitik": 485,
+   "diskord": {
+    "tanggal": "2026-11-11",
+    "mulai": "06:34",
+    "sampai": "07:02",
+    "skor": 3.49,
+    "segmen": {
+     "rataRata": 60.9,
+     "min": 56,
+     "maks": 64
+    },
+    "tetanggaTerdekat": {
+     "mulai": "23:06",
+     "sampai": "23:34",
+     "rataRata": 57.1
+    },
+    "kalimat": "Segmen pukul 06:34–07:02 pada 2026-11-11 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.49); kemiripan terdekatnya pun hanya segmen pukul 23:06–23:34."
+   },
+   "motifSkor": 1.05
+  },
+  {
+   "tanggal": "2026-11-12",
+   "jumlahTitik": 508,
+   "diskord": {
+    "tanggal": "2026-11-12",
+    "mulai": "03:42",
+    "sampai": "04:10",
+    "skor": 3.52,
+    "segmen": {
+     "rataRata": 56.1,
+     "min": 52,
+     "maks": 59
+    },
+    "tetanggaTerdekat": {
+     "mulai": "15:36",
+     "sampai": "16:04",
+     "rataRata": 70.2
+    },
+    "kalimat": "Segmen pukul 03:42–04:10 pada 2026-11-12 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.52); kemiripan terdekatnya pun hanya segmen pukul 15:36–16:04."
+   },
+   "motifSkor": 0.99
+  },
+  {
+   "tanggal": "2026-11-13",
+   "jumlahTitik": 545,
+   "diskord": {
+    "tanggal": "2026-11-13",
+    "mulai": "15:56",
+    "sampai": "16:24",
+    "skor": 3.71,
+    "segmen": {
+     "rataRata": 72.2,
+     "min": 59,
+     "maks": 79
+    },
+    "tetanggaTerdekat": {
+     "mulai": "10:20",
+     "sampai": "10:48",
+     "rataRata": 67.3
+    },
+    "kalimat": "Segmen pukul 15:56–16:24 pada 2026-11-13 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.71); kemiripan terdekatnya pun hanya segmen pukul 10:20–10:48."
+   },
+   "motifSkor": 0.99
+  },
+  {
+   "tanggal": "2026-11-14",
+   "jumlahTitik": 442,
+   "diskord": {
+    "tanggal": "2026-11-14",
+    "mulai": "00:10",
+    "sampai": "00:38",
+    "skor": 3.69,
+    "segmen": {
+     "rataRata": 59.7,
+     "min": 57,
+     "maks": 64
+    },
+    "tetanggaTerdekat": {
+     "mulai": "11:20",
+     "sampai": "11:48",
+     "rataRata": 65.8
+    },
+    "kalimat": "Segmen pukul 00:10–00:38 pada 2026-11-14 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.69); kemiripan terdekatnya pun hanya segmen pukul 11:20–11:48."
+   },
+   "motifSkor": 1.33
+  },
+  {
+   "tanggal": "2026-11-15",
+   "jumlahTitik": 334,
+   "diskord": {
+    "tanggal": "2026-11-15",
+    "mulai": "03:46",
+    "sampai": "04:14",
+    "skor": 3.67,
+    "segmen": {
+     "rataRata": 57.3,
+     "min": 53,
+     "maks": 63
+    },
+    "tetanggaTerdekat": {
+     "mulai": "00:40",
+     "sampai": "01:08",
+     "rataRata": 58.1
+    },
+    "kalimat": "Segmen pukul 03:46–04:14 pada 2026-11-15 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.67); kemiripan terdekatnya pun hanya segmen pukul 00:40–01:08."
+   },
+   "motifSkor": 1.16
+  },
+  {
+   "tanggal": "2026-11-16",
+   "jumlahTitik": 500,
+   "diskord": {
+    "tanggal": "2026-11-16",
+    "mulai": "01:26",
+    "sampai": "01:54",
+    "skor": 3.66,
+    "segmen": {
+     "rataRata": 59.9,
+     "min": 58,
+     "maks": 63
+    },
+    "tetanggaTerdekat": {
+     "mulai": "08:34",
+     "sampai": "09:02",
+     "rataRata": 82.3
+    },
+    "kalimat": "Segmen pukul 01:26–01:54 pada 2026-11-16 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.66); kemiripan terdekatnya pun hanya segmen pukul 08:34–09:02."
+   },
+   "motifSkor": 1.35
+  },
+  {
+   "tanggal": "2026-11-17",
+   "jumlahTitik": 603,
+   "diskord": {
+    "tanggal": "2026-11-17",
+    "mulai": "19:04",
+    "sampai": "19:32",
+    "skor": 3.51,
+    "segmen": {
+     "rataRata": 127.7,
+     "min": 105,
+     "maks": 145
+    },
+    "tetanggaTerdekat": {
+     "mulai": "11:22",
+     "sampai": "11:50",
+     "rataRata": 59.5
+    },
+    "kalimat": "Segmen pukul 19:04–19:32 pada 2026-11-17 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.51); kemiripan terdekatnya pun hanya segmen pukul 11:22–11:50."
+   },
+   "motifSkor": 0.77
+  },
+  {
+   "tanggal": "2026-11-18",
+   "jumlahTitik": 557,
+   "diskord": {
+    "tanggal": "2026-11-18",
+    "mulai": "20:50",
+    "sampai": "21:18",
+    "skor": 3.62,
+    "segmen": {
+     "rataRata": 128.7,
+     "min": 116,
+     "maks": 140
+    },
+    "tetanggaTerdekat": {
+     "mulai": "15:00",
+     "sampai": "15:28",
+     "rataRata": 59.3
+    },
+    "kalimat": "Segmen pukul 20:50–21:18 pada 2026-11-18 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.62); kemiripan terdekatnya pun hanya segmen pukul 15:00–15:28."
+   },
+   "motifSkor": 0.86
+  },
+  {
+   "tanggal": "2026-11-19",
+   "jumlahTitik": 564,
+   "diskord": {
+    "tanggal": "2026-11-19",
+    "mulai": "04:56",
+    "sampai": "05:24",
+    "skor": 3.67,
+    "segmen": {
+     "rataRata": 58.4,
+     "min": 50,
+     "maks": 62
+    },
+    "tetanggaTerdekat": {
+     "mulai": "15:34",
+     "sampai": "16:02",
+     "rataRata": 66.1
+    },
+    "kalimat": "Segmen pukul 04:56–05:24 pada 2026-11-19 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.67); kemiripan terdekatnya pun hanya segmen pukul 15:34–16:02."
+   },
+   "motifSkor": 1.05
+  },
+  {
+   "tanggal": "2026-11-20",
+   "jumlahTitik": 643,
+   "diskord": {
+    "tanggal": "2026-11-20",
+    "mulai": "04:12",
+    "sampai": "04:40",
+    "skor": 3.7,
+    "segmen": {
+     "rataRata": 56.7,
+     "min": 50,
+     "maks": 63
+    },
+    "tetanggaTerdekat": {
+     "mulai": "03:00",
+     "sampai": "03:28",
+     "rataRata": 56.4
+    },
+    "kalimat": "Segmen pukul 04:12–04:40 pada 2026-11-20 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.7); kemiripan terdekatnya pun hanya segmen pukul 03:00–03:28."
+   },
+   "motifSkor": 0.69
+  },
+  {
+   "tanggal": "2026-11-21",
+   "jumlahTitik": 502,
+   "diskord": {
+    "tanggal": "2026-11-21",
+    "mulai": "10:24",
+    "sampai": "10:52",
+    "skor": 3.49,
+    "segmen": {
+     "rataRata": 59.1,
+     "min": 55,
+     "maks": 64
+    },
+    "tetanggaTerdekat": {
+     "mulai": "11:28",
+     "sampai": "11:56",
+     "rataRata": 61.1
+    },
+    "kalimat": "Segmen pukul 10:24–10:52 pada 2026-11-21 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.49); kemiripan terdekatnya pun hanya segmen pukul 11:28–11:56."
+   },
+   "motifSkor": 1.21
+  },
+  {
+   "tanggal": "2026-11-22",
+   "jumlahTitik": 262,
+   "diskord": {
+    "tanggal": "2026-11-22",
+    "mulai": "04:42",
+    "sampai": "05:10",
+    "skor": 3.5,
+    "segmen": {
+     "rataRata": 54.3,
+     "min": 49,
+     "maks": 58
+    },
+    "tetanggaTerdekat": {
+     "mulai": "04:12",
+     "sampai": "04:40",
+     "rataRata": 52.6
+    },
+    "kalimat": "Segmen pukul 04:42–05:10 pada 2026-11-22 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.5); kemiripan terdekatnya pun hanya segmen pukul 04:12–04:40."
+   },
+   "motifSkor": 1.27
+  },
+  {
+   "tanggal": "2026-11-23",
+   "jumlahTitik": 528,
+   "diskord": {
+    "tanggal": "2026-11-23",
+    "mulai": "08:48",
+    "sampai": "09:16",
+    "skor": 3.58,
+    "segmen": {
+     "rataRata": 69.1,
+     "min": 63,
+     "maks": 74
+    },
+    "tetanggaTerdekat": {
+     "mulai": "00:40",
+     "sampai": "01:08",
+     "rataRata": 53.0
+    },
+    "kalimat": "Segmen pukul 08:48–09:16 pada 2026-11-23 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.58); kemiripan terdekatnya pun hanya segmen pukul 00:40–01:08."
+   },
+   "motifSkor": 0.92
+  },
+  {
+   "tanggal": "2026-11-24",
+   "jumlahTitik": 640,
+   "diskord": {
+    "tanggal": "2026-11-24",
+    "mulai": "23:20",
+    "sampai": "23:48",
+    "skor": 3.48,
+    "segmen": {
+     "rataRata": 97.0,
+     "min": 89,
+     "maks": 104
+    },
+    "tetanggaTerdekat": {
+     "mulai": "13:52",
+     "sampai": "14:20",
+     "rataRata": 60.1
+    },
+    "kalimat": "Segmen pukul 23:20–23:48 pada 2026-11-24 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.48); kemiripan terdekatnya pun hanya segmen pukul 13:52–14:20."
+   },
+   "motifSkor": 0.78
+  },
+  {
+   "tanggal": "2026-11-25",
+   "jumlahTitik": 475,
+   "diskord": {
+    "tanggal": "2026-11-25",
+    "mulai": "08:04",
+    "sampai": "08:32",
+    "skor": 3.6,
+    "segmen": {
+     "rataRata": 68.9,
+     "min": 63,
+     "maks": 75
+    },
+    "tetanggaTerdekat": {
+     "mulai": "03:28",
+     "sampai": "03:56",
+     "rataRata": 65.1
+    },
+    "kalimat": "Segmen pukul 08:04–08:32 pada 2026-11-25 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.6); kemiripan terdekatnya pun hanya segmen pukul 03:28–03:56."
+   },
+   "motifSkor": 1.32
+  },
+  {
+   "tanggal": "2026-11-26",
+   "jumlahTitik": 505,
+   "diskord": {
+    "tanggal": "2026-11-26",
+    "mulai": "06:36",
+    "sampai": "07:04",
+    "skor": 3.71,
+    "segmen": {
+     "rataRata": 51.9,
+     "min": 47,
+     "maks": 56
+    },
+    "tetanggaTerdekat": {
+     "mulai": "12:18",
+     "sampai": "12:46",
+     "rataRata": 61.5
+    },
+    "kalimat": "Segmen pukul 06:36–07:04 pada 2026-11-26 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.71); kemiripan terdekatnya pun hanya segmen pukul 12:18–12:46."
+   },
+   "motifSkor": 1.05
+  },
+  {
+   "tanggal": "2026-11-27",
+   "jumlahTitik": 593,
+   "diskord": {
+    "tanggal": "2026-11-27",
+    "mulai": "17:16",
+    "sampai": "17:44",
+    "skor": 3.57,
+    "segmen": {
+     "rataRata": 141.6,
+     "min": 139,
+     "maks": 144
+    },
+    "tetanggaTerdekat": {
+     "mulai": "08:44",
+     "sampai": "09:12",
+     "rataRata": 67.9
+    },
+    "kalimat": "Segmen pukul 17:16–17:44 pada 2026-11-27 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.57); kemiripan terdekatnya pun hanya segmen pukul 08:44–09:12."
+   },
+   "motifSkor": 1.19
+  },
+  {
+   "tanggal": "2026-11-28",
+   "jumlahTitik": 387,
+   "diskord": {
+    "tanggal": "2026-11-28",
+    "mulai": "12:24",
+    "sampai": "12:52",
+    "skor": 3.78,
+    "segmen": {
+     "rataRata": 65.9,
+     "min": 58,
+     "maks": 69
+    },
+    "tetanggaTerdekat": {
+     "mulai": "08:56",
+     "sampai": "11:26",
+     "rataRata": 61.2
+    },
+    "kalimat": "Segmen pukul 12:24–12:52 pada 2026-11-28 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.78); kemiripan terdekatnya pun hanya segmen pukul 08:56–11:26."
+   },
+   "motifSkor": 1.11
+  },
+  {
+   "tanggal": "2026-11-29",
+   "jumlahTitik": 305,
+   "diskord": {
+    "tanggal": "2026-11-29",
+    "mulai": "07:36",
+    "sampai": "08:04",
+    "skor": 3.58,
+    "segmen": {
+     "rataRata": 77.1,
+     "min": 71,
+     "maks": 80
+    },
+    "tetanggaTerdekat": {
+     "mulai": "00:08",
+     "sampai": "00:36",
+     "rataRata": 63.6
+    },
+    "kalimat": "Segmen pukul 07:36–08:04 pada 2026-11-29 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.58); kemiripan terdekatnya pun hanya segmen pukul 00:08–00:36."
+   },
+   "motifSkor": 1.44
+  },
+  {
+   "tanggal": "2026-11-30",
+   "jumlahTitik": 521,
+   "diskord": {
+    "tanggal": "2026-11-30",
+    "mulai": "10:44",
+    "sampai": "11:12",
+    "skor": 3.76,
+    "segmen": {
+     "rataRata": 54.2,
+     "min": 47,
+     "maks": 60
+    },
+    "tetanggaTerdekat": {
+     "mulai": "02:08",
+     "sampai": "02:36",
+     "rataRata": 50.7
+    },
+    "kalimat": "Segmen pukul 10:44–11:12 pada 2026-11-30 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.76); kemiripan terdekatnya pun hanya segmen pukul 02:08–02:36."
+   },
+   "motifSkor": 1.1
+  },
+  {
+   "tanggal": "2026-12-01",
+   "jumlahTitik": 639,
+   "diskord": {
+    "tanggal": "2026-12-01",
+    "mulai": "03:58",
+    "sampai": "04:26",
+    "skor": 3.61,
+    "segmen": {
+     "rataRata": 56.6,
+     "min": 49,
+     "maks": 64
+    },
+    "tetanggaTerdekat": {
+     "mulai": "05:52",
+     "sampai": "06:20",
+     "rataRata": 51.3
+    },
+    "kalimat": "Segmen pukul 03:58–04:26 pada 2026-12-01 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.61); kemiripan terdekatnya pun hanya segmen pukul 05:52–06:20."
+   },
+   "motifSkor": 1.13
+  },
+  {
+   "tanggal": "2026-12-02",
+   "jumlahTitik": 529,
+   "diskord": {
+    "tanggal": "2026-12-02",
+    "mulai": "13:20",
+    "sampai": "13:48",
+    "skor": 3.63,
+    "segmen": {
+     "rataRata": 64.2,
+     "min": 61,
+     "maks": 69
+    },
+    "tetanggaTerdekat": {
+     "mulai": "08:28",
+     "sampai": "08:56",
+     "rataRata": 81.1
+    },
+    "kalimat": "Segmen pukul 13:20–13:48 pada 2026-12-02 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.63); kemiripan terdekatnya pun hanya segmen pukul 08:28–08:56."
+   },
+   "motifSkor": 0.97
+  },
+  {
+   "tanggal": "2026-12-03",
+   "jumlahTitik": 475,
+   "diskord": {
+    "tanggal": "2026-12-03",
+    "mulai": "11:18",
+    "sampai": "11:46",
+    "skor": 3.69,
+    "segmen": {
+     "rataRata": 65.8,
+     "min": 56,
+     "maks": 78
+    },
+    "tetanggaTerdekat": {
+     "mulai": "03:50",
+     "sampai": "04:18",
+     "rataRata": 55.3
+    },
+    "kalimat": "Segmen pukul 11:18–11:46 pada 2026-12-03 bentuknya paling jauh dari semua segmen 30 menit lain hari itu (jarak 3.69); kemiripan terdekatnya pun hanya segmen pukul 03:50–04:18."
+   },
+   "motifSkor": 1.06
+  }
+ ],
+ "catatan": "Bayangan saja: kandidat diskord ini lampiran ukur, BUKAN sinyal resmi radar. Skor besar berarti bentuk segmennya jarang, bukan berarti ada masalah kesehatan; sebagian diskord wajar (awal/akhir olahraga, jam dilepas). Penerbitan sebagai sinyal resmi adalah PERLU KEPUTUSAN dan wajib melewati kalibrasi SI-44/SI-38."
+}

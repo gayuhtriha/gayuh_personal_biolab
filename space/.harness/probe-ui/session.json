@@ -1,0 +1,8 @@
+{
+  "schema_version": "hatch.probe_ui_session.v1",
+  "socket": "/home/hatch/workspace/ts-spaces/gayuh-biolab-graph/.harness/probe-ui/sock",
+  "slug": "gayuh-biolab-graph",
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-ff5d3d81-9ab8-4c0f-bfcf-70c6237afbc5/",
+  "audit_session_id": "6d4c1532-8b35-46b5-b3cb-97eb7a0e36d4",
+  "pid": 37735
+}

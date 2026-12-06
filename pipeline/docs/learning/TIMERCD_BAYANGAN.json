@@ -1,0 +1,715 @@
+{
+ "versi": 1,
+ "mode": "bayangan",
+ "tampilKeUser": false,
+ "usulan": "SI-69 tahap bayangan (sesudah verifikasi primer lolos)",
+ "model": {
+  "repo": "thu-sail-lab/Time-RCD",
+  "bobot": "model.safetensors (univariat)",
+  "parameterTerhitung": 37056387,
+  "lisensi": "Apache-2.0",
+  "sha256Awalan": "0ee52a69b6f242d8"
+ },
+ "lingkungan": {
+  "perangkat": "CPU saja",
+  "torch": "2.15.0+cpu",
+  "detikMuatModel": 4.8,
+  "detikInferensi": 13.8,
+  "detikTotal": 18.8,
+  "memoriPuncakMB": 580
+ },
+ "kriteriaPraRegistrasi": {
+  "K1_waktu_total_detik_maks": 900,
+  "K1_lolos": true,
+  "K2_spearman_hari_min": 0.5,
+  "K2_spearman": -0.1255,
+  "K2_p": 0.3230922990146869,
+  "K2_lolos": false,
+  "K3_deskriptif": {
+   "hariAcuan": "2026-10-13",
+   "masuk3BesarTimeRCD": false,
+   "peringkatHariAcuan": 38,
+   "jendelaTimeRCDpadaHariAcuan": {
+    "mulai": "20:06",
+    "sampai": "20:34"
+   },
+   "tumpangTindih0828_0926": false
+  }
+ },
+ "vonisBayangan": "GUGUR",
+ "tigaHariTeratasTimeRCD": [
+  {
+   "tanggal": "2026-10-16",
+   "jumlahTitik": 618,
+   "skorHariTimeRCD": 1.0,
+   "jendelaTeratas": {
+    "mulai": "17:22",
+    "sampai": "17:50"
+   },
+   "skorDiskordMatrixProfile": 3.49
+  },
+  {
+   "tanggal": "2026-10-08",
+   "jumlahTitik": 577,
+   "skorHariTimeRCD": 0.9999,
+   "jendelaTeratas": {
+    "mulai": "17:30",
+    "sampai": "17:58"
+   },
+   "skorDiskordMatrixProfile": 3.7
+  },
+  {
+   "tanggal": "2026-11-13",
+   "jumlahTitik": 545,
+   "skorHariTimeRCD": 0.9999,
+   "jendelaTeratas": {
+    "mulai": "17:30",
+    "sampai": "17:58"
+   },
+   "skorDiskordMatrixProfile": 3.71
+  }
+ ],
+ "perHari": [
+  {
+   "tanggal": "2026-10-01",
+   "jumlahTitik": 127,
+   "skorHariTimeRCD": 0.081,
+   "jendelaTeratas": {
+    "mulai": "20:20",
+    "sampai": "21:52"
+   },
+   "skorDiskordMatrixProfile": 3.96
+  },
+  {
+   "tanggal": "2026-10-02",
+   "jumlahTitik": 597,
+   "skorHariTimeRCD": 0.9996,
+   "jendelaTeratas": {
+    "mulai": "18:48",
+    "sampai": "19:16"
+   },
+   "skorDiskordMatrixProfile": 3.79
+  },
+  {
+   "tanggal": "2026-10-03",
+   "jumlahTitik": 654,
+   "skorHariTimeRCD": 0.6717,
+   "jendelaTeratas": {
+    "mulai": "06:02",
+    "sampai": "07:04"
+   },
+   "skorDiskordMatrixProfile": 3.67
+  },
+  {
+   "tanggal": "2026-10-04",
+   "jumlahTitik": 564,
+   "skorHariTimeRCD": 0.8442,
+   "jendelaTeratas": {
+    "mulai": "17:00",
+    "sampai": "17:28"
+   },
+   "skorDiskordMatrixProfile": 3.66
+  },
+  {
+   "tanggal": "2026-10-05",
+   "jumlahTitik": 523,
+   "skorHariTimeRCD": 0.6912,
+   "jendelaTeratas": {
+    "mulai": "06:22",
+    "sampai": "07:22"
+   },
+   "skorDiskordMatrixProfile": 3.31
+  },
+  {
+   "tanggal": "2026-10-06",
+   "jumlahTitik": 650,
+   "skorHariTimeRCD": 0.9796,
+   "jendelaTeratas": {
+    "mulai": "18:46",
+    "sampai": "19:14"
+   },
+   "skorDiskordMatrixProfile": 3.54
+  },
+  {
+   "tanggal": "2026-10-07",
+   "jumlahTitik": 620,
+   "skorHariTimeRCD": 0.2867,
+   "jendelaTeratas": {
+    "mulai": "16:32",
+    "sampai": "17:00"
+   },
+   "skorDiskordMatrixProfile": 3.78
+  },
+  {
+   "tanggal": "2026-10-08",
+   "jumlahTitik": 577,
+   "skorHariTimeRCD": 0.9999,
+   "jendelaTeratas": {
+    "mulai": "17:30",
+    "sampai": "17:58"
+   },
+   "skorDiskordMatrixProfile": 3.7
+  },
+  {
+   "tanggal": "2026-10-09",
+   "jumlahTitik": 589,
+   "skorHariTimeRCD": 0.4728,
+   "jendelaTeratas": {
+    "mulai": "07:00",
+    "sampai": "07:48"
+   },
+   "skorDiskordMatrixProfile": 3.57
+  },
+  {
+   "tanggal": "2026-10-10",
+   "jumlahTitik": 445,
+   "skorHariTimeRCD": 0.8112,
+   "jendelaTeratas": {
+    "mulai": "04:16",
+    "sampai": "04:44"
+   },
+   "skorDiskordMatrixProfile": 3.85
+  },
+  {
+   "tanggal": "2026-10-11",
+   "jumlahTitik": 363,
+   "skorHariTimeRCD": 0.5062,
+   "jendelaTeratas": {
+    "mulai": "23:30",
+    "sampai": "23:58"
+   },
+   "skorDiskordMatrixProfile": 3.84
+  },
+  {
+   "tanggal": "2026-10-12",
+   "jumlahTitik": 627,
+   "skorHariTimeRCD": 0.5389,
+   "jendelaTeratas": {
+    "mulai": "05:10",
+    "sampai": "07:32"
+   },
+   "skorDiskordMatrixProfile": 3.65
+  },
+  {
+   "tanggal": "2026-10-13",
+   "jumlahTitik": 441,
+   "skorHariTimeRCD": 0.8266,
+   "jendelaTeratas": {
+    "mulai": "20:06",
+    "sampai": "20:34"
+   },
+   "skorDiskordMatrixProfile": 4.07
+  },
+  {
+   "tanggal": "2026-10-14",
+   "jumlahTitik": 512,
+   "skorHariTimeRCD": 0.953,
+   "jendelaTeratas": {
+    "mulai": "08:12",
+    "sampai": "08:40"
+   },
+   "skorDiskordMatrixProfile": 3.26
+  },
+  {
+   "tanggal": "2026-10-15",
+   "jumlahTitik": 506,
+   "skorHariTimeRCD": 0.479,
+   "jendelaTeratas": {
+    "mulai": "13:10",
+    "sampai": "13:38"
+   },
+   "skorDiskordMatrixProfile": 3.56
+  },
+  {
+   "tanggal": "2026-10-16",
+   "jumlahTitik": 618,
+   "skorHariTimeRCD": 1.0,
+   "jendelaTeratas": {
+    "mulai": "17:22",
+    "sampai": "17:50"
+   },
+   "skorDiskordMatrixProfile": 3.49
+  },
+  {
+   "tanggal": "2026-10-17",
+   "jumlahTitik": 505,
+   "skorHariTimeRCD": 0.707,
+   "jendelaTeratas": {
+    "mulai": "06:20",
+    "sampai": "08:06"
+   },
+   "skorDiskordMatrixProfile": 3.88
+  },
+  {
+   "tanggal": "2026-10-18",
+   "jumlahTitik": 311,
+   "skorHariTimeRCD": 0.6963,
+   "jendelaTeratas": {
+    "mulai": "06:52",
+    "sampai": "07:20"
+   },
+   "skorDiskordMatrixProfile": 3.83
+  },
+  {
+   "tanggal": "2026-10-19",
+   "jumlahTitik": 610,
+   "skorHariTimeRCD": 0.9441,
+   "jendelaTeratas": {
+    "mulai": "06:44",
+    "sampai": "07:46"
+   },
+   "skorDiskordMatrixProfile": 3.71
+  },
+  {
+   "tanggal": "2026-10-20",
+   "jumlahTitik": 632,
+   "skorHariTimeRCD": 0.9376,
+   "jendelaTeratas": {
+    "mulai": "21:06",
+    "sampai": "21:34"
+   },
+   "skorDiskordMatrixProfile": 3.62
+  },
+  {
+   "tanggal": "2026-10-21",
+   "jumlahTitik": 510,
+   "skorHariTimeRCD": 0.9216,
+   "jendelaTeratas": {
+    "mulai": "07:02",
+    "sampai": "08:08"
+   },
+   "skorDiskordMatrixProfile": 3.77
+  },
+  {
+   "tanggal": "2026-10-22",
+   "jumlahTitik": 601,
+   "skorHariTimeRCD": 0.9992,
+   "jendelaTeratas": {
+    "mulai": "17:26",
+    "sampai": "17:54"
+   },
+   "skorDiskordMatrixProfile": 3.46
+  },
+  {
+   "tanggal": "2026-10-23",
+   "jumlahTitik": 516,
+   "skorHariTimeRCD": 0.6352,
+   "jendelaTeratas": {
+    "mulai": "05:40",
+    "sampai": "06:08"
+   },
+   "skorDiskordMatrixProfile": 3.84
+  },
+  {
+   "tanggal": "2026-10-24",
+   "jumlahTitik": 539,
+   "skorHariTimeRCD": 0.8352,
+   "jendelaTeratas": {
+    "mulai": "05:16",
+    "sampai": "05:44"
+   },
+   "skorDiskordMatrixProfile": 3.49
+  },
+  {
+   "tanggal": "2026-10-25",
+   "jumlahTitik": 469,
+   "skorHariTimeRCD": 0.7653,
+   "jendelaTeratas": {
+    "mulai": "11:18",
+    "sampai": "11:46"
+   },
+   "skorDiskordMatrixProfile": 3.69
+  },
+  {
+   "tanggal": "2026-10-26",
+   "jumlahTitik": 634,
+   "skorHariTimeRCD": 0.8232,
+   "jendelaTeratas": {
+    "mulai": "05:34",
+    "sampai": "07:52"
+   },
+   "skorDiskordMatrixProfile": 3.95
+  },
+  {
+   "tanggal": "2026-10-27",
+   "jumlahTitik": 632,
+   "skorHariTimeRCD": 0.8719,
+   "jendelaTeratas": {
+    "mulai": "21:32",
+    "sampai": "22:00"
+   },
+   "skorDiskordMatrixProfile": 3.72
+  },
+  {
+   "tanggal": "2026-10-28",
+   "jumlahTitik": 661,
+   "skorHariTimeRCD": 0.8797,
+   "jendelaTeratas": {
+    "mulai": "06:46",
+    "sampai": "08:12"
+   },
+   "skorDiskordMatrixProfile": 3.57
+  },
+  {
+   "tanggal": "2026-10-29",
+   "jumlahTitik": 597,
+   "skorHariTimeRCD": 0.3933,
+   "jendelaTeratas": {
+    "mulai": "00:02",
+    "sampai": "00:30"
+   },
+   "skorDiskordMatrixProfile": 3.56
+  },
+  {
+   "tanggal": "2026-10-30",
+   "jumlahTitik": 618,
+   "skorHariTimeRCD": 0.6819,
+   "jendelaTeratas": {
+    "mulai": "06:50",
+    "sampai": "07:58"
+   },
+   "skorDiskordMatrixProfile": 3.6
+  },
+  {
+   "tanggal": "2026-10-31",
+   "jumlahTitik": 611,
+   "skorHariTimeRCD": 0.9865,
+   "jendelaTeratas": {
+    "mulai": "15:22",
+    "sampai": "15:50"
+   },
+   "skorDiskordMatrixProfile": 3.47
+  },
+  {
+   "tanggal": "2026-11-01",
+   "jumlahTitik": 360,
+   "skorHariTimeRCD": 0.4044,
+   "jendelaTeratas": {
+    "mulai": "07:48",
+    "sampai": "08:16"
+   },
+   "skorDiskordMatrixProfile": 3.45
+  },
+  {
+   "tanggal": "2026-11-02",
+   "jumlahTitik": 502,
+   "skorHariTimeRCD": 0.8091,
+   "jendelaTeratas": {
+    "mulai": "05:46",
+    "sampai": "07:40"
+   },
+   "skorDiskordMatrixProfile": 3.9
+  },
+  {
+   "tanggal": "2026-11-03",
+   "jumlahTitik": 626,
+   "skorHariTimeRCD": 0.9954,
+   "jendelaTeratas": {
+    "mulai": "21:10",
+    "sampai": "21:38"
+   },
+   "skorDiskordMatrixProfile": 3.41
+  },
+  {
+   "tanggal": "2026-11-04",
+   "jumlahTitik": 555,
+   "skorHariTimeRCD": 0.6599,
+   "jendelaTeratas": {
+    "mulai": "07:12",
+    "sampai": "08:02"
+   },
+   "skorDiskordMatrixProfile": 3.57
+  },
+  {
+   "tanggal": "2026-11-05",
+   "jumlahTitik": 563,
+   "skorHariTimeRCD": 0.8414,
+   "jendelaTeratas": {
+    "mulai": "06:48",
+    "sampai": "07:52"
+   },
+   "skorDiskordMatrixProfile": 3.6
+  },
+  {
+   "tanggal": "2026-11-06",
+   "jumlahTitik": 580,
+   "skorHariTimeRCD": 0.9995,
+   "jendelaTeratas": {
+    "mulai": "17:40",
+    "sampai": "18:08"
+   },
+   "skorDiskordMatrixProfile": 3.64
+  },
+  {
+   "tanggal": "2026-11-07",
+   "jumlahTitik": 609,
+   "skorHariTimeRCD": 0.8696,
+   "jendelaTeratas": {
+    "mulai": "15:28",
+    "sampai": "15:56"
+   },
+   "skorDiskordMatrixProfile": 3.36
+  },
+  {
+   "tanggal": "2026-11-08",
+   "jumlahTitik": 403,
+   "skorHariTimeRCD": 0.3489,
+   "jendelaTeratas": {
+    "mulai": "15:58",
+    "sampai": "16:26"
+   },
+   "skorDiskordMatrixProfile": 3.63
+  },
+  {
+   "tanggal": "2026-11-09",
+   "jumlahTitik": 489,
+   "skorHariTimeRCD": 0.9268,
+   "jendelaTeratas": {
+    "mulai": "05:54",
+    "sampai": "07:44"
+   },
+   "skorDiskordMatrixProfile": 3.6
+  },
+  {
+   "tanggal": "2026-11-10",
+   "jumlahTitik": 656,
+   "skorHariTimeRCD": 0.9494,
+   "jendelaTeratas": {
+    "mulai": "22:18",
+    "sampai": "22:46"
+   },
+   "skorDiskordMatrixProfile": 4.0
+  },
+  {
+   "tanggal": "2026-11-11",
+   "jumlahTitik": 485,
+   "skorHariTimeRCD": 0.7475,
+   "jendelaTeratas": {
+    "mulai": "12:34",
+    "sampai": "13:02"
+   },
+   "skorDiskordMatrixProfile": 3.49
+  },
+  {
+   "tanggal": "2026-11-12",
+   "jumlahTitik": 508,
+   "skorHariTimeRCD": 0.8547,
+   "jendelaTeratas": {
+    "mulai": "07:44",
+    "sampai": "08:12"
+   },
+   "skorDiskordMatrixProfile": 3.52
+  },
+  {
+   "tanggal": "2026-11-13",
+   "jumlahTitik": 545,
+   "skorHariTimeRCD": 0.9999,
+   "jendelaTeratas": {
+    "mulai": "17:30",
+    "sampai": "17:58"
+   },
+   "skorDiskordMatrixProfile": 3.71
+  },
+  {
+   "tanggal": "2026-11-14",
+   "jumlahTitik": 442,
+   "skorHariTimeRCD": 0.8558,
+   "jendelaTeratas": {
+    "mulai": "06:22",
+    "sampai": "07:50"
+   },
+   "skorDiskordMatrixProfile": 3.69
+  },
+  {
+   "tanggal": "2026-11-15",
+   "jumlahTitik": 334,
+   "skorHariTimeRCD": 0.9466,
+   "jendelaTeratas": {
+    "mulai": "07:58",
+    "sampai": "08:26"
+   },
+   "skorDiskordMatrixProfile": 3.67
+  },
+  {
+   "tanggal": "2026-11-16",
+   "jumlahTitik": 500,
+   "skorHariTimeRCD": 0.9461,
+   "jendelaTeratas": {
+    "mulai": "08:28",
+    "sampai": "08:56"
+   },
+   "skorDiskordMatrixProfile": 3.66
+  },
+  {
+   "tanggal": "2026-11-17",
+   "jumlahTitik": 603,
+   "skorHariTimeRCD": 0.994,
+   "jendelaTeratas": {
+    "mulai": "19:04",
+    "sampai": "19:32"
+   },
+   "skorDiskordMatrixProfile": 3.51
+  },
+  {
+   "tanggal": "2026-11-18",
+   "jumlahTitik": 557,
+   "skorHariTimeRCD": 0.966,
+   "jendelaTeratas": {
+    "mulai": "19:40",
+    "sampai": "20:08"
+   },
+   "skorDiskordMatrixProfile": 3.62
+  },
+  {
+   "tanggal": "2026-11-19",
+   "jumlahTitik": 564,
+   "skorHariTimeRCD": 0.9824,
+   "jendelaTeratas": {
+    "mulai": "07:28",
+    "sampai": "07:56"
+   },
+   "skorDiskordMatrixProfile": 3.67
+  },
+  {
+   "tanggal": "2026-11-20",
+   "jumlahTitik": 643,
+   "skorHariTimeRCD": 0.8959,
+   "jendelaTeratas": {
+    "mulai": "06:50",
+    "sampai": "07:50"
+   },
+   "skorDiskordMatrixProfile": 3.7
+  },
+  {
+   "tanggal": "2026-11-21",
+   "jumlahTitik": 502,
+   "skorHariTimeRCD": 0.2509,
+   "jendelaTeratas": {
+    "mulai": "00:50",
+    "sampai": "01:18"
+   },
+   "skorDiskordMatrixProfile": 3.49
+  },
+  {
+   "tanggal": "2026-11-22",
+   "jumlahTitik": 262,
+   "skorHariTimeRCD": 0.3675,
+   "jendelaTeratas": {
+    "mulai": "07:50",
+    "sampai": "08:18"
+   },
+   "skorDiskordMatrixProfile": 3.5
+  },
+  {
+   "tanggal": "2026-11-23",
+   "jumlahTitik": 528,
+   "skorHariTimeRCD": 0.9879,
+   "jendelaTeratas": {
+    "mulai": "07:18",
+    "sampai": "07:46"
+   },
+   "skorDiskordMatrixProfile": 3.58
+  },
+  {
+   "tanggal": "2026-11-24",
+   "jumlahTitik": 640,
+   "skorHariTimeRCD": 0.8636,
+   "jendelaTeratas": {
+    "mulai": "19:44",
+    "sampai": "20:12"
+   },
+   "skorDiskordMatrixProfile": 3.48
+  },
+  {
+   "tanggal": "2026-11-25",
+   "jumlahTitik": 475,
+   "skorHariTimeRCD": 0.3355,
+   "jendelaTeratas": {
+    "mulai": "08:20",
+    "sampai": "08:48"
+   },
+   "skorDiskordMatrixProfile": 3.6
+  },
+  {
+   "tanggal": "2026-11-26",
+   "jumlahTitik": 505,
+   "skorHariTimeRCD": 0.9228,
+   "jendelaTeratas": {
+    "mulai": "07:24",
+    "sampai": "08:12"
+   },
+   "skorDiskordMatrixProfile": 3.71
+  },
+  {
+   "tanggal": "2026-11-27",
+   "jumlahTitik": 593,
+   "skorHariTimeRCD": 0.9996,
+   "jendelaTeratas": {
+    "mulai": "17:10",
+    "sampai": "17:38"
+   },
+   "skorDiskordMatrixProfile": 3.57
+  },
+  {
+   "tanggal": "2026-11-28",
+   "jumlahTitik": 387,
+   "skorHariTimeRCD": 0.6326,
+   "jendelaTeratas": {
+    "mulai": "06:42",
+    "sampai": "07:46"
+   },
+   "skorDiskordMatrixProfile": 3.78
+  },
+  {
+   "tanggal": "2026-11-29",
+   "jumlahTitik": 305,
+   "skorHariTimeRCD": 0.9954,
+   "jendelaTeratas": {
+    "mulai": "09:04",
+    "sampai": "09:32"
+   },
+   "skorDiskordMatrixProfile": 3.58
+  },
+  {
+   "tanggal": "2026-11-30",
+   "jumlahTitik": 521,
+   "skorHariTimeRCD": 0.8937,
+   "jendelaTeratas": {
+    "mulai": "07:50",
+    "sampai": "08:18"
+   },
+   "skorDiskordMatrixProfile": 3.76
+  },
+  {
+   "tanggal": "2026-12-01",
+   "jumlahTitik": 639,
+   "skorHariTimeRCD": 0.9848,
+   "jendelaTeratas": {
+    "mulai": "19:40",
+    "sampai": "20:08"
+   },
+   "skorDiskordMatrixProfile": 3.61
+  },
+  {
+   "tanggal": "2026-12-02",
+   "jumlahTitik": 529,
+   "skorHariTimeRCD": 0.9362,
+   "jendelaTeratas": {
+    "mulai": "07:46",
+    "sampai": "08:14"
+   },
+   "skorDiskordMatrixProfile": 3.63
+  },
+  {
+   "tanggal": "2026-12-03",
+   "jumlahTitik": 497,
+   "skorHariTimeRCD": 0.2811,
+   "jendelaTeratas": {
+    "mulai": "07:00",
+    "sampai": "08:04"
+   },
+   "skorDiskordMatrixProfile": 3.69
+  }
+ ],
+ "catatan": "Bayangan saja: skor TimeRCD adalah sinyal calon, bukan sinyal resmi; penerbitan apa pun PERLU KEPUTUSAN dan wajib kalibrasi keluarga SI-44/SI-38 lebih dulu. Seri per hari diperlakukan sebagai urutan sampel apa adanya (jeda antar-sampel tidak diratakan), menyamai perlakuan SI-45."
+}

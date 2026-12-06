@@ -1,0 +1,42 @@
+[PASS] R01 mingguan: cap 'Data sampai' (hari lengkap terakhir) + 'Dibuat ... WIB' tampil
+[PASS] R01 bulanan: cap 'Data sampai' (hari lengkap terakhir) + 'Dibuat ... WIB' tampil
+[PASS] R01 klinis: cap 'Data sampai' (hari lengkap terakhir) + 'Dibuat ... WIB' tampil
+[PASS] R02 mingguan: halaman 5 dalam harapan dari isi 4-5, byte cocok — segmen 1: 995.5 mm + blok utuh 91.5 mm
+[PASS] R02 bulanan: halaman 6 dalam harapan dari isi 5-7, byte cocok — segmen 1: 221.3 mm + blok utuh 81.5 mm; segmen 2: 1021.4 mm + blok utuh 171.0 mm
+[PASS] R02 klinis: halaman 3 dalam harapan dari isi 3-3, byte cocok — segmen 1: 569.5 mm + blok utuh 85.5 mm
+[PASS] R03 pembuatan bertanggal X hanya memakai data <= X-1 (baris ekstrem hari X tidak mengubah angka) — tidur tengah tanpa hari X: 4,4 jam; langkah tengah tanpa 2.035, bila ikut 2.072; penanda 99.999
+[PASS] R04 korelasi napas->HRV tampil dengan rho hitung ulang independen + label guardrail — rho -0,80, N 30
+[PASS] R05a mingguan: nilai tengah tidur cocok hitungan mentah DB (SI-20, D140-G) — 4,4 jam
+[PASS] R05b bulanan: total langkah 30 hari cocok hitungan mentah DB — 143.582
+[PASS] R05c klinis: rata-rata detak istirahat bulan penuh terakhir cocok hitungan mentah DB — November 2026: 52 bpm
+[PASS] R06 klinis: MCU & kejadian hidup kosong berlabel jujur
+[PASS] R07 retensi: maks 7 berkas per format sesudah pembuatan; format lain utuh — sisa mingguan: 7
+[PASS] R08 klinis terbangun rapi tanpa snapshot (bagian snapshot kosong jujur) — 2 halaman
+[PASS] R16 baris kejadian hidup PDF: label + jam/durasi terhitung; teks asli tidak dirender (SI-72) — 30 Nov 2026: perjalanan darat keluar kota (05:00–11:00, 360 menit)
+[PASS] R09 nama tampilan periode benar di ketiga PDF; tidak ada 'Laporan Harian'
+[PASS] R17 tidak ada karakter '$' pada teks ekstraksi ketiga PDF
+[PASS] R18 bulanan: peta tebing 3 kelompok lengkap; kelompok 0 malam (data rekaan) tampil '0 malam' — rekaan n=[0, 28, 6]
+[PASS] R19 fokus mingguan: tidur tengah < 6,5 jam tanpa kalimat pasif + fokus korektif muncul; kontrol tidur cukup tetap boleh pasif — kurang: ['Perbaiki tidur dulu: nilai tengah tidur minggu ini 5,8 jam per malam, di bawah 6,5 jam. Majukan jam tidur 30 menit dan jaga jam bangun tetap selama sepekan, lalu nilai lagi minggu depan.']
+[PASS] R20 kesegaran H-1: penunjuk hidup cocok data_sampai & sync_id keadaan DB; laporan_kesegaran.py exit 0 + ok=true — data_sampai 2026-12-05, sync #87, kesegaran {'ok': True, 'diperbarui': False, 'sync_id': 87, 'data_sampai': '2026-12-05', 'alasan': None}
+[PASS] R21 sampul mingguan: 'Sinkron acuan' + rincian final/sementara cocok hitungan date_finality — jendela 2026-11-30..2026-12-06: 4 final, 3 sementara, sync #87
+[PASS] R22 nol token kode mentah di teks ketiga PDF (6 token mandat + compute_block/beban_trimp + sapuan regex snake_case) — 0 token
+[PASS] R23 header perangkat dua cabang D188-G (profil terisi: baris config + '(dicatat pengguna)'; fikstur profil kosong: 'menunggu sinkron perangkat' tanpa 'Forerunner') + lencana rentang (tanpa 'Periode: Laporan') + 6 kartu KPI + Arti Hubungan bulanan + finalitas klinis rentang penuh — perangkat True, fikstur True ({'kosong': 'ID Perangkat: 3474922726 | nama menunggu sinkron perangkat | firmware menunggu sinkron perangkat', 'terisi': 'ID Perangkat: 3474922726 | Garmin Forerunner 965 (dicatat pengguna) | Firmware: 29.52 (dicatat pengguna)', 'sintetis': False}), rentang True, kpi True, arti 'Kuat berlawanan arah' True, klinis 2026-10-01..2026-12-06: 63 final, 4 sementara True
+[PASS] R24 Baterai Tubuh memakai kata 'ke' ber-spasi, tanpa panah — pasangan jendela 2026-11-30..2026-12-06: ['85 ke 17', '92 ke 5', '5 ke 5', '87 ke 33', '88 ke 22', '89 ke 20', '85 ke 55']; panah di mingguan: False
+[PASS] R24 tanpa panah Unicode di ketiga PDF
+[PASS] R24 legenda tidur tanpa ◆, kalimat legenda tetap ada
+[PASS] R24 tanda ≥ tetap tampil (Bulanan, peta tebing tidur)
+[PASS] R24 label grafik rentang vital lengkap + satuan poin
+[PASS] R24 baris perangkat: ID 3474922726 di ketiga PDF
+[PASS] R24 cabang perangkat D188-G: profil terisi -> nama + firmware '(dicatat pengguna)' di ketiga PDF, profil kosong -> 'menunggu sinkron perangkat' tanpa 'Forerunner'; tanpa hardcode 'jam Garmin (Forerunner)' — profil: Garmin Forerunner 965 / 29.52
+[PASS] R24 kata ganti klinis: '80% hari berada' + 'pada data ini', tanpa harimu/di datamu/milikmu — harimu: False; datamu: False; milikmu: False
+[PASS] R24 Bulanan: 'atas data jam milikmu sendiri'
+[PASS] R24 keepWithNext=True pada 5 gaya judul/subjudul — ditemukan 5
+[PASS] R24 tabel 'Penanda hari terakhir pekan' dalam KeepTogether
+[PASS] R24 halaman bangun-uji dalam rentang struktural (Mingguan 4-6, Bulanan 5-7, Dokter 3-4) — mingguan 5; bulanan 6; klinis 3
+[PASS] R24 PDF terbit cocok persis byte+SHA-256 penunjuk laporan_terbaru.json + halaman dalam rentang — mingguan 5 hlm, angka penunjuk cocok: True; bulanan 6 hlm, angka penunjuk cocok: True; klinis 3 hlm, angka penunjuk cocok: True
+[PASS] R24 seluruh judul seksi wajib hadir 100% di ketiga PDF bangun-uji — 0 hilang
+[PASS] R26 Peta tidur sebulan: sel aktif memuat satuan 'j' — pola 'X,X j' 30, hari tidur 30 (2026-11-07..2026-12-06)
+[PASS] R26 label bulan sel pertama + tiap tanggal 1; kalimat penjelas baru hadir — awal '7 Nov'; tanggal 1: ['1 Des']
+
+39/39 PASS
+report exit=0

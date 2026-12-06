@@ -1,0 +1,863 @@
+{
+ "dinilai_pada": "2026-12-03T08:45:53+07:00",
+ "data_sampai": "2026-12-03",
+ "jumlah_hari": 64,
+ "pemicu": "Siklus pertama penilaian ulang terjadwal SI-07 (program perbaikan langsung D135-G); gerbang statistik keras D108-G/D109-G (CI 95% tidak menyentuh 0 DAN p FDR < 0,05, di atas ambang lama n>=20, per-grup n>=8, |rho|>=0,30).",
+ "ringkasan": {
+  "penghubung": {
+   "jumlahDiuji": 17,
+   "jumlahLolos": 10,
+   "jumlahDitahan": 7,
+   "jumlahBelumDiperiksa": 0
+  },
+  "wawasan_berubah_status": [
+   "W08",
+   "W15b",
+   "W17:resting_hr"
+  ],
+  "wawasan_tetap_terbit": 10,
+  "wawasan_tetap_ditahan": 17
+ },
+ "perubahan_wawasan": [
+  {
+   "id": "W08",
+   "judul": "W08 stres puncak hari ini -> durasi tidur malam sesudahnya",
+   "n": 62,
+   "rho": -0.34,
+   "sk95": [
+    -0.54,
+    -0.1
+   ],
+   "pFdr": 0.021519028123107967,
+   "lolosGerbang": true,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W15b",
+   "judul": "W15b detak rata-rata olahraga: sesudah hari istirahat vs sesudah hari latihan",
+   "n": 29,
+   "rho": -0.22,
+   "sk95": [
+    -0.54,
+    0.16
+   ],
+   "pFdr": 0.43378198823953756,
+   "lolosGerbang": false,
+   "statusLama": "TERBIT",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.54 s.d. 0.16)",
+    "nilai-p sesudah koreksi FDR 0.434 >= 0.05"
+   ]
+  },
+  {
+   "id": "W17:resting_hr",
+   "judul": "W17 tren waktu resting_hr",
+   "n": 64,
+   "rho": -0.28,
+   "sk95": [
+    -0.5,
+    -0.04
+   ],
+   "pFdr": 0.05658440612433542,
+   "lolosGerbang": false,
+   "statusLama": "TERBIT",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "nilai-p sesudah koreksi FDR 0.0566 >= 0.05"
+   ]
+  }
+ ],
+ "catatan_khusus": [
+  "W15b: vonis gerbang TIDAK berubah dari adopsi D109-G — rho -0,22, CI [-0,54, 0,16], pFdr 0,434, n=29; tetap tertahan/dicabut.",
+  "W08 (stres puncak -> tidur malam sesudahnya) LOLOS gerbang kali ini: rho -0,34, CI [-0,54, -0,10], pFdr 0,022, n=62. KOREKSI JANJI (3 Des 2026, konfirmasi W08 — E-28): janji 'W08 terbit pada pembangunan snapshot berikutnya' adalah janji yang salah. statusAkhir TERBIT di berkas ini adalah VONIS GERBANG, bukan instruksi terbit ke snapshot: tidak ada jalur kode yang membaca berkas ini ke pembangun snapshot (satu-satunya pembaca adalah pengingat cek-substrat di learning_cycle.py); keluarga W hanya hidup di dokumen riset (D108-G). Buktinya: W08 tidak terbit di snapshot #62 (grep 0). Angka vonis tidak diubah.",
+  "W17:resting_hr (tren waktu) tidak lagi lolos kaki FDR: pFdr 0,057 (CI [-0,50, -0,04] bersih), n=64 — temuan baru untuk pemilik pola; KOREKSI (3 Des 2026): 'konsekuensi tampil mengikuti aturan penegakan saat pembangunan snapshot' dikoreksi — statusAkhir DITAHAN di berkas ini adalah VONIS GERBANG; keluarga W hanya hidup di dokumen riset dan penarikan ini dicatat di LAPORAN_WAWASAN_PERTAMA.md (catatan koreksi pada 1.11). Tidak ada jalur baca berkas ini ke pembangun snapshot.",
+  "Penghubung P2b lolos gerbang statistik (rho -0,28, CI [-0,50, -0,03], pFdr 0,044, n=60) tetapi TETAP ditahan ambang lama |rho| >= 0,30 — tidak ada perubahan status terbit di keluarga penghubung (10 terbit, 7 ditahan)."
+ ],
+ "aturan_pemicu_berikutnya": "Nilai ulang bila (a) data bertambah >= 7 hari sejak data_sampai berkas ini (diingatkan otomatis oleh learning_cycle.py cek-substrat), ATAU (b) n salah satu pola tertahan tumbuh >= 20% dari kolom n di berkas ini (aturan asli SI-07).",
+ "penghubung": [
+  {
+   "id": "P1a",
+   "judul": "Setelah malam yang lebih panjang, detak jantung istirahat paginya cenderung lebih rendah",
+   "n": 62,
+   "rho": -0.17,
+   "sk95": [
+    -0.4,
+    0.08
+   ],
+   "pFdr": 0.243626687556313,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.4 s.d. 0.08)",
+    "nilai-p sesudah koreksi FDR 0.244 >= 0.05"
+   ]
+  },
+  {
+   "id": "P1b",
+   "judul": "Setelah malam yang pendek, stres hari itu cenderung lebih tinggi",
+   "n": 62,
+   "rho": -0.47,
+   "sk95": [
+    -0.64,
+    -0.25
+   ],
+   "pFdr": 0.00029905347912622716,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "P1c",
+   "judul": "Setelah malam yang pendek, langkah hari itu cenderung lebih sedikit",
+   "n": 62,
+   "rho": 0.05,
+   "sk95": [
+    -0.2,
+    0.3
+   ],
+   "pFdr": 0.7335605850856345,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.2 s.d. 0.3)",
+    "nilai-p sesudah koreksi FDR 0.734 >= 0.05"
+   ]
+  },
+  {
+   "id": "P1d",
+   "judul": "Malam yang pendek cenderung diikuti detak jantung istirahat yang masih lebih tinggi keesokan harinya",
+   "n": 61,
+   "rho": 0.24,
+   "sk95": [
+    -0.01,
+    0.46
+   ],
+   "pFdr": 0.08783182367819078,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.01 s.d. 0.46)",
+    "nilai-p sesudah koreksi FDR 0.0878 >= 0.05"
+   ]
+  },
+  {
+   "id": "P2a",
+   "judul": "Malam tidur yang lebih panjang cenderung sejalan dengan HRV malam itu yang lebih tinggi",
+   "n": 62,
+   "rho": 0.41,
+   "sk95": [
+    0.18,
+    0.6
+   ],
+   "pFdr": 0.0019257910989291089,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "P2b",
+   "judul": "Malam yang lebih panjang cenderung diikuti HRV malam berikutnya yang lebih tinggi",
+   "n": 60,
+   "rho": -0.28,
+   "sk95": [
+    -0.5,
+    -0.03
+   ],
+   "pFdr": 0.04428899210840143,
+   "lolosGerbang": true,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "P3a",
+   "judul": "Hari berolahraga berat cenderung diikuti HRV malam berikutnya yang berubah",
+   "n": 62,
+   "rho": -0.73,
+   "sk95": [
+    -0.83,
+    -0.58
+   ],
+   "pFdr": 3.728993282354981e-10,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "P3b",
+   "judul": "Hari berolahraga berat cenderung diikuti tidur malam berikutnya yang berbeda panjang",
+   "n": 62,
+   "rho": -0.6,
+   "sk95": [
+    -0.74,
+    -0.42
+   ],
+   "pFdr": 8.704749739023568e-07,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "P3c",
+   "judul": "Hari berolahraga berat cenderung diikuti detak jantung istirahat keesokan hari yang berubah",
+   "n": 63,
+   "rho": 0.38,
+   "sk95": [
+    0.15,
+    0.57
+   ],
+   "pFdr": 0.003991383625920752,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "P3d",
+   "judul": "Hari bermain tenis cenderung diikuti HRV malam berikutnya yang berubah",
+   "n": 47,
+   "rho": -0.7,
+   "sk95": [
+    -0.82,
+    -0.52
+   ],
+   "pFdr": 2.1061266536878918e-07,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "P3e",
+   "judul": "Hari bermain tenis cenderung diikuti tidur malam berikutnya yang berbeda panjang",
+   "n": 47,
+   "rho": -0.59,
+   "sk95": [
+    -0.75,
+    -0.37
+   ],
+   "pFdr": 3.715548715834002e-05,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "P3f",
+   "judul": "Hari bermain tenis cenderung diikuti detak jantung istirahat keesokan hari yang berubah",
+   "n": 47,
+   "rho": 0.35,
+   "sk95": [
+    0.07,
+    0.58
+   ],
+   "pFdr": 0.027271444061294656,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "P4a",
+   "judul": "Malam yang dimulai lewat tengah malam cenderung diikuti langkah hari itu yang lebih sedikit",
+   "n": 14,
+   "rho": -0.16,
+   "sk95": [
+    -0.64,
+    0.41
+   ],
+   "pFdr": 0.6670449569806126,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.64 s.d. 0.41)",
+    "nilai-p sesudah koreksi FDR 0.667 >= 0.05"
+   ]
+  },
+  {
+   "id": "P4b",
+   "judul": "Malam yang dimulai lewat tengah malam cenderung diikuti detak jantung istirahat yang lebih tinggi",
+   "n": 14,
+   "rho": 0.06,
+   "sk95": [
+    -0.48,
+    0.57
+   ],
+   "pFdr": 0.8329797518449331,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.48 s.d. 0.57)",
+    "nilai-p sesudah koreksi FDR 0.833 >= 0.05"
+   ]
+  },
+  {
+   "id": "P5",
+   "judul": "Hari dengan stres tinggi cenderung diikuti tidur malam berikutnya yang lebih pendek",
+   "n": 62,
+   "rho": -0.13,
+   "sk95": [
+    -0.37,
+    0.12
+   ],
+   "pFdr": 0.3626345560345891,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.37 s.d. 0.12)",
+    "nilai-p sesudah koreksi FDR 0.363 >= 0.05"
+   ]
+  },
+  {
+   "id": "P6a",
+   "judul": "Setelah malam yang lebih panjang, Body Battery tertinggi hari itu cenderung lebih tinggi",
+   "n": 62,
+   "rho": 0.65,
+   "sk95": [
+    0.48,
+    0.78
+   ],
+   "pFdr": 6.588968467241408e-08,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "P6b",
+   "judul": "Malam yang lebih panjang cenderung sejalan dengan pengisian Body Battery yang lebih besar",
+   "n": 62,
+   "rho": 0.5,
+   "sk95": [
+    0.29,
+    0.67
+   ],
+   "pFdr": 8.307843674588592e-05,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  }
+ ],
+ "wawasan": [
+  {
+   "id": "W01:steps",
+   "judul": "W01 langkah: hari kerja vs akhir pekan",
+   "n": 64,
+   "rho": -0.02,
+   "sk95": [
+    -0.27,
+    0.22
+   ],
+   "pFdr": 0.8890947285098609,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.27 s.d. 0.22)",
+    "nilai-p sesudah koreksi FDR 0.889 >= 0.05"
+   ]
+  },
+  {
+   "id": "W01:stress_avg",
+   "judul": "W01 stres rata-rata: hari kerja vs akhir pekan",
+   "n": 64,
+   "rho": -0.05,
+   "sk95": [
+    -0.29,
+    0.2
+   ],
+   "pFdr": 0.7845367593933725,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.29 s.d. 0.2)",
+    "nilai-p sesudah koreksi FDR 0.785 >= 0.05"
+   ]
+  },
+  {
+   "id": "W01:tidur_jam",
+   "judul": "W01 durasi tidur: hari kerja vs akhir pekan",
+   "n": 62,
+   "rho": 0.1,
+   "sk95": [
+    -0.15,
+    0.34
+   ],
+   "pFdr": 0.584990820221819,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.15 s.d. 0.34)",
+    "nilai-p sesudah koreksi FDR 0.585 >= 0.05"
+   ]
+  },
+  {
+   "id": "W03",
+   "judul": "W03 durasi tidur berakhir Rabu pagi vs hari lain",
+   "n": 62,
+   "rho": -0.44,
+   "sk95": [
+    -0.62,
+    -0.21
+   ],
+   "pFdr": 0.0015433524364132653,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W04",
+   "judul": "W04 olahraga pagi vs sore/malam -> durasi tidur malam sesudahnya",
+   "n": 24,
+   "rho": -0.13,
+   "sk95": [
+    -0.5,
+    0.29
+   ],
+   "pFdr": 0.69602382880521,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.5 s.d. 0.29)",
+    "nilai-p sesudah koreksi FDR 0.696 >= 0.05"
+   ]
+  },
+  {
+   "id": "W04b",
+   "judul": "W04b olahraga pagi vs sore/malam -> skor tidur malam sesudahnya",
+   "n": 24,
+   "rho": -0.04,
+   "sk95": [
+    -0.44,
+    0.37
+   ],
+   "pFdr": 0.8890947285098609,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.44 s.d. 0.37)",
+    "nilai-p sesudah koreksi FDR 0.889 >= 0.05"
+   ]
+  },
+  {
+   "id": "W05a",
+   "judul": "W05a respirasi tidur -> detak istirahat pagi yang sama",
+   "n": 62,
+   "rho": 0.67,
+   "sk95": [
+    0.5,
+    0.79
+   ],
+   "pFdr": 4.2208878820777095e-08,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W05b",
+   "judul": "W05b respirasi tidur -> HRV malam yang sama",
+   "n": 62,
+   "rho": -0.81,
+   "sk95": [
+    -0.88,
+    -0.7
+   ],
+   "pFdr": 6.202346589445396e-14,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W06a",
+   "judul": "W06a proporsi tidur dalam -> skor tidur malam yang sama",
+   "n": 62,
+   "rho": -0.26,
+   "sk95": [
+    -0.48,
+    -0.01
+   ],
+   "pFdr": 0.09079090167302316,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "nilai-p sesudah koreksi FDR 0.0908 >= 0.05"
+   ]
+  },
+  {
+   "id": "W06b",
+   "judul": "W06b proporsi tidur dalam -> HRV malam yang sama",
+   "n": 62,
+   "rho": 0.07,
+   "sk95": [
+    -0.18,
+    0.31
+   ],
+   "pFdr": 0.69602382880521,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.18 s.d. 0.31)",
+    "nilai-p sesudah koreksi FDR 0.696 >= 0.05"
+   ]
+  },
+  {
+   "id": "W07a",
+   "judul": "W07a menit terjaga saat tidur -> stres hari itu",
+   "n": 62,
+   "rho": 0.12,
+   "sk95": [
+    -0.14,
+    0.36
+   ],
+   "pFdr": 0.5803458561849459,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.14 s.d. 0.36)",
+    "nilai-p sesudah koreksi FDR 0.58 >= 0.05"
+   ]
+  },
+  {
+   "id": "W07b",
+   "judul": "W07b menit terjaga saat tidur -> skor tidur",
+   "n": 62,
+   "rho": -0.37,
+   "sk95": [
+    -0.56,
+    -0.13
+   ],
+   "pFdr": 0.013166083928532229,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W08",
+   "judul": "W08 stres puncak hari ini -> durasi tidur malam sesudahnya",
+   "n": 62,
+   "rho": -0.34,
+   "sk95": [
+    -0.54,
+    -0.1
+   ],
+   "pFdr": 0.021519028123107967,
+   "lolosGerbang": true,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W09",
+   "judul": "W09 langkah hari ini -> durasi tidur malam sesudahnya",
+   "n": 62,
+   "rho": -0.45,
+   "sk95": [
+    -0.63,
+    -0.23
+   ],
+   "pFdr": 0.0011558733393435498,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W10",
+   "judul": "W10 menit intensitas -> Body Battery terkuras hari yang sama",
+   "n": 64,
+   "rho": 0.58,
+   "sk95": [
+    0.39,
+    0.72
+   ],
+   "pFdr": 4.6754464817908e-06,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W11",
+   "judul": "W11 skor tidur -> stres hari itu",
+   "n": 62,
+   "rho": -0.5,
+   "sk95": [
+    -0.67,
+    -0.29
+   ],
+   "pFdr": 0.00022689770720727906,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W12",
+   "judul": "W12 durasi tidur -> langkah keesokan harinya (varian lag P1c)",
+   "n": 61,
+   "rho": 0.07,
+   "sk95": [
+    -0.19,
+    0.31
+   ],
+   "pFdr": 0.69602382880521,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.19 s.d. 0.31)",
+    "nilai-p sesudah koreksi FDR 0.696 >= 0.05"
+   ]
+  },
+  {
+   "id": "W13",
+   "judul": "W13 detak rata-rata hari berolahraga -> HRV malam sesudahnya",
+   "n": 28,
+   "rho": -0.02,
+   "sk95": [
+    -0.39,
+    0.36
+   ],
+   "pFdr": 0.9293357509124204,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.39 s.d. 0.36)",
+    "nilai-p sesudah koreksi FDR 0.929 >= 0.05"
+   ]
+  },
+  {
+   "id": "W14",
+   "judul": "W14 beban olahraga 2 hari bertumpuk -> HRV malam sesudahnya",
+   "n": 62,
+   "rho": -0.35,
+   "sk95": [
+    -0.55,
+    -0.11
+   ],
+   "pFdr": 0.01814973939241017,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W15",
+   "judul": "W15 durasi olahraga: sesudah hari istirahat vs sesudah hari latihan",
+   "n": 29,
+   "rho": -0.16,
+   "sk95": [
+    -0.49,
+    0.22
+   ],
+   "pFdr": 0.584990820221819,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.49 s.d. 0.22)",
+    "nilai-p sesudah koreksi FDR 0.585 >= 0.05"
+   ]
+  },
+  {
+   "id": "W15b",
+   "judul": "W15b detak rata-rata olahraga: sesudah hari istirahat vs sesudah hari latihan",
+   "n": 29,
+   "rho": -0.22,
+   "sk95": [
+    -0.54,
+    0.16
+   ],
+   "pFdr": 0.43378198823953756,
+   "lolosGerbang": false,
+   "statusLama": "TERBIT",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.54 s.d. 0.16)",
+    "nilai-p sesudah koreksi FDR 0.434 >= 0.05"
+   ]
+  },
+  {
+   "id": "W17:hrv_last_night",
+   "judul": "W17 tren waktu hrv_last_night",
+   "n": 62,
+   "rho": 0.24,
+   "sk95": [
+    -0.01,
+    0.46
+   ],
+   "pFdr": 0.1184831868375516,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.01 s.d. 0.46)",
+    "nilai-p sesudah koreksi FDR 0.118 >= 0.05"
+   ]
+  },
+  {
+   "id": "W17:respirasi_tidur",
+   "judul": "W17 tren waktu respirasi_tidur",
+   "n": 62,
+   "rho": -0.07,
+   "sk95": [
+    -0.32,
+    0.18
+   ],
+   "pFdr": 0.69602382880521,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.32 s.d. 0.18)",
+    "nilai-p sesudah koreksi FDR 0.696 >= 0.05"
+   ]
+  },
+  {
+   "id": "W17:resting_hr",
+   "judul": "W17 tren waktu resting_hr",
+   "n": 64,
+   "rho": -0.28,
+   "sk95": [
+    -0.5,
+    -0.04
+   ],
+   "pFdr": 0.05658440612433542,
+   "lolosGerbang": false,
+   "statusLama": "TERBIT",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "nilai-p sesudah koreksi FDR 0.0566 >= 0.05"
+   ]
+  },
+  {
+   "id": "W17:sleep_score",
+   "judul": "W17 tren waktu sleep_score",
+   "n": 62,
+   "rho": 0.2,
+   "sk95": [
+    -0.05,
+    0.43
+   ],
+   "pFdr": 0.2094304367188117,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.05 s.d. 0.43)",
+    "nilai-p sesudah koreksi FDR 0.209 >= 0.05"
+   ]
+  },
+  {
+   "id": "W17:steps",
+   "judul": "W17 tren waktu steps",
+   "n": 64,
+   "rho": -0.14,
+   "sk95": [
+    -0.38,
+    0.11
+   ],
+   "pFdr": 0.43378198823953756,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.38 s.d. 0.11)",
+    "nilai-p sesudah koreksi FDR 0.434 >= 0.05"
+   ]
+  },
+  {
+   "id": "W17:stress_avg",
+   "judul": "W17 tren waktu stress_avg",
+   "n": 64,
+   "rho": -0.24,
+   "sk95": [
+    -0.46,
+    0.0
+   ],
+   "pFdr": 0.11314901402057498,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.46 s.d. 0.0)",
+    "nilai-p sesudah koreksi FDR 0.113 >= 0.05"
+   ]
+  },
+  {
+   "id": "W17:tidur_jam",
+   "judul": "W17 tren waktu tidur_jam",
+   "n": 62,
+   "rho": 0.11,
+   "sk95": [
+    -0.14,
+    0.35
+   ],
+   "pFdr": 0.5839346447855372,
+   "lolosGerbang": false,
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN",
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.14 s.d. 0.35)",
+    "nilai-p sesudah koreksi FDR 0.584 >= 0.05"
+   ]
+  },
+  {
+   "id": "W18",
+   "judul": "W18 oksigen darah saat tidur -> HRV malam yang sama",
+   "n": 61,
+   "rho": 0.33,
+   "sk95": [
+    0.08,
+    0.54
+   ],
+   "pFdr": 0.02718625163692329,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  },
+  {
+   "id": "W21",
+   "judul": "W21 durasi tidur -> Body Battery terendah hari itu (varian P6)",
+   "n": 62,
+   "rho": 0.48,
+   "sk95": [
+    0.26,
+    0.65
+   ],
+   "pFdr": 0.00042754074353898956,
+   "lolosGerbang": true,
+   "statusLama": "TERBIT",
+   "statusAkhir": "TERBIT",
+   "alasanDitahanGerbang": []
+  }
+ ],
+ "koreksi_janji_D135_G": "KOREKSI (3 Des 2026, konfirmasi W08 — E-28): nilai statusAkhir pada berkas ini (TERBIT/DITAHAN) adalah VONIS GERBANG dari siklus penilaian ulang SI-07, bukan instruksi terbit ke snapshot. Tidak ada jalur kode yang membaca berkas ini ke pembangun snapshot (build_snapshot.py, sync.py, chat_context.py, insight_engine.py, penghubung_kejadian.py: nol rujukan; satu-satunya pembaca adalah pengingat cek-substrat di learning_cycle.py). Keluarga W hanya hidup di dokumen riset LAPORAN_WAWASAN_PERTAMA.md (D108-G). Janji D135-G 'W08 terbit pada pembangunan snapshot berikutnya' tidak terpenuhi dan dikoreksi di sini serta di PROGRAM_PERBAIKAN_LANGSUNG_2026-12-03.md. Angka vonis tidak diubah."
+}

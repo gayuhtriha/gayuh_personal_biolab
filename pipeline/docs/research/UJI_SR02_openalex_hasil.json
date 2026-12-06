@@ -1,0 +1,252 @@
+{
+ "trial": "SR-02 pyalex",
+ "pyalex_config": {
+  "api_key_set_from_surrogate": true,
+  "attempt_history": [
+   "attempt 1: attribute-style config (config.api_key = ...) silently ignored because AlexConfig is a dict; all calls rejected as missing API key",
+   "attempt 2: item assignment config['api_key'] set the key, but pyalex 0.21 sends it as a Bearer header while the registered placement is the api_key query parameter, so the surrogate was never swapped; all calls still rejected",
+   "attempt 3: documented transport shim moves the key into the URL query (see header of this script)"
+  ]
+ },
+ "credential": {
+  "surrogate_received": true,
+  "placement": {
+   "query_param": "api_key"
+  }
+ },
+ "searches": {
+  "Q1_verifikasi_P04": {
+   "query": "Sleep regularity is a stronger predictor of mortality risk than sleep duration",
+   "elapsed_s": 1.593,
+   "error": null,
+   "total_count": 5248,
+   "completeness_top10": {
+    "n": 10,
+    "doi_present": 1.0,
+    "abstract_present": 0.8,
+    "cited_by_present": 1.0,
+    "year_present": 1.0,
+    "authors_present": 1.0
+   },
+   "top5": [
+    {
+     "title": "Sleep regularity is a stronger predictor of mortality risk than sleep duration: A prospective cohort study",
+     "doi": "https://doi.org/10.1093/sleep/zsad253",
+     "year": 2023,
+     "cited_by_count": 339
+    },
+    {
+     "title": "Sleep regularity is a stronger predictor of all-cause mortality than sleep duration or sleep efficiency in ~60 000 UK Biobank participants",
+     "doi": "https://doi.org/10.1093/sleepadvances/zpac029.019",
+     "year": 2022,
+     "cited_by_count": 1
+    },
+    {
+     "title": "Time to regularize sleep regularity",
+     "doi": "https://doi.org/10.1093/sleep/zsaf289",
+     "year": 2025,
+     "cited_by_count": 2
+    },
+    {
+     "title": "The importance of sleep regularity: a consensus statement of the National Sleep Foundation sleep timing and variability panel",
+     "doi": "https://doi.org/10.1016/j.sleh.2023.07.016",
+     "year": 2023,
+     "cited_by_count": 320
+    },
+    {
+     "title": "Sleep duration regularity, but not sleep duration, is associated with microvascular function in college students",
+     "doi": "https://doi.org/10.1093/sleep/zsaa175",
+     "year": 2020,
+     "cited_by_count": 55
+    }
+   ],
+   "p04_rank_in_first_page": 1
+  },
+  "Q2_konformal_statistik": {
+   "query": "conformal prediction anomaly detection time series",
+   "elapsed_s": 1.485,
+   "error": null,
+   "total_count": 27008,
+   "completeness_top10": {
+    "n": 10,
+    "doi_present": 0.9,
+    "abstract_present": 0.7,
+    "cited_by_present": 1.0,
+    "year_present": 1.0,
+    "authors_present": 1.0
+   },
+   "top5": [
+    {
+     "title": "A Review on Outlier/Anomaly Detection in Time Series Data",
+     "doi": "https://doi.org/10.1145/3444690",
+     "year": 2021,
+     "cited_by_count": 1674
+    },
+    {
+     "title": "Conformal Prediction for Time Series",
+     "doi": "https://doi.org/10.1109/tpami.2023.3272339",
+     "year": 2023,
+     "cited_by_count": 335
+    },
+    {
+     "title": "Conformal Time Series Forecasting with Uncertainty Quantification for Anomaly Detection",
+     "doi": "https://doi.org/10.1109/pesgm52009.2025.11225734",
+     "year": 2025,
+     "cited_by_count": 1
+    },
+    {
+     "title": "Conformal k-NN Anomaly Detector for Univariate Data Streams",
+     "doi": "https://doi.org/10.48550/arxiv.1706.03412",
+     "year": 2017,
+     "cited_by_count": 57
+    },
+    {
+     "title": "Uncertainty-Aware Anomaly Prediction Using Conformal Multivariate Time Series Clustering",
+     "doi": "https://doi.org/10.1109/ticps.2026.3686147",
+     "year": 2026,
+     "cited_by_count": 2
+    }
+   ]
+  },
+  "Q3_matrix_profile_ML": {
+   "query": "matrix profile time series anomaly detection",
+   "elapsed_s": 1.522,
+   "error": null,
+   "total_count": 83609,
+   "completeness_top10": {
+    "n": 10,
+    "doi_present": 0.9,
+    "abstract_present": 0.8,
+    "cited_by_present": 1.0,
+    "year_present": 1.0,
+    "authors_present": 1.0
+   },
+   "top5": [
+    {
+     "title": "Matrix Profile for Anomaly Detection on Multidimensional Time Series",
+     "doi": "https://doi.org/10.1109/icdm59182.2024.00114",
+     "year": 2024,
+     "cited_by_count": 22
+    },
+    {
+     "title": "Matrix Profile XXVIII: Discovering Multi-Dimensional Time Series Anomalies with K of N Anomaly Detection †",
+     "doi": "https://doi.org/10.1137/1.9781611977653.ch77",
+     "year": 2023,
+     "cited_by_count": 27
+    },
+    {
+     "title": "Matrix Profile for Time-Series Anomaly Detection: A Reproducible Open-Source Benchmark on TSB-AD",
+     "doi": "https://doi.org/10.48550/arxiv.2604.02445",
+     "year": 2026,
+     "cited_by_count": 4
+    },
+    {
+     "title": "GPU-Accelerated Time Series Anomaly Detection using Matrix Profile",
+     "doi": "https://doi.org/10.1145/3799830.3799839",
+     "year": 2025,
+     "cited_by_count": 0
+    },
+    {
+     "title": "Leveraging Data Seasonality and Matrix Profile for Anomaly Detection: Application to Climate Time Series",
+     "doi": null,
+     "year": 2025,
+     "cited_by_count": 1
+    }
+   ]
+  }
+ },
+ "doi_fetch": {
+  "elapsed_s": 0.885,
+  "error": null,
+  "work": {
+   "title": "Sleep regularity is a stronger predictor of mortality risk than sleep duration: A prospective cohort study",
+   "doi": "https://doi.org/10.1093/sleep/zsad253",
+   "year": 2023,
+   "cited_by_count": 339
+  },
+  "abstract_present": true
+ },
+ "missing_doi": {
+  "elapsed_s": 0.892,
+  "error": {
+   "type": "HTTPError",
+   "status": 404,
+   "detail": "404 Client Error: Not Found for url: https://api.openalex.org/works/10.0000%2Fdoes-not-exist-xyz?api_key=<redacted>"
+  },
+  "returned": false
+ },
+ "rate_probe_12_rapid": [
+  {
+   "i": 1,
+   "elapsed_s": 1.276,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 2,
+   "elapsed_s": 0.94,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 3,
+   "elapsed_s": 1.427,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 4,
+   "elapsed_s": 0.959,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 5,
+   "elapsed_s": 1.087,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 6,
+   "elapsed_s": 1.095,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 7,
+   "elapsed_s": 1.206,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 8,
+   "elapsed_s": 0.839,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 9,
+   "elapsed_s": 1.017,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 10,
+   "elapsed_s": 0.848,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 11,
+   "elapsed_s": 1.025,
+   "error": null,
+   "ok": true
+  },
+  {
+   "i": 12,
+   "elapsed_s": 0.981,
+   "error": null,
+   "ok": true
+  }
+ ]
+}

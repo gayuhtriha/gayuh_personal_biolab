@@ -1,0 +1,170 @@
+{
+ "mode": "penegakan-keras",
+ "gerbangTersedia": true,
+ "terbitSebelum": [
+  "P1b",
+  "P2a",
+  "P3a",
+  "P3b",
+  "P3c",
+  "P3d",
+  "P3e",
+  "P3f",
+  "P6a",
+  "P6b"
+ ],
+ "terbitSesudah": [
+  "P1b",
+  "P2a",
+  "P3a",
+  "P3b",
+  "P3c",
+  "P3d",
+  "P3e",
+  "P3f",
+  "P6a",
+  "P6b"
+ ],
+ "himpunanBerubah": false,
+ "tertahanBaru": [],
+ "ringkasanSiklus": {
+  "jumlahDiuji": 17,
+  "jumlahLolos": 10,
+  "jumlahDitahan": 7,
+  "jumlahBelumDiperiksa": 0
+ },
+ "penegakan": {
+  "idDitahanGerbang": [],
+  "idBelumDiperiksa": [],
+  "idDipertahankanTanpaGerbang": []
+ },
+ "daftarDitahan": [
+  {
+   "id": "P1a",
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "rho": -0.16,
+   "sk95": [
+    -0.39,
+    0.1
+   ],
+   "pFdr": 0.2686520323779666,
+   "alasanPenegakan": [],
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.39 s.d. 0.1)",
+    "nilai-p sesudah koreksi FDR 0.269 >= 0.05"
+   ]
+  },
+  {
+   "id": "P1c",
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "rho": 0.1,
+   "sk95": [
+    -0.16,
+    0.34
+   ],
+   "pFdr": 0.5225437497585155,
+   "alasanPenegakan": [],
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.16 s.d. 0.34)",
+    "nilai-p sesudah koreksi FDR 0.523 >= 0.05"
+   ]
+  },
+  {
+   "id": "P1d",
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "rho": 0.24,
+   "sk95": [
+    -0.01,
+    0.47
+   ],
+   "pFdr": 0.09010033069871023,
+   "alasanPenegakan": [],
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.01 s.d. 0.47)",
+    "nilai-p sesudah koreksi FDR 0.0901 >= 0.05"
+   ]
+  },
+  {
+   "id": "P2b",
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "rho": -0.27,
+   "sk95": [
+    -0.49,
+    -0.02
+   ],
+   "pFdr": 0.05848390206275696,
+   "alasanPenegakan": [],
+   "alasanDitahanGerbang": [
+    "nilai-p sesudah koreksi FDR 0.0585 >= 0.05"
+   ]
+  },
+  {
+   "id": "P4a",
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "rho": -0.16,
+   "sk95": [
+    -0.64,
+    0.41
+   ],
+   "pFdr": 0.5962195382966302,
+   "alasanPenegakan": [],
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.64 s.d. 0.41)",
+    "nilai-p sesudah koreksi FDR 0.596 >= 0.05"
+   ]
+  },
+  {
+   "id": "P4b",
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "rho": 0.16,
+   "sk95": [
+    -0.41,
+    0.63
+   ],
+   "pFdr": 0.5962195382966302,
+   "alasanPenegakan": [],
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.41 s.d. 0.63)",
+    "nilai-p sesudah koreksi FDR 0.596 >= 0.05"
+   ]
+  },
+  {
+   "id": "P5",
+   "statusLama": "DITAHAN",
+   "statusAkhir": "DITAHAN AMBANG LAMA",
+   "rho": -0.17,
+   "sk95": [
+    -0.4,
+    0.09
+   ],
+   "pFdr": 0.26416606910074,
+   "alasanPenegakan": [],
+   "alasanDitahanGerbang": [
+    "selang kepercayaan 95% menyentuh 0 (-0.4 s.d. 0.09)",
+    "nilai-p sesudah koreksi FDR 0.264 >= 0.05"
+   ]
+  }
+ ],
+ "polaDiKonteksChat": [
+  "P1b",
+  "P2a",
+  "P3a",
+  "P3b",
+  "P3c",
+  "P3d",
+  "P3e",
+  "P3f",
+  "P6a",
+  "P6b"
+ ],
+ "chatMengandungDitahan": [],
+ "jumlahTerbitBlokBaru": 10,
+ "jumlahDitahanBlokBaru": 7,
+ "jumlahDiujiBlokBaru": 17
+}

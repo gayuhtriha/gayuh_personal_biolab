@@ -1,0 +1,824 @@
+{
+ "versi": 1,
+ "mode": "penyaringan internal",
+ "tampilKeUser": false,
+ "usulan": "SI-43",
+ "sumberUsulan": "PENILAIAN_GERBANG.json (penilaian berkala SI-07): 17 penghubung + 30 wawasan; P5 termasuk sebagai usulan tercatat (dipensiunkan sesudah penilaian, D142-G)",
+ "aturanKonsensus": "lolos saringan bila >= 2 dari 3 lintasan >= 50; peringkat dari rerata tiga lintasan",
+ "jumlahUsulan": 47,
+ "jumlahLolosSaringan": 26,
+ "tabSilangGerbang": {
+  "terbitDanLolosSaringan": 21,
+  "terbitDanGugurSaringan": [],
+  "ditahanDanLolosSaringan": [
+   "W06a",
+   "W12",
+   "W13",
+   "P4a",
+   "P5"
+  ],
+  "ditahanDanGugurSaringan": 21
+ },
+ "pasanganMiripLintasKeluarga": [],
+ "peringkat": [
+  {
+   "id": "W05b",
+   "keluarga": "wawasanPertama",
+   "judul": "W05b respirasi tidur -> HRV malam yang sama",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 99.7,
+   "skorKetahananKonteks": 100.0,
+   "skorKebaruan": 100.0,
+   "rerata": 99.9,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "P6a",
+   "keluarga": "penghubungKejadian",
+   "judul": "Setelah malam yang lebih panjang, Body Battery tertinggi hari itu cenderung lebih tinggi",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 92.2,
+   "skorKetahananKonteks": 100.0,
+   "skorKebaruan": 100.0,
+   "rerata": 97.4,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "W09",
+   "keluarga": "wawasanPertama",
+   "judul": "W09 langkah hari ini -> durasi tidur malam sesudahnya",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 82.2,
+   "skorKetahananKonteks": 100.0,
+   "skorKebaruan": 100.0,
+   "rerata": 94.1,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "P2a",
+   "keluarga": "penghubungKejadian",
+   "judul": "Malam tidur yang lebih panjang cenderung sejalan dengan HRV malam itu yang lebih tinggi",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 80.2,
+   "skorKetahananKonteks": 100.0,
+   "skorKebaruan": 100.0,
+   "rerata": 93.4,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "W21",
+   "keluarga": "wawasanPertama",
+   "judul": "W21 durasi tidur -> Body Battery terendah hari itu (varian P6)",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 83.7,
+   "skorKetahananKonteks": 93.2,
+   "skorKebaruan": 100.0,
+   "rerata": 92.3,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "W11",
+   "keluarga": "wawasanPertama",
+   "judul": "W11 skor tidur -> stres hari itu",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 84.7,
+   "skorKetahananKonteks": 89.5,
+   "skorKebaruan": 100.0,
+   "rerata": 91.4,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "P1b",
+   "keluarga": "penghubungKejadian",
+   "judul": "Setelah malam yang pendek, stres hari itu cenderung lebih tinggi",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 83.2,
+   "skorKetahananKonteks": 89.5,
+   "skorKebaruan": 100.0,
+   "rerata": 90.9,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "W07b",
+   "keluarga": "wawasanPertama",
+   "judul": "W07b menit terjaga saat tidur -> skor tidur",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 74.2,
+   "skorKetahananKonteks": 97.5,
+   "skorKebaruan": 100.0,
+   "rerata": 90.6,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "W10",
+   "keluarga": "wawasanPertama",
+   "judul": "W10 menit intensitas -> Body Battery terkuras hari yang sama",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 89.0,
+   "skorKetahananKonteks": 80.0,
+   "skorKebaruan": 100.0,
+   "rerata": 89.7,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "W08",
+   "keluarga": "wawasanPertama",
+   "judul": "W08 stres puncak hari ini -> durasi tidur malam sesudahnya",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 66.7,
+   "skorKetahananKonteks": 100.0,
+   "skorKebaruan": 100.0,
+   "rerata": 88.9,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "W18",
+   "keluarga": "wawasanPertama",
+   "judul": "W18 oksigen darah saat tidur -> HRV malam yang sama",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 62.0,
+   "skorKetahananKonteks": 100.0,
+   "skorKebaruan": 100.0,
+   "rerata": 87.3,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "P3a",
+   "keluarga": "penghubungKejadian",
+   "judul": "Hari berolahraga berat cenderung diikuti HRV malam berikutnya yang berubah",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 96.2,
+   "skorKetahananKonteks": 65.0,
+   "skorKebaruan": 100.0,
+   "rerata": 87.1,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "P3b",
+   "keluarga": "penghubungKejadian",
+   "judul": "Hari berolahraga berat cenderung diikuti tidur malam berikutnya yang berbeda panjang",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 89.7,
+   "skorKetahananKonteks": 100.0,
+   "skorKebaruan": 45.0,
+   "rerata": 78.2,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W14",
+   "keluarga": "wawasanPertama",
+   "judul": "W14 beban olahraga 2 hari bertumpuk -> HRV malam sesudahnya",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 69.2,
+   "skorKetahananKonteks": 65.5,
+   "skorKebaruan": 100.0,
+   "rerata": 78.2,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [],
+   "benderaData": []
+  },
+  {
+   "id": "P3e",
+   "keluarga": "penghubungKejadian",
+   "judul": "Hari bermain tenis cenderung diikuti tidur malam berikutnya yang berbeda panjang",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 86.8,
+   "skorKetahananKonteks": 100.0,
+   "skorKebaruan": 45.0,
+   "rerata": 77.3,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "P6b",
+   "keluarga": "penghubungKejadian",
+   "judul": "Malam yang lebih panjang cenderung sejalan dengan pengisian Body Battery yang lebih besar",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 84.7,
+   "skorKetahananKonteks": 100.0,
+   "skorKebaruan": 45.0,
+   "rerata": 76.6,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W06a",
+   "keluarga": "wawasanPertama",
+   "judul": "W06a proporsi tidur dalam -> skor tidur malam yang sama",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 41.1,
+   "skorKetahananKonteks": 87.1,
+   "skorKebaruan": 100.0,
+   "rerata": 76.1,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W03",
+   "keluarga": "wawasanPertama",
+   "judul": "W03 durasi tidur berakhir Rabu pagi vs hari lain",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 81.7,
+   "skorKetahananKonteks": 41.7,
+   "skorKebaruan": 100.0,
+   "rerata": 74.5,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "ketahanan konteks"
+   ],
+   "benderaData": [
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "P3d",
+   "keluarga": "penghubungKejadian",
+   "judul": "Hari bermain tenis cenderung diikuti HRV malam berikutnya yang berubah",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 92.3,
+   "skorKetahananKonteks": 80.0,
+   "skorKebaruan": 45.0,
+   "rerata": 72.4,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W05a",
+   "keluarga": "wawasanPertama",
+   "judul": "W05a respirasi tidur -> detak istirahat pagi yang sama",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 93.2,
+   "skorKetahananKonteks": 76.5,
+   "skorKebaruan": 45.0,
+   "rerata": 71.6,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W12",
+   "keluarga": "wawasanPertama",
+   "judul": "W12 durasi tidur -> langkah keesokan harinya (varian lag P1c)",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 13.0,
+   "skorKetahananKonteks": 90.0,
+   "skorKebaruan": 100.0,
+   "rerata": 67.7,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "P3c",
+   "keluarga": "penghubungKejadian",
+   "judul": "Hari berolahraga berat cenderung diikuti detak jantung istirahat keesokan hari yang berubah",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 78.8,
+   "skorKetahananKonteks": 60.9,
+   "skorKebaruan": 45.0,
+   "rerata": 61.6,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "P3f",
+   "keluarga": "penghubungKejadian",
+   "judul": "Hari bermain tenis cenderung diikuti detak jantung istirahat keesokan hari yang berubah",
+   "statusGerbang": "TERBIT",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 58.8,
+   "skorKetahananKonteks": 80.4,
+   "skorKebaruan": 45.0,
+   "rerata": 61.4,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W13",
+   "keluarga": "wawasanPertama",
+   "judul": "W13 detak rata-rata hari berolahraga -> HRV malam sesudahnya",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 5.4,
+   "skorKetahananKonteks": 76.9,
+   "skorKebaruan": 100.0,
+   "rerata": 60.8,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "P4a",
+   "keluarga": "penghubungKejadian",
+   "judul": "Malam yang dimulai lewat tengah malam cenderung diikuti langkah hari itu yang lebih sedikit",
+   "statusGerbang": "DITAHAN AMBANG LAMA",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 10.2,
+   "skorKetahananKonteks": 68.2,
+   "skorKebaruan": 100.0,
+   "rerata": 59.5,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W17:resting_hr",
+   "keluarga": "wawasanPertama",
+   "judul": "W17 tren waktu resting_hr",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 49.7,
+   "skorKetahananKonteks": 26.3,
+   "skorKebaruan": 100.0,
+   "rerata": 58.7,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks"
+   ],
+   "benderaData": [
+    "klasifikasi deviasi: tak terhitung",
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "P2b",
+   "keluarga": "penghubungKejadian",
+   "judul": "Malam yang lebih panjang cenderung diikuti HRV malam berikutnya yang lebih tinggi",
+   "statusGerbang": "DITAHAN AMBANG LAMA",
+   "lolosGerbangStatistik": true,
+   "skorKekuatanStatistik": 49.4,
+   "skorKetahananKonteks": 80.0,
+   "skorKebaruan": 45.0,
+   "rerata": 58.1,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "P5",
+   "keluarga": "penghubungKejadian",
+   "judul": "Hari dengan stres tinggi cenderung diikuti tidur malam berikutnya yang lebih pendek",
+   "statusGerbang": "DITAHAN AMBANG LAMA",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 21.7,
+   "skorKetahananKonteks": 50.0,
+   "skorKebaruan": 100.0,
+   "rerata": 57.2,
+   "lolosSaringan": true,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik"
+   ],
+   "benderaData": [
+    "tanpa ukuran sampel efektif",
+    "bingkai deviasi tak terhitung",
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W15b",
+   "keluarga": "wawasanPertama",
+   "judul": "W15b detak rata-rata olahraga: sesudah hari istirahat vs sesudah hari latihan",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 18.2,
+   "skorKetahananKonteks": 42.3,
+   "skorKebaruan": 100.0,
+   "rerata": 53.5,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks"
+   ],
+   "benderaData": [
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "P1d",
+   "keluarga": "penghubungKejadian",
+   "judul": "Malam yang pendek cenderung diikuti detak jantung istirahat yang masih lebih tinggi keesokan harinya",
+   "statusGerbang": "DITAHAN AMBANG LAMA",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 38.0,
+   "skorKetahananKonteks": 77.1,
+   "skorKebaruan": 45.0,
+   "rerata": 53.4,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W01:tidur_jam",
+   "keluarga": "wawasanPertama",
+   "judul": "W01 durasi tidur: hari kerja vs akhir pekan",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 14.7,
+   "skorKetahananKonteks": 41.3,
+   "skorKebaruan": 100.0,
+   "rerata": 52.0,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks"
+   ],
+   "benderaData": [
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W04",
+   "keluarga": "wawasanPertama",
+   "judul": "W04 olahraga pagi vs sore/malam -> durasi tidur malam sesudahnya",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 10.2,
+   "skorKetahananKonteks": 43.0,
+   "skorKebaruan": 100.0,
+   "rerata": 51.1,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks"
+   ],
+   "benderaData": [
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "P1c",
+   "keluarga": "penghubungKejadian",
+   "judul": "Setelah malam yang pendek, langkah hari itu cenderung lebih sedikit",
+   "statusGerbang": "DITAHAN AMBANG LAMA",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 12.2,
+   "skorKetahananKonteks": 90.0,
+   "skorKebaruan": 45.0,
+   "rerata": 49.1,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W06b",
+   "keluarga": "wawasanPertama",
+   "judul": "W06b proporsi tidur dalam -> HRV malam yang sama",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 13.2,
+   "skorKetahananKonteks": 87.1,
+   "skorKebaruan": 45.0,
+   "rerata": 48.4,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W07a",
+   "keluarga": "wawasanPertama",
+   "judul": "W07a menit terjaga saat tidur -> stres hari itu",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 15.7,
+   "skorKetahananKonteks": 79.5,
+   "skorKebaruan": 45.0,
+   "rerata": 46.7,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "P1a",
+   "keluarga": "penghubungKejadian",
+   "judul": "Setelah malam yang lebih panjang, detak jantung istirahat paginya cenderung lebih rendah",
+   "statusGerbang": "DITAHAN AMBANG LAMA",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 28.4,
+   "skorKetahananKonteks": 66.5,
+   "skorKebaruan": 45.0,
+   "rerata": 46.6,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "P4b",
+   "keluarga": "penghubungKejadian",
+   "judul": "Malam yang dimulai lewat tengah malam cenderung diikuti detak jantung istirahat yang lebih tinggi",
+   "statusGerbang": "DITAHAN AMBANG LAMA",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 5.2,
+   "skorKetahananKonteks": 83.2,
+   "skorKebaruan": 45.0,
+   "rerata": 44.5,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "kebaruan"
+   ],
+   "benderaData": []
+  },
+  {
+   "id": "W17:stress_avg",
+   "keluarga": "wawasanPertama",
+   "judul": "W17 tren waktu stress_avg",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 37.5,
+   "skorKetahananKonteks": 26.3,
+   "skorKebaruan": 45.0,
+   "rerata": 36.3,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks",
+    "kebaruan"
+   ],
+   "benderaData": [
+    "klasifikasi deviasi: tak terhitung",
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W17:hrv_last_night",
+   "keluarga": "wawasanPertama",
+   "judul": "W17 tren waktu hrv_last_night",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 36.9,
+   "skorKetahananKonteks": 26.3,
+   "skorKebaruan": 45.0,
+   "rerata": 36.1,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks",
+    "kebaruan"
+   ],
+   "benderaData": [
+    "klasifikasi deviasi: tak terhitung",
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W17:sleep_score",
+   "keluarga": "wawasanPertama",
+   "judul": "W17 tren waktu sleep_score",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 31.3,
+   "skorKetahananKonteks": 26.3,
+   "skorKebaruan": 45.0,
+   "rerata": 34.2,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks",
+    "kebaruan"
+   ],
+   "benderaData": [
+    "klasifikasi deviasi: tak terhitung",
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W15",
+   "keluarga": "wawasanPertama",
+   "judul": "W15 durasi olahraga: sesudah hari istirahat vs sesudah hari latihan",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 12.5,
+   "skorKetahananKonteks": 42.3,
+   "skorKebaruan": 45.0,
+   "rerata": 33.3,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks",
+    "kebaruan"
+   ],
+   "benderaData": [
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W01:stress_avg",
+   "keluarga": "wawasanPertama",
+   "judul": "W01 stres rata-rata: hari kerja vs akhir pekan",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 12.5,
+   "skorKetahananKonteks": 41.3,
+   "skorKebaruan": 45.0,
+   "rerata": 32.9,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks",
+    "kebaruan"
+   ],
+   "benderaData": [
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W01:steps",
+   "keluarga": "wawasanPertama",
+   "judul": "W01 langkah: hari kerja vs akhir pekan",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 11.0,
+   "skorKetahananKonteks": 41.3,
+   "skorKebaruan": 45.0,
+   "rerata": 32.4,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks",
+    "kebaruan"
+   ],
+   "benderaData": [
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W04b",
+   "keluarga": "wawasanPertama",
+   "judul": "W04b olahraga pagi vs sore/malam -> skor tidur malam sesudahnya",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 5.8,
+   "skorKetahananKonteks": 43.0,
+   "skorKebaruan": 45.0,
+   "rerata": 31.3,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks",
+    "kebaruan"
+   ],
+   "benderaData": [
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W17:steps",
+   "keluarga": "wawasanPertama",
+   "judul": "W17 tren waktu steps",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 19.6,
+   "skorKetahananKonteks": 26.3,
+   "skorKebaruan": 45.0,
+   "rerata": 30.3,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks",
+    "kebaruan"
+   ],
+   "benderaData": [
+    "klasifikasi deviasi: tak terhitung",
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W17:tidur_jam",
+   "keluarga": "wawasanPertama",
+   "judul": "W17 tren waktu tidur_jam",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 15.2,
+   "skorKetahananKonteks": 26.3,
+   "skorKebaruan": 45.0,
+   "rerata": 28.8,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks",
+    "kebaruan"
+   ],
+   "benderaData": [
+    "klasifikasi deviasi: tak terhitung",
+    "profil jarak tak terhitung"
+   ]
+  },
+  {
+   "id": "W17:respirasi_tidur",
+   "keluarga": "wawasanPertama",
+   "judul": "W17 tren waktu respirasi_tidur",
+   "statusGerbang": "DITAHAN",
+   "lolosGerbangStatistik": false,
+   "skorKekuatanStatistik": 13.2,
+   "skorKetahananKonteks": 26.3,
+   "skorKebaruan": 45.0,
+   "rerata": 28.2,
+   "lolosSaringan": false,
+   "lintasanDiBawahAmbang": [
+    "kekuatan statistik",
+    "ketahanan konteks",
+    "kebaruan"
+   ],
+   "benderaData": [
+    "klasifikasi deviasi: tak terhitung",
+    "profil jarak tak terhitung"
+   ]
+  }
+ ],
+ "catatan": "Saringan ini TIDAK mengubah vonis gerbang atau status pola apa pun — ia menunjukkan perilaku penyaringan hulu: usulan terbit yang gugur saringan adalah daftar perhatian (bukan penarikan), dan usulan tertahan yang lolos saringan adalah kandidat antrean penilaian berikutnya (bukan promosi)."
+}

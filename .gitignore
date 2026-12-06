@@ -1,0 +1,26 @@
+# State/biner hidup di cabang state-lengkap.
+node_modules/
+*venv*/
+__pycache__/
+.tmp*/
+.staging/
+dist/
+dist-cvm/
+.space-build/
+blobs/
+*.db
+*.pdf
+snapshot.json
+config.json
+tanda_terima_muat.json
+laporan_terbaru.json
+sync_status.json
+status_backup_github.json
+chat_context.json
+raw/
+vault/
+.vault_key
+code_manifest.json
+tool_integrity.json
+.github_backup.lock
+space/audits/

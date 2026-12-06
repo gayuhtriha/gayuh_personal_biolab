@@ -1,0 +1,2347 @@
+{
+ "versi": 1,
+ "mode": "bayangan",
+ "tampilKeUser": false,
+ "usulan": "SI-35 + SI-41 tahap bayangan (D150-G)",
+ "rentangData": {
+  "dari": "2026-10-01",
+  "sampai": "2026-12-03",
+  "jumlahHari": 64
+ },
+ "deviasiBingkai": {
+  "metode": {
+   "bingkai": "deviasi = nilai hari itu - median pribadi 28 hari SEBELUMnya (jejak ketat), minimum 7 sampel; prediktor dan hasil sama-sama dideviasikan; pola kelompok: indikator tetap, hasil saja; pola tren waktu dilewati dengan alasan",
+   "gerbangBayangan": "gerbang statistik yang sama (CI 95% + FDR per keluarga bayangan) + ambang terbit lama |rho| >= 0,30 dan n >= 20 — hanya untuk label bayangan, bukan penerbitan",
+   "klasifikasi": "BERBALIK ARAH bila tanda rho berbeda dan kedua |rho| >= 0,20; menguat/melemah bila selisih |rho| >= 0,10; selain itu searah stabil"
+  },
+  "ringkasan": {
+   "jumlahPola": 46,
+   "jumlahTerhitung": 39,
+   "jumlahBerbalikArah": 0,
+   "idBerbalikArah": [],
+   "jumlahMenguat": 2,
+   "jumlahMelemah": 3,
+   "jumlahLolosBayanganDeviasi": 21
+  },
+  "perPola": [
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P1a",
+    "nMentah": 62,
+    "rhoMentah": -0.17,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.17,
+    "sk95Deviasi": [
+     -0.42,
+     0.1
+    ],
+    "pFdrDeviasi": 0.25720965213558,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P1b",
+    "nMentah": 62,
+    "rhoMentah": -0.46,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.46,
+    "sk95Deviasi": [
+     -0.65,
+     -0.23
+    ],
+    "pFdrDeviasi": 0.0008428294316786808,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P1c",
+    "nMentah": 62,
+    "rhoMentah": 0.05,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 55,
+    "rhoDeviasi": 0.04,
+    "sk95Deviasi": [
+     -0.23,
+     0.3
+    ],
+    "pFdrDeviasi": 0.8365309980301723,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P1d",
+    "nMentah": 61,
+    "rhoMentah": 0.24,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 54,
+    "rhoDeviasi": 0.24,
+    "sk95Deviasi": [
+     -0.03,
+     0.48
+    ],
+    "pFdrDeviasi": 0.12042788542999244,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P2a",
+    "nMentah": 62,
+    "rhoMentah": 0.41,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": 0.38,
+    "sk95Deviasi": [
+     0.12,
+     0.58
+    ],
+    "pFdrDeviasi": 0.009247561696796155,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P2b",
+    "nMentah": 60,
+    "rhoMentah": -0.28,
+    "lolosGerbangMentah": true,
+    "terbitKini": false,
+    "nDeviasi": 53,
+    "rhoDeviasi": -0.3,
+    "sk95Deviasi": [
+     -0.53,
+     -0.03
+    ],
+    "pFdrDeviasi": 0.045507569877943355,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3a",
+    "nMentah": 62,
+    "rhoMentah": -0.73,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.61,
+    "sk95Deviasi": [
+     -0.75,
+     -0.41
+    ],
+    "pFdrDeviasi": 2.9060795174236064e-06,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "melemah",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3b",
+    "nMentah": 62,
+    "rhoMentah": -0.6,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.61,
+    "sk95Deviasi": [
+     -0.76,
+     -0.42
+    ],
+    "pFdrDeviasi": 2.9060795174236064e-06,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3c",
+    "nMentah": 63,
+    "rhoMentah": 0.38,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 56,
+    "rhoDeviasi": 0.22,
+    "sk95Deviasi": [
+     -0.05,
+     0.45
+    ],
+    "pFdrDeviasi": 0.1428201535763422,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "melemah",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3d",
+    "nMentah": 47,
+    "rhoMentah": -0.7,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 42,
+    "rhoDeviasi": -0.73,
+    "sk95Deviasi": [
+     -0.85,
+     -0.55
+    ],
+    "pFdrDeviasi": 5.776011212975299e-07,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 5
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3e",
+    "nMentah": 47,
+    "rhoMentah": -0.59,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 42,
+    "rhoDeviasi": -0.61,
+    "sk95Deviasi": [
+     -0.77,
+     -0.38
+    ],
+    "pFdrDeviasi": 4.9015662497323145e-05,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 5
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3f",
+    "nMentah": 47,
+    "rhoMentah": 0.35,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 42,
+    "rhoDeviasi": 0.38,
+    "sk95Deviasi": [
+     0.09,
+     0.62
+    ],
+    "pFdrDeviasi": 0.02170380039836506,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 5
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P4a",
+    "nMentah": 14,
+    "rhoMentah": -0.1,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 7,
+    "rhoDeviasi": 0.0,
+    "sk95Deviasi": [
+     -0.75,
+     0.75
+    ],
+    "pFdrDeviasi": 1.0,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "melemah",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P4b",
+    "nMentah": 14,
+    "rhoMentah": 0.06,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 7,
+    "rhoDeviasi": 0.29,
+    "sk95Deviasi": [
+     -0.6,
+     0.85
+    ],
+    "pFdrDeviasi": 0.6108676898297606,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "menguat",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P6a",
+    "nMentah": 62,
+    "rhoMentah": 0.65,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": 0.63,
+    "sk95Deviasi": [
+     0.44,
+     0.77
+    ],
+    "pFdrDeviasi": 1.9187477771581715e-06,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P6b",
+    "nMentah": 62,
+    "rhoMentah": 0.51,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": 0.47,
+    "sk95Deviasi": [
+     0.23,
+     0.65
+    ],
+    "pFdrDeviasi": 0.0008428294316786808,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W01:steps",
+    "nMentah": 64,
+    "rhoMentah": -0.03,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 57,
+    "rhoDeviasi": -0.07,
+    "sk95Deviasi": [
+     -0.32,
+     0.2
+    ],
+    "pFdrDeviasi": 0.738213212372644,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W01:stress_avg",
+    "nMentah": 64,
+    "rhoMentah": -0.06,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 57,
+    "rhoDeviasi": -0.14,
+    "sk95Deviasi": [
+     -0.38,
+     0.13
+    ],
+    "pFdrDeviasi": 0.4832450892248485,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W01:tidur_jam",
+    "nMentah": 62,
+    "rhoMentah": 0.1,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 55,
+    "rhoDeviasi": 0.11,
+    "sk95Deviasi": [
+     -0.16,
+     0.37
+    ],
+    "pFdrDeviasi": 0.5737504779683076,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W03",
+    "nMentah": 62,
+    "rhoMentah": -0.44,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.47,
+    "sk95Deviasi": [
+     -0.65,
+     -0.24
+    ],
+    "pFdrDeviasi": 0.0010868385631646175,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W04",
+    "nMentah": 24,
+    "rhoMentah": -0.13,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 20,
+    "rhoDeviasi": -0.11,
+    "sk95Deviasi": [
+     -0.53,
+     0.35
+    ],
+    "pFdrDeviasi": 0.738213212372644,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 4
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W04b",
+    "nMentah": 24,
+    "rhoMentah": -0.04,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 20,
+    "rhoDeviasi": -0.1,
+    "sk95Deviasi": [
+     -0.52,
+     0.36
+    ],
+    "pFdrDeviasi": 0.738213212372644,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 4
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W05a",
+    "nMentah": 62,
+    "rhoMentah": 0.67,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": 0.7,
+    "sk95Deviasi": [
+     0.54,
+     0.82
+    ],
+    "pFdrDeviasi": 2.6781058935630534e-08,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W05b",
+    "nMentah": 62,
+    "rhoMentah": -0.81,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.84,
+    "sk95Deviasi": [
+     -0.9,
+     -0.74
+    ],
+    "pFdrDeviasi": 2.614532932294165e-14,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W06a",
+    "nMentah": 62,
+    "rhoMentah": -0.26,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.23,
+    "sk95Deviasi": [
+     -0.47,
+     0.04
+    ],
+    "pFdrDeviasi": 0.1730064682210807,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W06b",
+    "nMentah": 62,
+    "rhoMentah": 0.07,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.01,
+    "sk95Deviasi": [
+     -0.28,
+     0.25
+    ],
+    "pFdrDeviasi": 0.9389430241848971,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W07a",
+    "nMentah": 62,
+    "rhoMentah": 0.1,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 55,
+    "rhoDeviasi": 0.18,
+    "sk95Deviasi": [
+     -0.08,
+     0.43
+    ],
+    "pFdrDeviasi": 0.31363492516404656,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W07b",
+    "nMentah": 62,
+    "rhoMentah": -0.37,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.41,
+    "sk95Deviasi": [
+     -0.61,
+     -0.16
+    ],
+    "pFdrDeviasi": 0.004619778458574301,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W08",
+    "nMentah": 62,
+    "rhoMentah": -0.34,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.44,
+    "sk95Deviasi": [
+     -0.63,
+     -0.2
+    ],
+    "pFdrDeviasi": 0.0023366526084946417,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W09",
+    "nMentah": 62,
+    "rhoMentah": -0.45,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.53,
+    "sk95Deviasi": [
+     -0.7,
+     -0.31
+    ],
+    "pFdrDeviasi": 0.00015946453428416702,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W10",
+    "nMentah": 64,
+    "rhoMentah": 0.57,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 57,
+    "rhoDeviasi": 0.57,
+    "sk95Deviasi": [
+     0.37,
+     0.72
+    ],
+    "pFdrDeviasi": 2.5200859326207386e-05,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W11",
+    "nMentah": 62,
+    "rhoMentah": -0.5,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.46,
+    "sk95Deviasi": [
+     -0.65,
+     -0.22
+    ],
+    "pFdrDeviasi": 0.0013375806171385413,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W12",
+    "nMentah": 61,
+    "rhoMentah": 0.06,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 54,
+    "rhoDeviasi": -0.01,
+    "sk95Deviasi": [
+     -0.28,
+     0.26
+    ],
+    "pFdrDeviasi": 0.9389430241848971,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W13",
+    "nMentah": 28,
+    "rhoMentah": -0.02,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 22,
+    "rhoDeviasi": 0.15,
+    "sk95Deviasi": [
+     -0.29,
+     0.53
+    ],
+    "pFdrDeviasi": 0.6588095664950482,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "menguat",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 6
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W14",
+    "nMentah": 62,
+    "rhoMentah": -0.35,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": -0.37,
+    "sk95Deviasi": [
+     -0.58,
+     -0.12
+    ],
+    "pFdrDeviasi": 0.011093380698609694,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 1,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W15",
+    "nMentah": 29,
+    "rhoMentah": -0.16,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 22,
+    "rhoDeviasi": -0.18,
+    "sk95Deviasi": [
+     -0.56,
+     0.26
+    ],
+    "pFdrDeviasi": 0.5737504779683076,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W15b",
+    "nMentah": 29,
+    "rhoMentah": -0.22,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": 22,
+    "rhoDeviasi": -0.25,
+    "sk95Deviasi": [
+     -0.61,
+     0.19
+    ],
+    "pFdrDeviasi": 0.4365183436010243,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W17:hrv_last_night",
+    "nMentah": 62,
+    "rhoMentah": 0.24,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": null,
+    "rhoDeviasi": null,
+    "sk95Deviasi": null,
+    "pFdrDeviasi": null,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "tak terhitung",
+    "meta": "prediktor indeks waktu — bingkai deviasi tidak berlaku"
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W17:respirasi_tidur",
+    "nMentah": 62,
+    "rhoMentah": -0.07,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": null,
+    "rhoDeviasi": null,
+    "sk95Deviasi": null,
+    "pFdrDeviasi": null,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "tak terhitung",
+    "meta": "prediktor indeks waktu — bingkai deviasi tidak berlaku"
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W17:resting_hr",
+    "nMentah": 64,
+    "rhoMentah": -0.28,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": null,
+    "rhoDeviasi": null,
+    "sk95Deviasi": null,
+    "pFdrDeviasi": null,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "tak terhitung",
+    "meta": "prediktor indeks waktu — bingkai deviasi tidak berlaku"
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W17:sleep_score",
+    "nMentah": 62,
+    "rhoMentah": 0.2,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": null,
+    "rhoDeviasi": null,
+    "sk95Deviasi": null,
+    "pFdrDeviasi": null,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "tak terhitung",
+    "meta": "prediktor indeks waktu — bingkai deviasi tidak berlaku"
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W17:steps",
+    "nMentah": 64,
+    "rhoMentah": -0.13,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": null,
+    "rhoDeviasi": null,
+    "sk95Deviasi": null,
+    "pFdrDeviasi": null,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "tak terhitung",
+    "meta": "prediktor indeks waktu — bingkai deviasi tidak berlaku"
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W17:stress_avg",
+    "nMentah": 64,
+    "rhoMentah": -0.23,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": null,
+    "rhoDeviasi": null,
+    "sk95Deviasi": null,
+    "pFdrDeviasi": null,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "tak terhitung",
+    "meta": "prediktor indeks waktu — bingkai deviasi tidak berlaku"
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W17:tidur_jam",
+    "nMentah": 62,
+    "rhoMentah": 0.11,
+    "lolosGerbangMentah": false,
+    "terbitKini": false,
+    "nDeviasi": null,
+    "rhoDeviasi": null,
+    "sk95Deviasi": null,
+    "pFdrDeviasi": null,
+    "lolosBayanganDeviasi": false,
+    "klasifikasi": "tak terhitung",
+    "meta": "prediktor indeks waktu — bingkai deviasi tidak berlaku"
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W18",
+    "nMentah": 61,
+    "rhoMentah": 0.33,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 54,
+    "rhoDeviasi": 0.31,
+    "sk95Deviasi": [
+     0.05,
+     0.53
+    ],
+    "pFdrDeviasi": 0.04655956336155656,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W21",
+    "nMentah": 62,
+    "rhoMentah": 0.48,
+    "lolosGerbangMentah": true,
+    "terbitKini": true,
+    "nDeviasi": 55,
+    "rhoDeviasi": 0.48,
+    "sk95Deviasi": [
+     0.25,
+     0.66
+    ],
+    "pFdrDeviasi": 0.0008327100913766707,
+    "lolosBayanganDeviasi": true,
+    "klasifikasi": "searah stabil",
+    "meta": {
+     "lagBasis": 0,
+     "gugurDeviasi": 7
+    }
+   }
+  ]
+ },
+ "profilLag": {
+  "metode": {
+   "profil": "rho Spearman + selang Fisher pada jarak 0, 1, 2, 3 hari; kohort hari prediktor identik dengan pasangan basis pola; hasil dibaca dari seri harian pada tanggal prediktor + jarak",
+   "lagPuncak": "jarak dengan |rho| terbesar; seri menang -> jarak terkecil"
+  },
+  "pernyataanMenungguSI36": "Profil ini lampiran bayangan. Penerbitan pola jarak (pola baru pada jarak selain basis) TIDAK dilakukan dan MENUNGGU SI-36 (anggaran uji gabungan lintas keluarga) — keluarga uji membesar 4x bila semua jarak diterbitkan.",
+  "ringkasan": {
+   "jumlahDiprofilkan": 31,
+   "jumlahPuncakDiBasis": 19,
+   "jumlahPuncakBukanBasis": 12,
+   "idPuncakBukanBasis": [
+    "penghubungKejadian:P1a (basis 0 -> puncak 1)",
+    "penghubungKejadian:P1c (basis 0 -> puncak 3)",
+    "penghubungKejadian:P2b (basis 1 -> puncak 0)",
+    "penghubungKejadian:P4a (basis 0 -> puncak 1)",
+    "penghubungKejadian:P4b (basis 0 -> puncak 1)",
+    "wawasanPertama:W06a (basis 0 -> puncak 3)",
+    "wawasanPertama:W06b (basis 0 -> puncak 2)",
+    "wawasanPertama:W07a (basis 0 -> puncak 3)",
+    "wawasanPertama:W10 (basis 0 -> puncak 1)",
+    "wawasanPertama:W12 (basis 1 -> puncak 3)",
+    "wawasanPertama:W13 (basis 1 -> puncak 3)",
+    "wawasanPertama:W14 (basis 1 -> puncak 0)"
+   ],
+   "jumlahDilewati": 15
+  },
+  "perPola": [
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P1a",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": -0.17,
+      "sk95": [
+       -0.4,
+       0.08
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": 0.24,
+      "sk95": [
+       -0.01,
+       0.46
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.06,
+      "sk95": [
+       -0.19,
+       0.31
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.12,
+      "sk95": [
+       -0.14,
+       0.36
+      ]
+     }
+    },
+    "rhoGerbang": -0.17,
+    "lagPuncak": 1,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P1b",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": -0.46,
+      "sk95": [
+       -0.64,
+       -0.24
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": 0.1,
+      "sk95": [
+       -0.16,
+       0.34
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": -0.14,
+      "sk95": [
+       -0.38,
+       0.12
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.15,
+      "sk95": [
+       -0.11,
+       0.39
+      ]
+     }
+    },
+    "rhoGerbang": -0.46,
+    "lagPuncak": 0,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P1c",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": 0.05,
+      "sk95": [
+       -0.2,
+       0.3
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": 0.06,
+      "sk95": [
+       -0.2,
+       0.31
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": -0.01,
+      "sk95": [
+       -0.26,
+       0.25
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.14,
+      "sk95": [
+       -0.12,
+       0.38
+      ]
+     }
+    },
+    "rhoGerbang": 0.05,
+    "lagPuncak": 3,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P1d",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 61,
+      "rho": -0.17,
+      "sk95": [
+       -0.4,
+       0.09
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": 0.24,
+      "sk95": [
+       -0.01,
+       0.46
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.06,
+      "sk95": [
+       -0.19,
+       0.31
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.12,
+      "sk95": [
+       -0.14,
+       0.36
+      ]
+     }
+    },
+    "rhoGerbang": 0.24,
+    "lagPuncak": 1,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P2a",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": 0.41,
+      "sk95": [
+       0.18,
+       0.6
+      ]
+     },
+     "1": {
+      "n": 60,
+      "rho": -0.28,
+      "sk95": [
+       -0.5,
+       -0.03
+      ]
+     },
+     "2": {
+      "n": 59,
+      "rho": 0.15,
+      "sk95": [
+       -0.11,
+       0.39
+      ]
+     },
+     "3": {
+      "n": 58,
+      "rho": -0.02,
+      "sk95": [
+       -0.27,
+       0.24
+      ]
+     }
+    },
+    "rhoGerbang": 0.41,
+    "lagPuncak": 0,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P2b",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 60,
+      "rho": 0.39,
+      "sk95": [
+       0.15,
+       0.59
+      ]
+     },
+     "1": {
+      "n": 60,
+      "rho": -0.28,
+      "sk95": [
+       -0.5,
+       -0.03
+      ]
+     },
+     "2": {
+      "n": 58,
+      "rho": 0.12,
+      "sk95": [
+       -0.14,
+       0.37
+      ]
+     },
+     "3": {
+      "n": 57,
+      "rho": -0.03,
+      "sk95": [
+       -0.29,
+       0.23
+      ]
+     }
+    },
+    "rhoGerbang": -0.28,
+    "lagPuncak": 0,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3a",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 60,
+      "rho": 0.32,
+      "sk95": [
+       0.07,
+       0.53
+      ]
+     },
+     "1": {
+      "n": 62,
+      "rho": -0.73,
+      "sk95": [
+       -0.83,
+       -0.58
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.28,
+      "sk95": [
+       0.02,
+       0.5
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": -0.19,
+      "sk95": [
+       -0.42,
+       0.07
+      ]
+     }
+    },
+    "rhoGerbang": -0.73,
+    "lagPuncak": 1,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3b",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 60,
+      "rho": 0.29,
+      "sk95": [
+       0.04,
+       0.5
+      ]
+     },
+     "1": {
+      "n": 62,
+      "rho": -0.6,
+      "sk95": [
+       -0.74,
+       -0.42
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.22,
+      "sk95": [
+       -0.04,
+       0.44
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": -0.03,
+      "sk95": [
+       -0.28,
+       0.23
+      ]
+     }
+    },
+    "rhoGerbang": -0.6,
+    "lagPuncak": 1,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3c",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 63,
+      "rho": -0.07,
+      "sk95": [
+       -0.31,
+       0.18
+      ]
+     },
+     "1": {
+      "n": 63,
+      "rho": 0.38,
+      "sk95": [
+       0.15,
+       0.57
+      ]
+     },
+     "2": {
+      "n": 62,
+      "rho": -0.1,
+      "sk95": [
+       -0.34,
+       0.16
+      ]
+     },
+     "3": {
+      "n": 61,
+      "rho": -0.04,
+      "sk95": [
+       -0.28,
+       0.22
+      ]
+     }
+    },
+    "rhoGerbang": 0.38,
+    "lagPuncak": 1,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3d",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 45,
+      "rho": 0.32,
+      "sk95": [
+       0.03,
+       0.56
+      ]
+     },
+     "1": {
+      "n": 47,
+      "rho": -0.7,
+      "sk95": [
+       -0.82,
+       -0.52
+      ]
+     },
+     "2": {
+      "n": 46,
+      "rho": 0.21,
+      "sk95": [
+       -0.09,
+       0.47
+      ]
+     },
+     "3": {
+      "n": 44,
+      "rho": -0.01,
+      "sk95": [
+       -0.3,
+       0.29
+      ]
+     }
+    },
+    "rhoGerbang": -0.7,
+    "lagPuncak": 1,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3e",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 45,
+      "rho": 0.21,
+      "sk95": [
+       -0.09,
+       0.47
+      ]
+     },
+     "1": {
+      "n": 47,
+      "rho": -0.59,
+      "sk95": [
+       -0.75,
+       -0.37
+      ]
+     },
+     "2": {
+      "n": 46,
+      "rho": 0.21,
+      "sk95": [
+       -0.08,
+       0.47
+      ]
+     },
+     "3": {
+      "n": 44,
+      "rho": 0.22,
+      "sk95": [
+       -0.08,
+       0.48
+      ]
+     }
+    },
+    "rhoGerbang": -0.59,
+    "lagPuncak": 1,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P3f",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 47,
+      "rho": -0.17,
+      "sk95": [
+       -0.43,
+       0.13
+      ]
+     },
+     "1": {
+      "n": 47,
+      "rho": 0.35,
+      "sk95": [
+       0.07,
+       0.58
+      ]
+     },
+     "2": {
+      "n": 46,
+      "rho": -0.15,
+      "sk95": [
+       -0.42,
+       0.14
+      ]
+     },
+     "3": {
+      "n": 45,
+      "rho": -0.18,
+      "sk95": [
+       -0.45,
+       0.12
+      ]
+     }
+    },
+    "rhoGerbang": 0.35,
+    "lagPuncak": 1,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P4a",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 14,
+      "rho": -0.1,
+      "sk95": [
+       -0.6,
+       0.46
+      ]
+     },
+     "1": {
+      "n": 13,
+      "rho": -0.52,
+      "sk95": [
+       -0.83,
+       0.04
+      ]
+     },
+     "2": {
+      "n": 12,
+      "rho": 0.26,
+      "sk95": [
+       -0.37,
+       0.72
+      ]
+     },
+     "3": {
+      "n": 11,
+      "rho": -0.12,
+      "sk95": [
+       -0.67,
+       0.52
+      ]
+     }
+    },
+    "rhoGerbang": -0.1,
+    "lagPuncak": 1,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P4b",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 14,
+      "rho": 0.06,
+      "sk95": [
+       -0.48,
+       0.57
+      ]
+     },
+     "1": {
+      "n": 13,
+      "rho": 0.41,
+      "sk95": [
+       -0.18,
+       0.78
+      ]
+     },
+     "2": {
+      "n": 12,
+      "rho": -0.24,
+      "sk95": [
+       -0.71,
+       0.39
+      ]
+     },
+     "3": {
+      "n": 11,
+      "rho": 0.29,
+      "sk95": [
+       -0.37,
+       0.76
+      ]
+     }
+    },
+    "rhoGerbang": 0.06,
+    "lagPuncak": 1,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P6a",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": 0.65,
+      "sk95": [
+       0.48,
+       0.78
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": -0.04,
+      "sk95": [
+       -0.29,
+       0.21
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.05,
+      "sk95": [
+       -0.2,
+       0.3
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.07,
+      "sk95": [
+       -0.19,
+       0.32
+      ]
+     }
+    },
+    "rhoGerbang": 0.65,
+    "lagPuncak": 0,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "penghubungKejadian",
+    "id": "P6b",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": 0.51,
+      "sk95": [
+       0.3,
+       0.68
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": -0.19,
+      "sk95": [
+       -0.42,
+       0.07
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.14,
+      "sk95": [
+       -0.12,
+       0.38
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": -0.2,
+      "sk95": [
+       -0.44,
+       0.05
+      ]
+     }
+    },
+    "rhoGerbang": 0.51,
+    "lagPuncak": 0,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W05a",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": 0.67,
+      "sk95": [
+       0.5,
+       0.79
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": 0.1,
+      "sk95": [
+       -0.15,
+       0.35
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.06,
+      "sk95": [
+       -0.19,
+       0.31
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.09,
+      "sk95": [
+       -0.17,
+       0.34
+      ]
+     }
+    },
+    "rhoGerbang": 0.67,
+    "lagPuncak": 0,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W05b",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": -0.81,
+      "sk95": [
+       -0.88,
+       -0.7
+      ]
+     },
+     "1": {
+      "n": 60,
+      "rho": 0.01,
+      "sk95": [
+       -0.24,
+       0.27
+      ]
+     },
+     "2": {
+      "n": 59,
+      "rho": -0.17,
+      "sk95": [
+       -0.41,
+       0.09
+      ]
+     },
+     "3": {
+      "n": 58,
+      "rho": -0.06,
+      "sk95": [
+       -0.31,
+       0.2
+      ]
+     }
+    },
+    "rhoGerbang": -0.81,
+    "lagPuncak": 0,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W06a",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": -0.26,
+      "sk95": [
+       -0.48,
+       -0.01
+      ]
+     },
+     "1": {
+      "n": 60,
+      "rho": -0.05,
+      "sk95": [
+       -0.3,
+       0.21
+      ]
+     },
+     "2": {
+      "n": 59,
+      "rho": -0.1,
+      "sk95": [
+       -0.35,
+       0.16
+      ]
+     },
+     "3": {
+      "n": 58,
+      "rho": 0.27,
+      "sk95": [
+       0.01,
+       0.49
+      ]
+     }
+    },
+    "rhoGerbang": -0.26,
+    "lagPuncak": 3,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W06b",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": 0.07,
+      "sk95": [
+       -0.18,
+       0.31
+      ]
+     },
+     "1": {
+      "n": 60,
+      "rho": 0.07,
+      "sk95": [
+       -0.18,
+       0.32
+      ]
+     },
+     "2": {
+      "n": 59,
+      "rho": -0.23,
+      "sk95": [
+       -0.46,
+       0.03
+      ]
+     },
+     "3": {
+      "n": 58,
+      "rho": 0.14,
+      "sk95": [
+       -0.12,
+       0.39
+      ]
+     }
+    },
+    "rhoGerbang": 0.07,
+    "lagPuncak": 2,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W07a",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": 0.1,
+      "sk95": [
+       -0.15,
+       0.34
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": -0.11,
+      "sk95": [
+       -0.36,
+       0.14
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.0,
+      "sk95": [
+       -0.25,
+       0.25
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.15,
+      "sk95": [
+       -0.11,
+       0.39
+      ]
+     }
+    },
+    "rhoGerbang": 0.1,
+    "lagPuncak": 3,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W07b",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": -0.37,
+      "sk95": [
+       -0.56,
+       -0.13
+      ]
+     },
+     "1": {
+      "n": 60,
+      "rho": 0.01,
+      "sk95": [
+       -0.25,
+       0.26
+      ]
+     },
+     "2": {
+      "n": 59,
+      "rho": 0.04,
+      "sk95": [
+       -0.22,
+       0.29
+      ]
+     },
+     "3": {
+      "n": 58,
+      "rho": -0.29,
+      "sk95": [
+       -0.51,
+       -0.03
+      ]
+     }
+    },
+    "rhoGerbang": -0.37,
+    "lagPuncak": 0,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W08",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 60,
+      "rho": -0.13,
+      "sk95": [
+       -0.37,
+       0.13
+      ]
+     },
+     "1": {
+      "n": 62,
+      "rho": -0.34,
+      "sk95": [
+       -0.54,
+       -0.1
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.18,
+      "sk95": [
+       -0.08,
+       0.42
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.2,
+      "sk95": [
+       -0.06,
+       0.43
+      ]
+     }
+    },
+    "rhoGerbang": -0.34,
+    "lagPuncak": 1,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W09",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 60,
+      "rho": 0.11,
+      "sk95": [
+       -0.15,
+       0.35
+      ]
+     },
+     "1": {
+      "n": 62,
+      "rho": -0.45,
+      "sk95": [
+       -0.63,
+       -0.23
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.2,
+      "sk95": [
+       -0.06,
+       0.43
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.07,
+      "sk95": [
+       -0.19,
+       0.32
+      ]
+     }
+    },
+    "rhoGerbang": -0.45,
+    "lagPuncak": 1,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W10",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 64,
+      "rho": 0.57,
+      "sk95": [
+       0.38,
+       0.72
+      ]
+     },
+     "1": {
+      "n": 63,
+      "rho": -0.58,
+      "sk95": [
+       -0.73,
+       -0.39
+      ]
+     },
+     "2": {
+      "n": 62,
+      "rho": 0.08,
+      "sk95": [
+       -0.18,
+       0.32
+      ]
+     },
+     "3": {
+      "n": 61,
+      "rho": -0.07,
+      "sk95": [
+       -0.31,
+       0.19
+      ]
+     }
+    },
+    "rhoGerbang": 0.57,
+    "lagPuncak": 1,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W11",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": -0.5,
+      "sk95": [
+       -0.66,
+       -0.28
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": 0.11,
+      "sk95": [
+       -0.15,
+       0.35
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": -0.12,
+      "sk95": [
+       -0.36,
+       0.14
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.06,
+      "sk95": [
+       -0.2,
+       0.31
+      ]
+     }
+    },
+    "rhoGerbang": -0.5,
+    "lagPuncak": 0,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W12",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 61,
+      "rho": 0.08,
+      "sk95": [
+       -0.17,
+       0.33
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": 0.06,
+      "sk95": [
+       -0.2,
+       0.31
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": -0.01,
+      "sk95": [
+       -0.26,
+       0.25
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.14,
+      "sk95": [
+       -0.12,
+       0.38
+      ]
+     }
+    },
+    "rhoGerbang": 0.06,
+    "lagPuncak": 3,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W13",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 27,
+      "rho": 0.08,
+      "sk95": [
+       -0.31,
+       0.45
+      ]
+     },
+     "1": {
+      "n": 28,
+      "rho": -0.02,
+      "sk95": [
+       -0.39,
+       0.36
+      ]
+     },
+     "2": {
+      "n": 27,
+      "rho": 0.22,
+      "sk95": [
+       -0.18,
+       0.55
+      ]
+     },
+     "3": {
+      "n": 27,
+      "rho": -0.37,
+      "sk95": [
+       -0.66,
+       0.01
+      ]
+     }
+    },
+    "rhoGerbang": -0.02,
+    "lagPuncak": 3,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W14",
+    "lagBasis": 1,
+    "perLag": {
+     "0": {
+      "n": 60,
+      "rho": -0.4,
+      "sk95": [
+       -0.59,
+       -0.16
+      ]
+     },
+     "1": {
+      "n": 62,
+      "rho": -0.35,
+      "sk95": [
+       -0.55,
+       -0.11
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.16,
+      "sk95": [
+       -0.09,
+       0.4
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": -0.02,
+      "sk95": [
+       -0.27,
+       0.24
+      ]
+     }
+    },
+    "rhoGerbang": -0.35,
+    "lagPuncak": 0,
+    "puncakDiBasis": false
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W18",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 61,
+      "rho": 0.33,
+      "sk95": [
+       0.08,
+       0.54
+      ]
+     },
+     "1": {
+      "n": 59,
+      "rho": -0.04,
+      "sk95": [
+       -0.29,
+       0.22
+      ]
+     },
+     "2": {
+      "n": 58,
+      "rho": 0.04,
+      "sk95": [
+       -0.22,
+       0.3
+      ]
+     },
+     "3": {
+      "n": 57,
+      "rho": -0.05,
+      "sk95": [
+       -0.31,
+       0.21
+      ]
+     }
+    },
+    "rhoGerbang": 0.33,
+    "lagPuncak": 0,
+    "puncakDiBasis": true
+   },
+   {
+    "keluarga": "wawasanPertama",
+    "id": "W21",
+    "lagBasis": 0,
+    "perLag": {
+     "0": {
+      "n": 62,
+      "rho": 0.48,
+      "sk95": [
+       0.26,
+       0.65
+      ]
+     },
+     "1": {
+      "n": 61,
+      "rho": 0.15,
+      "sk95": [
+       -0.11,
+       0.39
+      ]
+     },
+     "2": {
+      "n": 60,
+      "rho": 0.1,
+      "sk95": [
+       -0.15,
+       0.35
+      ]
+     },
+     "3": {
+      "n": 59,
+      "rho": 0.07,
+      "sk95": [
+       -0.19,
+       0.32
+      ]
+     }
+    },
+    "rhoGerbang": 0.48,
+    "lagPuncak": 0,
+    "puncakDiBasis": true
+   }
+  ],
+  "dilewati": [
+   {
+    "id": "wawasanPertama:W01:steps",
+    "alasan": "prediktor kelompok (indikator) — profil jarak prediktor kontinu tidak berlaku"
+   },
+   {
+    "id": "wawasanPertama:W01:stress_avg",
+    "alasan": "prediktor kelompok (indikator) — profil jarak prediktor kontinu tidak berlaku"
+   },
+   {
+    "id": "wawasanPertama:W01:tidur_jam",
+    "alasan": "prediktor kelompok (indikator) — profil jarak prediktor kontinu tidak berlaku"
+   },
+   {
+    "id": "wawasanPertama:W03",
+    "alasan": "prediktor kelompok (indikator) — profil jarak prediktor kontinu tidak berlaku"
+   },
+   {
+    "id": "wawasanPertama:W04",
+    "alasan": "prediktor kelompok (indikator) — profil jarak prediktor kontinu tidak berlaku"
+   },
+   {
+    "id": "wawasanPertama:W04b",
+    "alasan": "prediktor kelompok (indikator) — profil jarak prediktor kontinu tidak berlaku"
+   },
+   {
+    "id": "wawasanPertama:W15",
+    "alasan": "prediktor kelompok (indikator) — profil jarak prediktor kontinu tidak berlaku"
+   },
+   {
+    "id": "wawasanPertama:W15b",
+    "alasan": "prediktor kelompok (indikator) — profil jarak prediktor kontinu tidak berlaku"
+   },
+   {
+    "id": "wawasanPertama:W17:hrv_last_night",
+    "alasan": "prediktor indeks waktu (tren)"
+   },
+   {
+    "id": "wawasanPertama:W17:respirasi_tidur",
+    "alasan": "prediktor indeks waktu (tren)"
+   },
+   {
+    "id": "wawasanPertama:W17:resting_hr",
+    "alasan": "prediktor indeks waktu (tren)"
+   },
+   {
+    "id": "wawasanPertama:W17:sleep_score",
+    "alasan": "prediktor indeks waktu (tren)"
+   },
+   {
+    "id": "wawasanPertama:W17:steps",
+    "alasan": "prediktor indeks waktu (tren)"
+   },
+   {
+    "id": "wawasanPertama:W17:stress_avg",
+    "alasan": "prediktor indeks waktu (tren)"
+   },
+   {
+    "id": "wawasanPertama:W17:tidur_jam",
+    "alasan": "prediktor indeks waktu (tren)"
+   }
+  ]
+ },
+ "catatan": "Mode bayangan penuh: tidak ada pola varian bingkai atau pola jarak yang diterbitkan/ditampilkan. Penerbitan SI-35 = keputusan user; penerbitan SI-41 menunggu SI-36 lalu keputusan user."
+}

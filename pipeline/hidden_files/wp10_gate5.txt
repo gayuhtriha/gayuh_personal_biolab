@@ -1,0 +1,44 @@
+[gate] suite pipeline penuh: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/tests_pipeline.py --payload-out /home/hatch/workspace/garmin_base_graph/.gate_tests_payload.json (cwd=/tmp)
+OK REGISTRY MD: 30 entri
+payload tes tertulis di /home/hatch/workspace/garmin_base_graph/.gate_tests_payload.json | {'PASS': 162}
+
+[gate] suite hermetik: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/tests_hermetik.py --json-out /home/hatch/workspace/garmin_base_graph/.gate_hermetik_payload.json (cwd=/tmp)
+_FIXTURE: gerbang kecukupan jujur R-DEV-05
+H59 PASS — FP-06 SYNTHETIC_FIXTURE: persepsi siap digabungkan & tidak menyalakan sinyal sendiri
+H60 PASS — FP-07 SYNTHETIC_FIXTURE: 0 pemeriksaan -> status kalibrasi_data 0/2 jujur
+H61 PASS — FP-07 SYNTHETIC_FIXTURE: 1 pemeriksaan -> patokan dasar klinis + jendela wearable hitung tangan
+H62 PASS — FP-07 SYNTHETIC_FIXTURE: >= 2 pemeriksaan -> tabel delta longitudinal biomarker vs wearable hitung tangan
+H63 PASS — FP-07 SYNTHETIC_FIXTURE: median SRI memakai ulang fungsi FP-01 persis
+H64 PASS — FP-07 SYNTHETIC_FIXTURE: kontrak FeaturePlugin penuh di registri (7 plugin)
+H65 PASS — FP-07 SYNTHETIC_FIXTURE: batas jendela 30/90 hari SEBELUM tanggal lab ditegakkan
+H66 PASS — FP-07 SYNTHETIC_FIXTURE: parameter nilai teks (tekanan darah) tampil jujur, tidak ikut delta angka
+H67 PASS — FP-07 SYNTHETIC_FIXTURE: gerbang jujur tanpa sumber data + kontrak syarat minimum
+H68 PASS — WP-9 SYNTHETIC_FIXTURE: pemilih kata kunci chat membuka blok plugin terkait (jetlag -> FP-01), tanpa kata kunci tidak
+H69 PASS — WP-9 SYNTHETIC_FIXTURE: uji mutasi cek-angka v4 — angka plugin (SRI FP-01, jeda pendinginan FP-02) terdaftar lolos, angka karangan tertahan
+H70 PASS — WP-9 SYNTHETIC_FIXTURE: baris status 7 plugin di konteks chat < 180 token & total tetap < 8000
+LAPISAN HERMETIK: 90 PASS / 0 FAIL dari 90 tes (fixture beku fixture_hermetik_v1.json, jendela 2026-11-16..2026-11-29)
+hasil tertulis: /home/hatch/workspace/garmin_base_graph/.gate_hermetik_payload.json
+
+[gate] harness seri W: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/harness/run_w_tests.py (cwd=/tmp)
+/tmp/w-w24-14bc3kdb/sync.py'
+FAIL W25: error: OSError: [Errno 28] No space left on device: '/home/hatch/workspace/garmin_base_graph/sync.py' -> '/tmp/w-w25-a54pybgj/sync.py'
+FAIL W26: error: OSError: [Errno 28] No space left on device: '/home/hatch/workspace/garmin_base_graph/sync.py' -> '/tmp/w-w26-2dfa4cxe/sync.py'
+FAIL C1: error: OSError: [Errno 28] No space left on device: '/home/hatch/workspace/garmin_base_graph/sync.py' -> '/tmp/w-c1-z4h6qb58/sync.py'
+FAIL F09: error: OSError: [Errno 28] No space left on device: '/home/hatch/workspace/garmin_base_graph/sync.py' -> '/tmp/w-f09-1jasnyl5/sync.py'
+FAIL F10: error: OSError: [Errno 28] No space left on device: '/home/hatch/workspace/garmin_base_graph/sync.py' -> '/tmp/w-f10-mrgq64sm/sync.py'
+FAIL F11: error: OSError: [Errno 28] No space left on device: '/home/hatch/workspace/garmin_base_graph/sync.py' -> '/tmp/w-f11-e3jzm7vc/sync.py'
+FAIL F12: error: OSError: [Errno 28] No space left on device: '/home/hatch/workspace/garmin_base_graph/sync.py' -> '/tmp/w-f12-kjxpmj8o/sync.py'
+FAIL F13: error: OSError: [Errno 28] No space left on device: '/home/hatch/workspace/garmin_base_graph/sync.py' -> '/tmp/w-f13-0yea1w_v/sync.py'
+FAIL A6B: error: OSError: [Errno 28] No space left on device: '/home/hatch/workspace/garmin_base_graph/sync.py' -> '/tmp/w-a6b-ea84ycvy/sync.py'
+FAIL NF1: error: OSError: [Errno 28] No space left on device: '/home/hatch/workspace/garmin_base_graph/sync.py' -> '/tmp/w-nf1-v_gb3fvd/sync.py'
+
+HARNESS W: 19/33 PASS
+
+[stderr] 
+[gate] DIBATALKAN: harness seri W gagal (exit 1)
+  [OK] sync.lock diambil + deploy_state.json ditulis
+  [OK] pindai penanda pemotongan bersih
+  [OK] suite pipeline: 162 tes, 0 FAIL
+  [OK] suite hermetik: 90 tes, 0 FAIL
+  [OK] tes mekanisme E01/E02/S05/F08/L01/S06 PASS
+  [GAGAL] harness seri W gagal (exit 1)

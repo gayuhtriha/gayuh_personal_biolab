@@ -1,0 +1,9 @@
+=== df -h /tmp SEBELUM ===
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           512M   16M  497M   4% /tmp
+=== bersihkan-tmp ===
+120 entri sandbox /tmp dihapus
+EXIT_BERSIHKAN=0
+=== df -h /tmp SESUDAH ===
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           512M  3.4M  509M   1% /tmp

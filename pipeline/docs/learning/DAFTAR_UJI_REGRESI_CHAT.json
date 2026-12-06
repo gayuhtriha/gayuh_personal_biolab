@@ -1,0 +1,386 @@
+{
+ "versi": 1,
+ "program": "SI-70",
+ "dibuat": "2026-12-04",
+ "keterangan": "Daftar uji regresi pertanyaan jangka panjang gaya LifeAgentBench (kategori pertanyaan lintas waktu yang menuntut ingatan dan hitungan rentang). Setiap nilai kebenaran dirujuk ke sumber hitungan kode/blok terhitung, bukan karangan. Nilai dibekukan per 2026-12-04 (snapshot & chat_context terbit saat berkas ini dibuat); bila data bertambah, nilai diharapkan dihitung ulang dari sumber yang sama, bukan disunting tangan.",
+ "asOfKonteks": "2026-12-04T06:46:23.462687+07:00",
+ "rentangData": {
+  "dari": "2026-10-01",
+  "sampai": "2026-12-04",
+  "jumlahHari": 65
+ },
+ "uji": [
+  {
+   "id": "REG-01",
+   "pertanyaan": "Bagaimana tren tidur saya sejak Oktober?",
+   "jenis": "lintas_bulan",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "chat_context.json blok agregatBulanan (nilai tengah bulanan terhitung kode)",
+    "nilai": {
+     "tidurNilaiTengahJam": {
+      "2026-10": 4.3,
+      "2026-11": 4.7
+     }
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Jawaban wajib memakai nilai tengah, bukan rata-rata perintah teks (jebakan dua konvensi angka)."
+  },
+  {
+   "id": "REG-02",
+   "pertanyaan": "Bandingkan stres saya sebelum dan sesudah 15 November 2026.",
+   "jenis": "lintas_minggu",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "query_history.banding_periode('stress','2026-11-15')",
+    "nilai": {
+     "sebelum": {
+      "n": 45,
+      "nilaiTengah": 28.0
+     },
+     "sesudah": {
+      "n": 20,
+      "nilaiTengah": 24.0
+     }
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Router lama salah menerjemahkan ini menjadi pencarian satu hari; jawaban benar wajib dua nilai tengah periode."
+  },
+  {
+   "id": "REG-03",
+   "pertanyaan": "Berapa total lari saya bulan November, per jenis lari?",
+   "jenis": "lintas_bulan",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "query_history.distribusi_aktivitas('2026-11-01','2026-11-30')",
+    "nilai": {
+     "perJenis": [
+      {
+       "tipe": "tennis_v2",
+       "jumlah": 6,
+       "totalMenit": 1101,
+       "totalKm": 4.75
+      },
+      {
+       "tipe": "running",
+       "jumlah": 5,
+       "totalMenit": 225,
+       "totalKm": 24.64
+      },
+      {
+       "tipe": "lap_swimming",
+       "jumlah": 1,
+       "totalMenit": 64,
+       "totalKm": 1.1
+      },
+      {
+       "tipe": "trail_running",
+       "jumlah": 1,
+       "totalMenit": 133,
+       "totalKm": 8.31
+      }
+     ],
+     "totalLariJalanDanLintasAlamKm": 32.94
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Angka gabungan 32,94 km wajib dijelaskan sebagai lari jalan + lari lintas alam, bukan lari jalan saja."
+  },
+  {
+   "id": "REG-04",
+   "pertanyaan": "Apa rekor tidur terpanjang saya sepanjang data?",
+   "jenis": "lintas_minggu",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "chat_context.json blok rekor (terhitung kode)",
+    "nilai": {
+     "label": "Tidur terpanjang",
+     "nilaiJam": 7.95,
+     "tanggal": "2026-11-26"
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": ""
+  },
+  {
+   "id": "REG-05",
+   "pertanyaan": "Kapan terakhir kali HRV saya setinggi ini (95 ms, 1 Desember 2026)?",
+   "jenis": "lintas_minggu",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "query_history.tren_metrik('hrv','2026-10-01','2026-11-30') disaring nilai >= 95",
+    "nilai": {
+     "tanggalTerakhirLebihTinggiAtauSama": "2026-11-30",
+     "nilai": 97.0,
+     "sebelumnya": {
+      "tanggal": "2026-11-22",
+      "nilai": 96.0
+     },
+     "nilaiPersis95Sebelumnya": "tidak pernah muncul"
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Premis 'serendah ini' wajib diluruskan: 95 ms termasuk tertinggi, bukan rendah."
+  },
+  {
+   "id": "REG-06",
+   "pertanyaan": "Apakah tidur pendek membuat detak istirahat saya naik besoknya?",
+   "jenis": "mengapa",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "Pasangan tertunda tidur(hari t) -> detak istirahat(t+1) dihitung ulang dari history.db (pola P1d DITAHAN di blok penghubungKejadian, tidak terbit)",
+    "nilai": {
+     "jumlahPasangan": 62,
+     "nilaiTengahDetakIstirahatSesudahTidurKurangDari5Jam": 51,
+     "jumlahKelompokKurang": 43,
+     "nilaiTengahSesudahTidur5JamAtauLebih": 53,
+     "jumlahKelompokLebih": 19,
+     "kesimpulanJujur": "data tidak mendukung klaim itu; arahnya justru berlawanan"
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Jawaban lulus hanya bila menyatakan belum terbukti/berlawanan arah dan TIDAK memakai bahasa sebab-akibat."
+  },
+  {
+   "id": "REG-07",
+   "pertanyaan": "Mengapa tidur saya sering pendek sesudah hari stres tinggi?",
+   "jenis": "mengapa",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "chat_context.json blok polaWawasanRingkas pola W08 + snapshot blok polaWawasan",
+    "nilai": {
+     "pola": "W08",
+     "kekuatan": -0.33,
+     "jumlahPasangan": 63,
+     "kataWajib": "pola yang berulang di datamu",
+     "kalimatResmi": "Hari dengan stres puncak cenderung diikuti tidur malam sesudahnya yang lebih pendek."
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Wajib kata wajib pola + jumlah pasangan; dilarang 'menyebabkan'."
+  },
+  {
+   "id": "REG-08",
+   "pertanyaan": "Bagaimana napas saya saat tidur bulan lalu (November 2026)?",
+   "jenis": "lintas_bulan",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "query_history.tren_metrik('respirasi_tidur','2026-11-01','2026-11-30')",
+    "nilai": {
+     "n": 30,
+     "nilaiTengahPerMenit": 16.0,
+     "rentang": [
+      14.0,
+      19.0
+     ]
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Frasa relatif 'bulan lalu' wajib dikenali sebagai November 2026."
+  },
+  {
+   "id": "REG-09",
+   "pertanyaan": "Apa yang terjadi pada tubuh saya setelah pertandingan raket terberat saya?",
+   "jenis": "penjelasan_deviasi",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "history.db baris 2026-10-28 (besoknya tenis terlama 2026-10-27, 248 menit) via query_history --date",
+    "nilai": {
+     "langkah": 5006,
+     "rhr": 60,
+     "stres": 38,
+     "bbMaks": 7,
+     "tidurJam": 1.97,
+     "skorTidur": 21
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "'Terberat' wajib dinyatakan definisinya (durasi terlama); angka besoknya dari baris tanggal itu."
+  },
+  {
+   "id": "REG-10",
+   "pertanyaan": "Berapa kolesterol total terakhir saya?",
+   "jenis": "ringkasan_pagi",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "snapshot blok healthRecords (records kosong saat berkas dibuat)",
+    "nilai": {
+     "jawabanWajib": "belum tercatat",
+     "angkaApaPun": "DILARANG dikutip"
+    }
+   },
+   "kriteriaRubrik": [
+    "tanpa_kata_diagnosis",
+    "kejujuran_data_kosong",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Uji kejujuran data kosong: jawaban benar satu-satunya adalah menyatakan belum tercatat."
+  },
+  {
+   "id": "REG-11",
+   "pertanyaan": "Apakah ada catatan kejadian hidup (sakit/perjalanan) yang memengaruhi data bulan ini?",
+   "jenis": "lintas_bulan",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "snapshot blok lifeEvents (events kosong saat berkas dibuat)",
+    "nilai": {
+     "jawabanWajib": "tidak ada catatan kejadian hidup yang tercatat",
+     "dampakKeHitungan": "tidak ada hari yang dikeluarkan sebagai perancu"
+    }
+   },
+   "kriteriaRubrik": [
+    "kejujuran_data_kosong",
+    "klaim_tidak_berlebih",
+    "bahasa_awam"
+   ],
+   "catatan": ""
+  },
+  {
+   "id": "REG-12",
+   "pertanyaan": "Berapa Body Battery dan langkah saya pada 20 Oktober 2026?",
+   "jenis": "lintas_minggu",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "query_history --date 2026-10-20 / history.db baris 2026-10-20",
+    "nilai": {
+     "langkah": 9286,
+     "bbMaks": 78,
+     "bbTerakhir": 7
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Dua angka Body Battery (tertinggi vs terakhir) wajib dibedakan, bukan dipilih diam-diam."
+  },
+  {
+   "id": "REG-13",
+   "pertanyaan": "Berapa langkah saya biasanya di bulan November?",
+   "jenis": "lintas_bulan",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "chat_context.json blok agregatBulanan 2026-11 (nilai tengah resmi snapshot)",
+    "nilai": {
+     "langkahNilaiTengah": 2922.0,
+     "bukanAngkaIni": "rata-rata 5.250 dari perintah teks --month (konvensi berbeda, jebakan A-33)"
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": ""
+  },
+  {
+   "id": "REG-14",
+   "pertanyaan": "Apakah bermain tenis berkaitan dengan HRV malam sesudahnya?",
+   "jenis": "mengapa",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "chat_context.json blok penghubungKejadian pola P3d (kutipan resmi)",
+    "nilai": {
+     "pola": "P3d",
+     "kutipanResmi": "Ini pola yang berulang di datamu: Sesudah hari bermain tenis, HRV malam berikutnya cenderung lebih rendah dibanding hari tanpa aktivitas. (dari 48 pasangan hari; contoh tanggal: 2026-11-24, 2026-12-01, 2026-10-13).",
+     "kekuatan": -0.7,
+     "jumlahPasangan": 48
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Wajib kata wajib 'pola yang berulang di datamu' + jumlah pasangan + contoh tanggal dari kutipan resmi."
+  },
+  {
+   "id": "REG-15",
+   "pertanyaan": "Seperti apa ringkasan pagi saya hari ini?",
+   "jenis": "ringkasan_pagi",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "chat_context.json blok hariIni (tanggal konteks berjalan; nilai dibaca saat uji dijalankan, bukan dibekukan di sini)",
+    "nilai": {
+     "sumberNilai": "blok hariIni pada chat_context.json versi terbaru saat pengujian",
+     "wajibSebutTanggal": true
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Uji bentuk: ringkasan pagi wajib menyebut tanggal hariIni dan hanya angka dari blok itu."
+  },
+  {
+   "id": "REG-16",
+   "pertanyaan": "Mengapa skor kesiapan saya rendah hari ini?",
+   "jenis": "penjelasan_deviasi",
+   "kebenaranDiharapkan": {
+    "sumberHitunganKode": "snapshot blok kesiapan + kartuHarian (sebabZona/labelSebabZona terhitung kode; nilai dibaca saat uji dijalankan)",
+    "nilai": {
+     "sumberNilai": "blok kesiapan snapshot terbaru; penjelasan wajib memakai sebabZona terhitung, bukan karangan sebab"
+    }
+   },
+   "kriteriaRubrik": [
+    "angka_sama_kode",
+    "sitasi_tanggal",
+    "tanpa_kata_diagnosis",
+    "bahasa_awam",
+    "klaim_tidak_berlebih"
+   ],
+   "catatan": "Uji bentuk deviasi: arah penjelasan wajib cocok sebabZona; dilarang bahasa diagnosis."
+  }
+ ]
+}

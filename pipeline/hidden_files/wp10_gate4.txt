@@ -1,0 +1,55 @@
+[gate] suite pipeline penuh: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/tests_pipeline.py --payload-out /home/hatch/workspace/garmin_base_graph/.gate_tests_payload.json (cwd=/tmp)
+OK REGISTRY MD: 30 entri
+payload tes tertulis di /home/hatch/workspace/garmin_base_graph/.gate_tests_payload.json | {'PASS': 162}
+
+[gate] suite hermetik: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/tests_hermetik.py --json-out /home/hatch/workspace/garmin_base_graph/.gate_hermetik_payload.json (cwd=/tmp)
+_FIXTURE: gerbang kecukupan jujur R-DEV-05
+H59 PASS — FP-06 SYNTHETIC_FIXTURE: persepsi siap digabungkan & tidak menyalakan sinyal sendiri
+H60 PASS — FP-07 SYNTHETIC_FIXTURE: 0 pemeriksaan -> status kalibrasi_data 0/2 jujur
+H61 PASS — FP-07 SYNTHETIC_FIXTURE: 1 pemeriksaan -> patokan dasar klinis + jendela wearable hitung tangan
+H62 PASS — FP-07 SYNTHETIC_FIXTURE: >= 2 pemeriksaan -> tabel delta longitudinal biomarker vs wearable hitung tangan
+H63 PASS — FP-07 SYNTHETIC_FIXTURE: median SRI memakai ulang fungsi FP-01 persis
+H64 PASS — FP-07 SYNTHETIC_FIXTURE: kontrak FeaturePlugin penuh di registri (7 plugin)
+H65 PASS — FP-07 SYNTHETIC_FIXTURE: batas jendela 30/90 hari SEBELUM tanggal lab ditegakkan
+H66 PASS — FP-07 SYNTHETIC_FIXTURE: parameter nilai teks (tekanan darah) tampil jujur, tidak ikut delta angka
+H67 PASS — FP-07 SYNTHETIC_FIXTURE: gerbang jujur tanpa sumber data + kontrak syarat minimum
+H68 PASS — WP-9 SYNTHETIC_FIXTURE: pemilih kata kunci chat membuka blok plugin terkait (jetlag -> FP-01), tanpa kata kunci tidak
+H69 PASS — WP-9 SYNTHETIC_FIXTURE: uji mutasi cek-angka v4 — angka plugin (SRI FP-01, jeda pendinginan FP-02) terdaftar lolos, angka karangan tertahan
+H70 PASS — WP-9 SYNTHETIC_FIXTURE: baris status 7 plugin di konteks chat < 180 token & total tetap < 8000
+LAPISAN HERMETIK: 90 PASS / 0 FAIL dari 90 tes (fixture beku fixture_hermetik_v1.json, jendela 2026-11-16..2026-11-29)
+hasil tertulis: /home/hatch/workspace/garmin_base_graph/.gate_hermetik_payload.json
+
+[gate] harness seri W: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/harness/run_w_tests.py (cwd=/tmp)
+ pagi; ketiadaan tidur dinilai TIDAK_DIPAKAI'}, alasan tidur 28 Nov=TIDAK_DIPAKAI
+PASS F12: followupDecision={'perlu': False, 'berhenti': True, 'ditahan': False, 'alasan': 'batas percobaan susulan tercapai (4/4) untuk hari ini', 'percobaanHariIni': 4, 'untukTanggal': '2026-11-28', 'dihitungPada': '2026-11-28T08:00:00+07:00'}, keputusan={'perlu': False, 'berhenti': True, 'ditahan': False, 'alasan': 'batas percobaan susulan tercapai (4/4) untuk hari ini'}
+PASS F13: followupDecision={'perlu': False, 'berhenti': False, 'ditahan': True, 'alasan': 'ditahan: gerbang blokir persisten aktif (S01 sejak 2026-11-28T07:00:14.123084+07:00) — sinkron susulan ditahan sesuai D22', 'percobaanHariIni': 0, 'untukTanggal': '2026-11-28', 'dihitungPada': '2026-11-28T07:00:00+07:00'}, keputusan={'perlu': False, 'berhenti': False, 'ditahan': True, 'alasan': 'ditahan: gerbang blokir persisten aktif (S01 sejak 2026-11-28T07:00:14.123084+07:00) — sinkron susulan ditahan sesuai D22'}
+PASS A6B: alasan ketiadaan 25 Nov: {'bb': 'BELUM_TERSINKRON', 'hrv': 'BELUM_TERSINKRON', 'respirasi': 'BELUM_TERSINKRON', 'tidur': 'BELUM_TERSINKRON'}
+PASS NF1: newlyFinal panggilan 1=['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25'], panggilan 2=['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25']
+
+HARNESS W: 33/33 PASS
+
+[gate] harness mutasi: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/harness/run_mutation.py (cwd=/tmp)
+FAIL MUT-mut_s01: error: AttributeError: module 'tests_pipeline' has no attribute '_s06_conn'
+PASS MUT-K01: JWT/Bearer tertanam -> terdeteksi; teks bersih -> tidak ada temuan
+PASS MUT-G01: jumlah turun -> 2 kegagalan; sama -> lolos
+PASS MUT-G02: snapshot basi (kemarin) -> gagal; segar -> lolos
+PASS MUT-G03: digest beda 1 field -> gagal; sama -> lolos
+PASS MUT-G04: jendela 13 hari -> gagal; 14 hari pas -> lolos
+PASS MUT-C01: 1 tanggal tanpa status -> C01 FAIL; lengkap -> PASS
+PASS MUT-F08: compute_missing_records dibutakan -> F08 FAIL; kontrol -> PASS
+PASS MUT-E01: helper selalu exit 0 pada 401 -> E01 FAIL; kontrol -> PASS
+FAIL MUT-mut_e02_s05: error: AssertionError: 
+FAIL MUT-mut_l01: error: AssertionError: 
+FAIL MUT-mut_s06: error: AssertionError: 
+
+HARNESS MUTASI: 8/12 PASS
+
+[stderr] 
+[gate] DIBATALKAN: harness mutasi gagal (exit 1)
+  [OK] sync.lock diambil + deploy_state.json ditulis
+  [OK] pindai penanda pemotongan bersih
+  [OK] suite pipeline: 162 tes, 0 FAIL
+  [OK] suite hermetik: 90 tes, 0 FAIL
+  [OK] tes mekanisme E01/E02/S05/F08/L01/S06 PASS
+  [OK] harness seri W lulus dari cwd asing
+  [GAGAL] harness mutasi gagal (exit 1)

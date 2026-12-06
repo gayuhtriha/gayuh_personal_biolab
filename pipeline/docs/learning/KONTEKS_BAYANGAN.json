@@ -1,0 +1,586 @@
+{
+  "versi": 1,
+  "si": "SI-74",
+  "mode": "BAYANGAN PENUH — tidak terbit, tidak masuk gerbang resmi; penerbitan menunggu SI-36 (anggaran uji gabungan) + SI-32 (koreksi ESS) dan keputusan user",
+  "ambang": {
+    "kejadian_min": 8,
+    "pembanding_min": 20
+  },
+  "data_nyata": {
+    "n_hari_daily": 65,
+    "n_entri_life_events": 0,
+    "entri_per_preset": {},
+    "kelas": {
+      "beban_kerja": {
+        "n_hari_kejadian_unik": 0,
+        "status": "BELUM_CUKUP_DATA",
+        "luaran": {
+          "tidur_malam_sesudah_jam": {
+            "label": "Tidur malam sesudahnya (jam)",
+            "satuan": "jam",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "hrv_malam_sesudah": {
+            "label": "HRV malam sesudahnya (ms)",
+            "satuan": "ms",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "rhr_esok": {
+            "label": "Detak istirahat esok (bpm)",
+            "satuan": "bpm",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "bb_puncak_esok": {
+            "label": "Body Battery puncak esok",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "langkah_esok": {
+            "label": "Langkah esok",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "stres_hari_itu": {
+            "label": "Stres rata-rata hari itu",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          },
+          "langkah_hari_itu": {
+            "label": "Langkah hari itu",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          }
+        }
+      },
+      "gejala_badan": {
+        "n_hari_kejadian_unik": 0,
+        "status": "BELUM_CUKUP_DATA",
+        "luaran": {
+          "tidur_malam_sesudah_jam": {
+            "label": "Tidur malam sesudahnya (jam)",
+            "satuan": "jam",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "hrv_malam_sesudah": {
+            "label": "HRV malam sesudahnya (ms)",
+            "satuan": "ms",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "rhr_esok": {
+            "label": "Detak istirahat esok (bpm)",
+            "satuan": "bpm",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "bb_puncak_esok": {
+            "label": "Body Battery puncak esok",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "langkah_esok": {
+            "label": "Langkah esok",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "stres_hari_itu": {
+            "label": "Stres rata-rata hari itu",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          },
+          "langkah_hari_itu": {
+            "label": "Langkah hari itu",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          }
+        }
+      },
+      "konsumsi": {
+        "n_hari_kejadian_unik": 0,
+        "status": "BELUM_CUKUP_DATA",
+        "luaran": {
+          "tidur_malam_sesudah_jam": {
+            "label": "Tidur malam sesudahnya (jam)",
+            "satuan": "jam",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "hrv_malam_sesudah": {
+            "label": "HRV malam sesudahnya (ms)",
+            "satuan": "ms",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "rhr_esok": {
+            "label": "Detak istirahat esok (bpm)",
+            "satuan": "bpm",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "bb_puncak_esok": {
+            "label": "Body Battery puncak esok",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "langkah_esok": {
+            "label": "Langkah esok",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "stres_hari_itu": {
+            "label": "Stres rata-rata hari itu",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          },
+          "langkah_hari_itu": {
+            "label": "Langkah hari itu",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          }
+        }
+      },
+      "lainnya": {
+        "n_hari_kejadian_unik": 0,
+        "status": "BELUM_CUKUP_DATA",
+        "luaran": {
+          "tidur_malam_sesudah_jam": {
+            "label": "Tidur malam sesudahnya (jam)",
+            "satuan": "jam",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "hrv_malam_sesudah": {
+            "label": "HRV malam sesudahnya (ms)",
+            "satuan": "ms",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "rhr_esok": {
+            "label": "Detak istirahat esok (bpm)",
+            "satuan": "bpm",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "bb_puncak_esok": {
+            "label": "Body Battery puncak esok",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "langkah_esok": {
+            "label": "Langkah esok",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "stres_hari_itu": {
+            "label": "Stres rata-rata hari itu",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          },
+          "langkah_hari_itu": {
+            "label": "Langkah hari itu",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          }
+        }
+      },
+      "lingkungan": {
+        "n_hari_kejadian_unik": 0,
+        "status": "BELUM_CUKUP_DATA",
+        "luaran": {
+          "tidur_malam_sesudah_jam": {
+            "label": "Tidur malam sesudahnya (jam)",
+            "satuan": "jam",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "hrv_malam_sesudah": {
+            "label": "HRV malam sesudahnya (ms)",
+            "satuan": "ms",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "rhr_esok": {
+            "label": "Detak istirahat esok (bpm)",
+            "satuan": "bpm",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "bb_puncak_esok": {
+            "label": "Body Battery puncak esok",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "langkah_esok": {
+            "label": "Langkah esok",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "stres_hari_itu": {
+            "label": "Stres rata-rata hari itu",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          },
+          "langkah_hari_itu": {
+            "label": "Langkah hari itu",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          }
+        }
+      },
+      "obat_suplemen": {
+        "n_hari_kejadian_unik": 0,
+        "status": "BELUM_CUKUP_DATA",
+        "luaran": {
+          "tidur_malam_sesudah_jam": {
+            "label": "Tidur malam sesudahnya (jam)",
+            "satuan": "jam",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "hrv_malam_sesudah": {
+            "label": "HRV malam sesudahnya (ms)",
+            "satuan": "ms",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "rhr_esok": {
+            "label": "Detak istirahat esok (bpm)",
+            "satuan": "bpm",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "bb_puncak_esok": {
+            "label": "Body Battery puncak esok",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "langkah_esok": {
+            "label": "Langkah esok",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "stres_hari_itu": {
+            "label": "Stres rata-rata hari itu",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          },
+          "langkah_hari_itu": {
+            "label": "Langkah hari itu",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          }
+        }
+      },
+      "perilaku_tidur": {
+        "n_hari_kejadian_unik": 0,
+        "status": "BELUM_CUKUP_DATA",
+        "luaran": {
+          "tidur_malam_sesudah_jam": {
+            "label": "Tidur malam sesudahnya (jam)",
+            "satuan": "jam",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "hrv_malam_sesudah": {
+            "label": "HRV malam sesudahnya (ms)",
+            "satuan": "ms",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "rhr_esok": {
+            "label": "Detak istirahat esok (bpm)",
+            "satuan": "bpm",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "bb_puncak_esok": {
+            "label": "Body Battery puncak esok",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "langkah_esok": {
+            "label": "Langkah esok",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "stres_hari_itu": {
+            "label": "Stres rata-rata hari itu",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          },
+          "langkah_hari_itu": {
+            "label": "Langkah hari itu",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          }
+        }
+      },
+      "peristiwa_emosi": {
+        "n_hari_kejadian_unik": 0,
+        "status": "BELUM_CUKUP_DATA",
+        "luaran": {
+          "tidur_malam_sesudah_jam": {
+            "label": "Tidur malam sesudahnya (jam)",
+            "satuan": "jam",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "hrv_malam_sesudah": {
+            "label": "HRV malam sesudahnya (ms)",
+            "satuan": "ms",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "rhr_esok": {
+            "label": "Detak istirahat esok (bpm)",
+            "satuan": "bpm",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "bb_puncak_esok": {
+            "label": "Body Battery puncak esok",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "langkah_esok": {
+            "label": "Langkah esok",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "stres_hari_itu": {
+            "label": "Stres rata-rata hari itu",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          },
+          "langkah_hari_itu": {
+            "label": "Langkah hari itu",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          }
+        }
+      },
+      "perjalanan": {
+        "n_hari_kejadian_unik": 0,
+        "status": "BELUM_CUKUP_DATA",
+        "luaran": {
+          "tidur_malam_sesudah_jam": {
+            "label": "Tidur malam sesudahnya (jam)",
+            "satuan": "jam",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "hrv_malam_sesudah": {
+            "label": "HRV malam sesudahnya (ms)",
+            "satuan": "ms",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "rhr_esok": {
+            "label": "Detak istirahat esok (bpm)",
+            "satuan": "bpm",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "bb_puncak_esok": {
+            "label": "Body Battery puncak esok",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "langkah_esok": {
+            "label": "Langkah esok",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "stres_hari_itu": {
+            "label": "Stres rata-rata hari itu",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          },
+          "langkah_hari_itu": {
+            "label": "Langkah hari itu",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          }
+        }
+      },
+      "sosial": {
+        "n_hari_kejadian_unik": 0,
+        "status": "BELUM_CUKUP_DATA",
+        "luaran": {
+          "tidur_malam_sesudah_jam": {
+            "label": "Tidur malam sesudahnya (jam)",
+            "satuan": "jam",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "hrv_malam_sesudah": {
+            "label": "HRV malam sesudahnya (ms)",
+            "satuan": "ms",
+            "n_kejadian": 0,
+            "n_pembanding": 63,
+            "layak_hitung": false
+          },
+          "rhr_esok": {
+            "label": "Detak istirahat esok (bpm)",
+            "satuan": "bpm",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "bb_puncak_esok": {
+            "label": "Body Battery puncak esok",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "langkah_esok": {
+            "label": "Langkah esok",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 64,
+            "layak_hitung": false
+          },
+          "stres_hari_itu": {
+            "label": "Stres rata-rata hari itu",
+            "satuan": "poin",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          },
+          "langkah_hari_itu": {
+            "label": "Langkah hari itu",
+            "satuan": "langkah",
+            "n_kejadian": 0,
+            "n_pembanding": 65,
+            "layak_hitung": false
+          }
+        }
+      }
+    },
+    "kelas_tanpa_preset_berjalan": {}
+  },
+  "status_data_nyata": "SUBSTRAT_SIAP_BELUM_DAPAT_DIHITUNG — life_events belum berisi entri konteks terkonfirmasi; menunggu data konteks pertama (lewat SI-72/SI-39 bila diputuskan user)",
+  "uji_sintetis": {
+    "label": "SINTETIS — data buatan berpola tanam, BUKAN data user",
+    "efek_tanam": "tidur malam sesudah hari sakit 1,2 jam lebih pendek pada 10 dari 60 hari buatan",
+    "status_kelas_gejala": "LAYAK_DIHITUNG_DESKRIPTIF",
+    "tidur_malam_sesudah": {
+      "label": "Tidur malam sesudahnya (jam)",
+      "satuan": "jam",
+      "n_kejadian": 10,
+      "n_pembanding": 49,
+      "layak_hitung": true,
+      "median_kejadian": 6.3,
+      "median_pembanding": 7.5,
+      "selisih_median": -1.2,
+      "spearman_indikator": -1.0,
+      "catatan_bahasa": "deskriptif bayangan — berkaitan, bukan menyebabkan; bukan vonis gerbang"
+    },
+    "jalur_hitung_terbukti": true
+  }
+}

@@ -1,0 +1,23 @@
+GERBANG PENUTUP RONDE — Gayuh BioLab Graph (D176-G, pengawal E-30)
+Fase berjalan (docs/REFACTOR_STATE.json): SELESAI
+Rumah pipeline: /home/hatch/workspace/garmin_base_graph
+Space (baca saja): /home/hatch/workspace/ts-spaces/gayuh-biolab-graph
+------------------------------------------------------------------------
+[LULUS] MANIFEST — check-manifest LULUS — manifest OK — kode sesuai deploy terakhir
+[LULUS] INTEGRITAS PERKAKAS — SHA-256 deploy_tools.py & close_round_gate.py cocok dengan tool_integrity.json
+    deploy_tools.py: SHA-256 cocok (1df4e8603f98...)
+    close_round_gate.py: SHA-256 cocok (8645e1e02b89...)
+[GAGAL] BATAS BARIS R-DEV-02 — 1 berkas melewati batas baris (fase SELESAI >= WP-5: keras)
+    pipeline *.py (maks 600): 174 berkas diperiksa, 1 melanggar
+      - tests_report.py: 648 baris (maks 600)
+    Space server/src *.ts (maks 600): 53 berkas diperiksa, 0 melanggar
+    Space client/src *.tsx/*.ts (maks 500): 61 berkas diperiksa, 0 melanggar
+[LULUS] PII seedData — seedData.ts bebas PII pemilik asli
+[LULUS] PEMINDAIAN RAHASIA — tidak ada nilai kredensial nyata pada 301 berkas terpindai (pola kunci/JWT/penugasan/cookie + entropi > 4,5 atas token >= 40 karakter)
+[LULUS] KESEGARAN LOG BELAJAR — RUN_LOG & LEARNING_DIGEST ada dan RUN_LOG terurai
+    RUN_LOG.jsonl: ada, umur berkas 0 menit
+    LEARNING_DIGEST.md: ada, umur berkas 0 menit
+    RUN_LOG terurai: 115 entri, terakhir run_id penutupan-resmi-d181g-20261205
+------------------------------------------------------------------------
+RINGKASAN: 5 LULUS, 0 PERINGATAN, 1 GAGAL
+KELUAR: 1 (RONDE TIDAK BOLEH DITUTUP)

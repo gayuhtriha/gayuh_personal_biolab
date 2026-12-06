@@ -1,0 +1,747 @@
+{
+  "audit": "AI-03 Mesin Penghubung Kejadian (prototipe bayangan)",
+  "sumber_data": "history.db salinan garmin_base_graph, mode read-only",
+  "rentang_data": {
+    "dari": "2026-10-01",
+    "sampai": "2026-12-01",
+    "jumlah_hari": 62
+  },
+  "life_events_jumlah_baris": 0,
+  "catatan_perancu": "life_events KOSONG: filter perancu tidak mengecualikan hari apa pun.",
+  "ambang_terbit": {
+    "n_total_min": 20,
+    "n_kelompok_min": 8,
+    "spearman_abs_min": 0.3,
+    "ambang_praktis": {
+      "resting_hr": 1.0,
+      "hrv": 3.0,
+      "tidur_jam": 0.3,
+      "stres": 2.0,
+      "bb": 3.0,
+      "langkah": 500.0
+    }
+  },
+  "ringkasan": {
+    "diuji": 17,
+    "terbit": 10,
+    "ditahan": 7
+  },
+  "hubungan": [
+    {
+      "id": "P1a",
+      "judul_awam": "Setelah malam yang lebih panjang, detak jantung istirahat paginya cenderung lebih rendah",
+      "prediktor": "Durasi tidur malam yang berakhir pagi hari D (jam)",
+      "hasil": "Detak jantung istirahat hari D (bpm)",
+      "n": 60,
+      "kelompok": {
+        "A": {
+          "nama": "Tidur < 5 jam",
+          "n": 42,
+          "median_hasil": 52.0
+        },
+        "B": {
+          "nama": "Tidur >= 5 jam",
+          "n": 18,
+          "median_hasil": 50.5
+        }
+      },
+      "selisih_median": 1.5,
+      "ambang_praktis": 1.0,
+      "spearman": -0.16,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-10-28",
+          "prediktor": 1.97,
+          "hasil": 60.0
+        },
+        {
+          "tanggal": "2026-11-02",
+          "prediktor": 1.88,
+          "hasil": 60.0
+        },
+        {
+          "tanggal": "2026-10-14",
+          "prediktor": 2.05,
+          "hasil": 58.0
+        }
+      ],
+      "status": "DITAHAN",
+      "alasan_ditahan": [
+        "|Spearman| -0.16 < 0.3"
+      ]
+    },
+    {
+      "id": "P1b",
+      "judul_awam": "Setelah malam yang pendek, stres hari itu cenderung lebih tinggi",
+      "prediktor": "Durasi tidur malam yang berakhir pagi hari D (jam)",
+      "hasil": "Rata-rata stres hari D (poin)",
+      "n": 60,
+      "kelompok": {
+        "A": {
+          "nama": "Tidur < 5 jam",
+          "n": 42,
+          "median_hasil": 28.0
+        },
+        "B": {
+          "nama": "Tidur >= 5 jam",
+          "n": 18,
+          "median_hasil": 26.0
+        }
+      },
+      "selisih_median": 2.0,
+      "ambang_praktis": 2.0,
+      "spearman": -0.43,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-10-12",
+          "prediktor": 3.73,
+          "hasil": 59.0
+        },
+        {
+          "tanggal": "2026-11-02",
+          "prediktor": 1.88,
+          "hasil": 55.0
+        },
+        {
+          "tanggal": "2026-11-03",
+          "prediktor": 4.88,
+          "hasil": 39.0
+        }
+      ],
+      "status": "TERBIT",
+      "alasan_ditahan": []
+    },
+    {
+      "id": "P1c",
+      "judul_awam": "Setelah malam yang pendek, langkah hari itu cenderung lebih sedikit",
+      "prediktor": "Durasi tidur malam yang berakhir pagi hari D (jam)",
+      "hasil": "Langkah hari D",
+      "n": 60,
+      "kelompok": {
+        "A": {
+          "nama": "Tidur < 5 jam",
+          "n": 42,
+          "median_hasil": 3208.0
+        },
+        "B": {
+          "nama": "Tidur >= 5 jam",
+          "n": 18,
+          "median_hasil": 7674.0
+        }
+      },
+      "selisih_median": -4466.0,
+      "ambang_praktis": 500.0,
+      "spearman": 0.05,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-11-28",
+          "prediktor": 4.34,
+          "hasil": 1842.0
+        },
+        {
+          "tanggal": "2026-10-24",
+          "prediktor": 4.8,
+          "hasil": 1954.0
+        },
+        {
+          "tanggal": "2026-11-12",
+          "prediktor": 4.77,
+          "hasil": 2130.0
+        }
+      ],
+      "status": "DITAHAN",
+      "alasan_ditahan": [
+        "|Spearman| 0.05 < 0.3"
+      ]
+    },
+    {
+      "id": "P1d",
+      "judul_awam": "Malam yang pendek cenderung diikuti detak jantung istirahat yang masih lebih tinggi keesokan harinya",
+      "prediktor": "Durasi tidur malam yang berakhir pagi hari D (jam)",
+      "hasil": "Detak jantung istirahat hari D+1 (bpm)",
+      "n": 59,
+      "kelompok": {
+        "A": {
+          "nama": "Tidur < 5 jam",
+          "n": 41,
+          "median_hasil": 51.0
+        },
+        "B": {
+          "nama": "Tidur >= 5 jam",
+          "n": 18,
+          "median_hasil": 53.0
+        }
+      },
+      "selisih_median": -2.0,
+      "ambang_praktis": 1.0,
+      "spearman": 0.23,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-11-24",
+          "prediktor": 4.8,
+          "hasil": 47.0
+        },
+        {
+          "tanggal": "2026-11-30",
+          "prediktor": 4.43,
+          "hasil": 47.0
+        },
+        {
+          "tanggal": "2026-11-19",
+          "prediktor": 4.02,
+          "hasil": 48.0
+        }
+      ],
+      "status": "DITAHAN",
+      "alasan_ditahan": [
+        "|Spearman| 0.23 < 0.3"
+      ]
+    },
+    {
+      "id": "P2a",
+      "judul_awam": "Malam tidur yang lebih panjang cenderung sejalan dengan HRV malam itu yang lebih tinggi",
+      "prediktor": "Durasi tidur malam yang berakhir pagi hari D (jam)",
+      "hasil": "HRV malam tidur yang sama, tercatat hari D (ms)",
+      "n": 60,
+      "kelompok": {
+        "A": {
+          "nama": "Tidur < 5 jam",
+          "n": 42,
+          "median_hasil": 78.5
+        },
+        "B": {
+          "nama": "Tidur >= 5 jam",
+          "n": 18,
+          "median_hasil": 86.0
+        }
+      },
+      "selisih_median": -7.5,
+      "ambang_praktis": 3.0,
+      "spearman": 0.38,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-11-25",
+          "prediktor": 2.15,
+          "hasil": 44.0
+        },
+        {
+          "tanggal": "2026-10-14",
+          "prediktor": 2.05,
+          "hasil": 50.0
+        },
+        {
+          "tanggal": "2026-11-04",
+          "prediktor": 4.63,
+          "hasil": 50.0
+        }
+      ],
+      "status": "TERBIT",
+      "alasan_ditahan": []
+    },
+    {
+      "id": "P2b",
+      "judul_awam": "Malam yang lebih panjang cenderung diikuti HRV malam berikutnya yang lebih tinggi",
+      "prediktor": "Durasi tidur malam yang berakhir pagi hari D (jam)",
+      "hasil": "HRV malam berikutnya, tercatat hari D+1 (ms)",
+      "n": 58,
+      "kelompok": {
+        "A": {
+          "nama": "Tidur < 5 jam",
+          "n": 40,
+          "median_hasil": 86.5
+        },
+        "B": {
+          "nama": "Tidur >= 5 jam",
+          "n": 18,
+          "median_hasil": 75.0
+        }
+      },
+      "selisih_median": 11.5,
+      "ambang_praktis": 3.0,
+      "spearman": -0.28,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-11-29",
+          "prediktor": 3.83,
+          "hasil": 97.0
+        },
+        {
+          "tanggal": "2026-11-30",
+          "prediktor": 4.43,
+          "hasil": 95.0
+        },
+        {
+          "tanggal": "2026-11-19",
+          "prediktor": 4.02,
+          "hasil": 94.0
+        }
+      ],
+      "status": "DITAHAN",
+      "alasan_ditahan": [
+        "|Spearman| -0.28 < 0.3"
+      ]
+    },
+    {
+      "id": "P3a",
+      "judul_awam": "Hari berolahraga berat cenderung diikuti HRV malam berikutnya yang berubah",
+      "prediktor": "Total durasi aktivitas hari D (menit)",
+      "hasil": "HRV malam setelah hari D, tercatat hari D+1 (ms)",
+      "n": 60,
+      "kelompok": {
+        "A": {
+          "nama": "Aktivitas >= 90 menit",
+          "n": 14,
+          "median_hasil": 61.5
+        },
+        "B": {
+          "nama": "Tanpa aktivitas",
+          "n": 33,
+          "median_hasil": 87.0
+        }
+      },
+      "selisih_median": -25.5,
+      "ambang_praktis": 3.0,
+      "spearman": -0.72,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-11-24",
+          "prediktor": 208.0,
+          "hasil": 44.0
+        },
+        {
+          "tanggal": "2026-10-13",
+          "prediktor": 117.28,
+          "hasil": 50.0
+        },
+        {
+          "tanggal": "2026-11-03",
+          "prediktor": 195.5,
+          "hasil": 50.0
+        }
+      ],
+      "status": "TERBIT",
+      "alasan_ditahan": []
+    },
+    {
+      "id": "P3b",
+      "judul_awam": "Hari berolahraga berat cenderung diikuti tidur malam berikutnya yang berbeda panjang",
+      "prediktor": "Total durasi aktivitas hari D (menit)",
+      "hasil": "Durasi tidur malam setelah hari D, tercatat hari D+1 (jam)",
+      "n": 60,
+      "kelompok": {
+        "A": {
+          "nama": "Aktivitas >= 90 menit",
+          "n": 14,
+          "median_hasil": 3.93
+        },
+        "B": {
+          "nama": "Tanpa aktivitas",
+          "n": 33,
+          "median_hasil": 4.88
+        }
+      },
+      "selisih_median": -0.95,
+      "ambang_praktis": 0.3,
+      "spearman": -0.58,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-11-10",
+          "prediktor": 241.97,
+          "hasil": 1.39
+        },
+        {
+          "tanggal": "2026-10-27",
+          "prediktor": 247.82,
+          "hasil": 1.97
+        },
+        {
+          "tanggal": "2026-10-13",
+          "prediktor": 117.28,
+          "hasil": 2.05
+        }
+      ],
+      "status": "TERBIT",
+      "alasan_ditahan": []
+    },
+    {
+      "id": "P3c",
+      "judul_awam": "Hari berolahraga berat cenderung diikuti detak jantung istirahat keesokan hari yang berubah",
+      "prediktor": "Total durasi aktivitas hari D (menit)",
+      "hasil": "Detak jantung istirahat hari D+1 (bpm)",
+      "n": 61,
+      "kelompok": {
+        "A": {
+          "nama": "Aktivitas >= 90 menit",
+          "n": 14,
+          "median_hasil": 53.5
+        },
+        "B": {
+          "nama": "Tanpa aktivitas",
+          "n": 33,
+          "median_hasil": 50.0
+        }
+      },
+      "selisih_median": 3.5,
+      "ambang_praktis": 1.0,
+      "spearman": 0.37,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-10-27",
+          "prediktor": 247.82,
+          "hasil": 60.0
+        },
+        {
+          "tanggal": "2026-10-13",
+          "prediktor": 117.28,
+          "hasil": 58.0
+        },
+        {
+          "tanggal": "2026-11-10",
+          "prediktor": 241.97,
+          "hasil": 57.0
+        }
+      ],
+      "status": "TERBIT",
+      "alasan_ditahan": []
+    },
+    {
+      "id": "P3d",
+      "judul_awam": "Hari bermain tenis cenderung diikuti HRV malam berikutnya yang berubah",
+      "prediktor": "Durasi tenis hari D (menit)",
+      "hasil": "HRV malam setelah hari D, tercatat hari D+1 (ms)",
+      "n": 45,
+      "kelompok": {
+        "A": {
+          "nama": "Hari tenis",
+          "n": 12,
+          "median_hasil": 59.5
+        },
+        "B": {
+          "nama": "Hari tanpa aktivitas",
+          "n": 33,
+          "median_hasil": 87.0
+        }
+      },
+      "selisih_median": -27.5,
+      "ambang_praktis": 3.0,
+      "spearman": -0.69,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-11-24",
+          "prediktor": 208.0,
+          "hasil": 44.0
+        },
+        {
+          "tanggal": "2026-10-13",
+          "prediktor": 117.28,
+          "hasil": 50.0
+        },
+        {
+          "tanggal": "2026-11-03",
+          "prediktor": 195.5,
+          "hasil": 50.0
+        }
+      ],
+      "status": "TERBIT",
+      "alasan_ditahan": []
+    },
+    {
+      "id": "P3e",
+      "judul_awam": "Hari bermain tenis cenderung diikuti tidur malam berikutnya yang berbeda panjang",
+      "prediktor": "Durasi tenis hari D (menit)",
+      "hasil": "Durasi tidur malam setelah hari D, tercatat hari D+1 (jam)",
+      "n": 45,
+      "kelompok": {
+        "A": {
+          "nama": "Hari tenis",
+          "n": 12,
+          "median_hasil": 3.81
+        },
+        "B": {
+          "nama": "Hari tanpa aktivitas",
+          "n": 33,
+          "median_hasil": 4.88
+        }
+      },
+      "selisih_median": -1.07,
+      "ambang_praktis": 0.3,
+      "spearman": -0.56,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-11-10",
+          "prediktor": 241.97,
+          "hasil": 1.39
+        },
+        {
+          "tanggal": "2026-10-27",
+          "prediktor": 247.82,
+          "hasil": 1.97
+        },
+        {
+          "tanggal": "2026-10-13",
+          "prediktor": 117.28,
+          "hasil": 2.05
+        }
+      ],
+      "status": "TERBIT",
+      "alasan_ditahan": []
+    },
+    {
+      "id": "P3f",
+      "judul_awam": "Hari bermain tenis cenderung diikuti detak jantung istirahat keesokan hari yang berubah",
+      "prediktor": "Durasi tenis hari D (menit)",
+      "hasil": "Detak jantung istirahat hari D+1 (bpm)",
+      "n": 45,
+      "kelompok": {
+        "A": {
+          "nama": "Hari tenis",
+          "n": 12,
+          "median_hasil": 53.5
+        },
+        "B": {
+          "nama": "Hari tanpa aktivitas",
+          "n": 33,
+          "median_hasil": 50.0
+        }
+      },
+      "selisih_median": 3.5,
+      "ambang_praktis": 1.0,
+      "spearman": 0.33,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-10-27",
+          "prediktor": 247.82,
+          "hasil": 60.0
+        },
+        {
+          "tanggal": "2026-10-13",
+          "prediktor": 117.28,
+          "hasil": 58.0
+        },
+        {
+          "tanggal": "2026-11-10",
+          "prediktor": 241.97,
+          "hasil": 57.0
+        }
+      ],
+      "status": "TERBIT",
+      "alasan_ditahan": []
+    },
+    {
+      "id": "P4a",
+      "judul_awam": "Malam yang dimulai lewat tengah malam cenderung diikuti langkah hari itu yang lebih sedikit",
+      "prediktor": "Jam mulai tidur malam yang berakhir pagi hari D (>= 00:00 = larut)",
+      "hasil": "Langkah hari D",
+      "n": 14,
+      "kelompok": {
+        "A": {
+          "nama": "Mulai tidur >= 00:00",
+          "n": 12,
+          "median_hasil": 2812.0
+        },
+        "B": {
+          "nama": "Mulai tidur sebelum 00:00",
+          "n": 2,
+          "median_hasil": 5217.0
+        }
+      },
+      "selisih_median": -2405.0,
+      "ambang_praktis": 500.0,
+      "spearman": -0.01,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-11-28",
+          "prediktor": 1.25,
+          "hasil": 1842.0
+        },
+        {
+          "tanggal": "2026-11-21",
+          "prediktor": 1.05,
+          "hasil": 1869.0
+        },
+        {
+          "tanggal": "2026-11-30",
+          "prediktor": 0.85,
+          "hasil": 2288.0
+        }
+      ],
+      "status": "DITAHAN",
+      "alasan_ditahan": [
+        "n total 14 < 20",
+        "n kelompok 12/2 ada yang < 8",
+        "|Spearman| -0.01 < 0.3"
+      ]
+    },
+    {
+      "id": "P4b",
+      "judul_awam": "Malam yang dimulai lewat tengah malam cenderung diikuti detak jantung istirahat yang lebih tinggi",
+      "prediktor": "Jam mulai tidur malam yang berakhir pagi hari D (>= 00:00 = larut)",
+      "hasil": "Detak jantung istirahat hari D (bpm)",
+      "n": 14,
+      "kelompok": {
+        "A": {
+          "nama": "Mulai tidur >= 00:00",
+          "n": 12,
+          "median_hasil": 48.0
+        },
+        "B": {
+          "nama": "Mulai tidur sebelum 00:00",
+          "n": 2,
+          "median_hasil": 49.5
+        }
+      },
+      "selisih_median": -1.5,
+      "ambang_praktis": 1.0,
+      "spearman": -0.07,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-11-27",
+          "prediktor": 1.05,
+          "hasil": 45.0
+        },
+        {
+          "tanggal": "2026-11-25",
+          "prediktor": 2.15,
+          "hasil": 47.0
+        },
+        {
+          "tanggal": "2026-12-01",
+          "prediktor": 1.75,
+          "hasil": 47.0
+        }
+      ],
+      "status": "DITAHAN",
+      "alasan_ditahan": [
+        "n total 14 < 20",
+        "n kelompok 12/2 ada yang < 8",
+        "|Spearman| -0.07 < 0.3"
+      ]
+    },
+    {
+      "id": "P5",
+      "judul_awam": "Hari dengan stres tinggi cenderung diikuti tidur malam berikutnya yang lebih pendek",
+      "prediktor": "Rata-rata stres hari D (poin)",
+      "hasil": "Durasi tidur malam setelah hari D, tercatat hari D+1 (jam)",
+      "n": 60,
+      "kelompok": {
+        "A": {
+          "nama": "Stres >= 30",
+          "n": 19,
+          "median_hasil": 4.63
+        },
+        "B": {
+          "nama": "Stres < 30",
+          "n": 41,
+          "median_hasil": 4.6
+        }
+      },
+      "selisih_median": 0.03,
+      "ambang_praktis": 0.3,
+      "spearman": -0.13,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-10-21",
+          "prediktor": 30.0,
+          "hasil": 6.24
+        },
+        {
+          "tanggal": "2026-10-19",
+          "prediktor": 30.0,
+          "hasil": 6.23
+        },
+        {
+          "tanggal": "2026-10-07",
+          "prediktor": 32.0,
+          "hasil": 5.66
+        }
+      ],
+      "status": "DITAHAN",
+      "alasan_ditahan": [
+        "|Spearman| -0.13 < 0.3",
+        "|selisih median| 0.03 < ambang praktis 0.3 (tidur_jam)"
+      ]
+    },
+    {
+      "id": "P6a",
+      "judul_awam": "Setelah malam yang lebih panjang, Body Battery tertinggi hari itu cenderung lebih tinggi",
+      "prediktor": "Durasi tidur malam yang berakhir pagi hari D (jam)",
+      "hasil": "Body Battery tertinggi hari D (poin)",
+      "n": 60,
+      "kelompok": {
+        "A": {
+          "nama": "Tidur < 5 jam",
+          "n": 42,
+          "median_hasil": 63.0
+        },
+        "B": {
+          "nama": "Tidur >= 5 jam",
+          "n": 18,
+          "median_hasil": 82.0
+        }
+      },
+      "selisih_median": -19.0,
+      "ambang_praktis": 3.0,
+      "spearman": 0.63,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-10-07",
+          "prediktor": 3.78,
+          "hasil": 5.0
+        },
+        {
+          "tanggal": "2026-10-28",
+          "prediktor": 1.97,
+          "hasil": 7.0
+        },
+        {
+          "tanggal": "2026-11-11",
+          "prediktor": 1.39,
+          "hasil": 7.0
+        }
+      ],
+      "status": "TERBIT",
+      "alasan_ditahan": []
+    },
+    {
+      "id": "P6b",
+      "judul_awam": "Malam yang lebih panjang cenderung sejalan dengan pengisian Body Battery yang lebih besar",
+      "prediktor": "Durasi tidur malam yang berakhir pagi hari D (jam)",
+      "hasil": "Body Battery terisi (charged) hari D (poin)",
+      "n": 60,
+      "kelompok": {
+        "A": {
+          "nama": "Tidur < 5 jam",
+          "n": 42,
+          "median_hasil": 55.5
+        },
+        "B": {
+          "nama": "Tidur >= 5 jam",
+          "n": 18,
+          "median_hasil": 64.0
+        }
+      },
+      "selisih_median": -8.5,
+      "ambang_praktis": 3.0,
+      "spearman": 0.5,
+      "contoh_tanggal": [
+        {
+          "tanggal": "2026-10-07",
+          "prediktor": 3.78,
+          "hasil": 0.0
+        },
+        {
+          "tanggal": "2026-10-28",
+          "prediktor": 1.97,
+          "hasil": 2.0
+        },
+        {
+          "tanggal": "2026-11-11",
+          "prediktor": 1.39,
+          "hasil": 2.0
+        }
+      ],
+      "status": "TERBIT",
+      "alasan_ditahan": []
+    }
+  ]
+}

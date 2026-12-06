@@ -1,0 +1,245 @@
+{
+  "versi": 1,
+  "butir": [
+    {
+      "id": "K01",
+      "teks": "Hari ini aku radang tenggorokan, agak pusing, lemas, dan badan hangat."
+    },
+    {
+      "id": "K02",
+      "teks": "Hari ini aku bepergian keluar kota, perjalanan darat 6 jam, dari jam 05.00 sampai 11.00."
+    },
+    {
+      "id": "K03",
+      "teks": "td pagi bangun2 tenggorokan sakit banget sama pilek"
+    },
+    {
+      "id": "K04",
+      "teks": "kemarin flight ke jakarta jam 07.30 - 08.45, capek sih tp lancar"
+    },
+    {
+      "id": "K05",
+      "teks": "hari ini lembur sampe jam 9 malam krn deadline laporan numpuk"
+    },
+    {
+      "id": "K06",
+      "teks": "sore ini ngopi 2 gelas, jam 4an, efeknya melek terus"
+    },
+    {
+      "id": "K07",
+      "teks": "td abis minum parasetamol 1 tablet krn demam"
+    },
+    {
+      "id": "K08",
+      "teks": "malam tadi begadang nonton bola sampe jam 2 pagi"
+    },
+    {
+      "id": "K09",
+      "teks": "hari ini dapet kabar buruk dari kantor, cemas banget rasanya"
+    },
+    {
+      "id": "K10",
+      "teks": "kamar panas banget semalam, AC mati total"
+    },
+    {
+      "id": "K11",
+      "teks": "kemarin ada hajatan di rumah tetangga sampe larut, rame banget"
+    },
+    {
+      "id": "K12",
+      "teks": "perasaan pagi ini 2 dari 5, badan masih berat"
+    },
+    {
+      "id": "K13",
+      "teks": "besok cuaca di Purwokerto gimana?"
+    },
+    {
+      "id": "K14",
+      "teks": "tolong bikinin ringkasan artikel ini dong"
+    },
+    {
+      "id": "K15",
+      "teks": "hari ini pusing lumayan parah abis makan pedas banget siang td"
+    },
+    {
+      "id": "K16",
+      "teks": "kemarin rapat padat seharian, terus malamnya begadang lagi ngerjain slide sampe jam 1"
+    },
+    {
+      "id": "K17",
+      "teks": "malam tadi kamar bising banget krn hujan deras, jd tidurku kepotong2"
+    },
+    {
+      "id": "K18",
+      "teks": "nggak pusing kok, cuma lemes aja hari ini"
+    },
+    {
+      "id": "K19",
+      "teks": "hari ini nggak mual sama sekali, cuma pegal doang di bahu"
+    },
+    {
+      "id": "K20",
+      "teks": "bukan demam ya, cuma badan agak hangat aja td pagi"
+    },
+    {
+      "id": "K21",
+      "teks": "nggak batuk kok, cuma pilek ringan aja"
+    },
+    {
+      "id": "K22",
+      "teks": "besok mau perjalanan ke Semarang naik kereta"
+    },
+    {
+      "id": "K23",
+      "teks": "istriku lagi demam sama batuk dari kemarin"
+    },
+    {
+      "id": "K24",
+      "teks": "kemarin berangkat dinas jam 08.00 sampe balik jam setengah 12 malam, jauh banget"
+    },
+    {
+      "id": "K25",
+      "teks": "hari ini kerja larut 5 jam lebih dari biasanya, capek"
+    },
+    {
+      "id": "K26",
+      "teks": "td malam makan berat jam 22.30, nasi padang full"
+    },
+    {
+      "id": "K27",
+      "teks": "malam tadi minum melatonin jam 21.00 biar bisa tidur, sama vitamin C"
+    },
+    {
+      "id": "K28",
+      "teks": "siang td tidur siang panjang 3 jam, bangun2 malah pusing"
+    },
+    {
+      "id": "K29",
+      "teks": "perasaan pagi ini 4 dari 5, lumayan seger"
+    },
+    {
+      "id": "K30",
+      "teks": "kemarin main tenis malam2, pulang2 langsung tepar"
+    },
+    {
+      "id": "K31",
+      "teks": "hari ini lemes banget abis meeting marathon"
+    },
+    {
+      "id": "K32",
+      "teks": "sore td ngopi lagi, malemnya susah tidur"
+    },
+    {
+      "id": "K33",
+      "teks": "kemarin seharian di luar, pulang2 kepala berat"
+    },
+    {
+      "id": "K34",
+      "teks": "hari ini nyeri otot parah abis lari pagi, betis kenceng banget"
+    },
+    {
+      "id": "K35",
+      "teks": "td pagi mudik ke Banyumas naik mobil, macet 2 jam di jalan"
+    },
+    {
+      "id": "K36",
+      "teks": "deadline mepet banget minggu ini, tiap hari pulang malem"
+    },
+    {
+      "id": "K37",
+      "teks": "semalem minum bir 2 botol pas nongkrong, pagi ini kepala berat"
+    },
+    {
+      "id": "K38",
+      "teks": "hari ini udah minum obat flu sama vitamin D pagi td"
+    },
+    {
+      "id": "K39",
+      "teks": "hari ini udara buruk banget di luar, asap tebel"
+    },
+    {
+      "id": "K40",
+      "teks": "tamu nginep di rumah semalam, ngobrol sampe jam 12 malam"
+    },
+    {
+      "id": "K41",
+      "teks": "hari ini dapet kabar sangat baik, lolos seleksi, seneng banget"
+    },
+    {
+      "id": "K42",
+      "teks": "kemarin kerja dari pukul 09:00 sampai pukul 23:00 nonstop"
+    },
+    {
+      "id": "K43",
+      "teks": "hari ini naik pesawat jam 13.15 - 15.40 ke Surabaya"
+    },
+    {
+      "id": "K44",
+      "teks": "makan larut dari jam 21.00 sampe 22.00, mie instan pedas"
+    },
+    {
+      "id": "K45",
+      "teks": "malam tadi scroll hp sampe jam setengah 1, susah merem"
+    },
+    {
+      "id": "K46",
+      "teks": "pusingnya 2 jam nggak ilang2 dari siang td"
+    },
+    {
+      "id": "K47",
+      "teks": "perasaan pagi ini 5 dari 5, best banget hari ini"
+    },
+    {
+      "id": "K48",
+      "teks": "kemarin hujan deras seharian, banjir di jalan depan rumah, cemas banget takut air masuk rumah"
+    },
+    {
+      "id": "K49",
+      "teks": "malam minggu kemarin acara keluarga sampe larut banget"
+    },
+    {
+      "id": "K50",
+      "teks": "sebelum tidur minum obat batuk, dosis sesuai anjuran"
+    },
+    {
+      "id": "K51",
+      "teks": "hari ini lembur, skip makan siang, cuma kopi doang, ujungnya maag kambuh perih banget"
+    },
+    {
+      "id": "K52",
+      "teks": "perjalanan kemarin panas banget di mobil, AC mobil rusak"
+    },
+    {
+      "id": "K53",
+      "teks": "lagi pengen belajar main gitar, ada rekomendasi channel youtube nggak?"
+    },
+    {
+      "id": "K54",
+      "teks": "batuk pilek dari kemarin, hidung mampet parah"
+    },
+    {
+      "id": "K55",
+      "teks": "rapat dari jam 10 pagi sampe jam 3 sore back to back, nggak sempet istirahat"
+    },
+    {
+      "id": "K56",
+      "teks": "kafein sore td jam 17.00, kopi susu gula aren"
+    },
+    {
+      "id": "K57",
+      "teks": "kemarin tidur siang kelamaan, malamnya malah nggak ngantuk"
+    },
+    {
+      "id": "K58",
+      "teks": "td ada konflik sama rekan kerja, kepikiran terus sampe sekarang"
+    },
+    {
+      "id": "K59",
+      "teks": "hari ini keluarga berkunjung ke rumah, rame dari siang"
+    },
+    {
+      "id": "K60",
+      "teks": "perasaan pagi ini 3 dari 5, semalam minum vitamin B kompleks jam 20.00"
+    }
+  ]
+}

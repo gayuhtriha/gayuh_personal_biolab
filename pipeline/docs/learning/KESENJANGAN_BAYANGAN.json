@@ -1,0 +1,27 @@
+{
+  "versi": 1,
+  "si": "SI-75",
+  "mode": "BAYANGAN PENUH — deskriptif, tidak tampil; tahap tampil PERLU KEPUTUSAN",
+  "rumus": "indeks = z(perasaan_pagi) − z gabungan pagi terukur (HRV, −detak istirahat, skor tidur); jauh bila |indeks| >= 1",
+  "data_nyata": {
+    "n_hari_daily": 65,
+    "n_hari_terukur_terhitung": 63,
+    "n_hari_perasaan_pagi": 0,
+    "ambang_hari_perasaan_min": 8,
+    "status": "BELUM_ADA_DATA_PERSEPSI_CUKUP",
+    "penjelasan": "sisi terukur siap; indeks menunggu hari perasaan_pagi mencapai ambang minimal (0/8) — data persepsi lahir dari pencatatan user (SI-72/SI-39, keputusan user)",
+    "indeks_per_hari": {}
+  },
+  "uji_sintetis": {
+    "label": "SINTETIS — data buatan berpola tanam, BUKAN data user",
+    "pola_tanam": "10 dari 40 hari buatan: perasaan pagi rendah (1) padahal data terukur normal-baik",
+    "hari_tanam_tertandai_persepsi_lebih_buruk": 10,
+    "dari_hari_tanam": 10,
+    "hitungan_arah": {
+      "sejalan": 23,
+      "persepsi_lebih_buruk": 10,
+      "persepsi_lebih_baik": 7
+    },
+    "jalur_hitung_terbukti": true
+  }
+}

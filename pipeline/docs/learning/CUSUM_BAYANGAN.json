@@ -1,0 +1,154 @@
+{
+ "versi": 1,
+ "mode": "bayangan",
+ "tampilKeUser": false,
+ "dataDari": "2026-10-01",
+ "dataSampai": "2026-12-03",
+ "jumlahHari": 64,
+ "parameter": {
+  "jendelaHari": 28,
+  "minSampel": 14,
+  "kReferensi": 0.5,
+  "kisiH": [
+   3.0,
+   4.0,
+   5.0,
+   6.0
+  ],
+  "alphaFdr": 0.05
+ },
+ "rujukanRuptures": {
+  "metrik": "rhr",
+  "tanggal": "2026-11-19",
+  "arah": "turun",
+  "medianSebelum": 52.5,
+  "medianSesudah": 48.0
+ },
+ "rincianPerH": {
+  "3.0": {
+   "jumlahAlarm": 2,
+   "jumlahAlarmPalsu": 2,
+   "menangkapRujukan": true,
+   "kalibrasiTersedia": true
+  },
+  "4.0": {
+   "jumlahAlarm": 1,
+   "jumlahAlarmPalsu": 1,
+   "menangkapRujukan": true,
+   "kalibrasiTersedia": true
+  },
+  "5.0": {
+   "jumlahAlarm": 0,
+   "jumlahAlarmPalsu": 0,
+   "menangkapRujukan": false,
+   "kalibrasiTersedia": true
+  },
+  "6.0": {
+   "jumlahAlarm": 0,
+   "jumlahAlarmPalsu": 0,
+   "menangkapRujukan": false,
+   "kalibrasiTersedia": true
+  }
+ },
+ "hTerpilih": null,
+ "vonisKalibrasi": "BELUM LOLOS",
+ "kesepakatanRuptures": {
+  "hDipakai": 3.0,
+  "alarmRhrDekatRujukan": [
+   {
+    "tanggal": "2026-11-27",
+    "arah": "turun",
+    "s": -4.03
+   }
+  ],
+  "sepakat": true,
+  "catatan": "CUSUM bayangan dibandingkan dengan titik perubahan resmi ruptures; sepakat = alarm searah dalam 12 hari dari tanggal rujukan."
+ },
+ "perMetrik": {
+  "hrv": {
+   "jumlahResidu": 48,
+   "ewma": {
+    "lambda": 0.2,
+    "maksAbs": 0.69,
+    "tanggalMaks": "2026-10-21",
+    "nilaiAkhir": -0.53
+   },
+   "alarmPerH": {
+    "3.0": [
+     {
+      "tanggal": "2026-12-02",
+      "arah": "turun",
+      "s": -3.88,
+      "terkonfirmasi": false,
+      "selisihMedian": -19.0,
+      "ciSelisihMedian": [
+       -41.0,
+       6.0
+      ],
+      "pFdr": 0.3595166875249928
+     }
+    ],
+    "4.0": [],
+    "5.0": [],
+    "6.0": []
+   }
+  },
+  "rhr": {
+   "jumlahResidu": 50,
+   "ewma": {
+    "lambda": 0.2,
+    "maksAbs": 0.92,
+    "tanggalMaks": "2026-11-27",
+    "nilaiAkhir": -0.39
+   },
+   "alarmPerH": {
+    "3.0": [
+     {
+      "tanggal": "2026-11-27",
+      "arah": "turun",
+      "s": -4.03,
+      "terkonfirmasi": false,
+      "selisihMedian": -3.5,
+      "ciSelisihMedian": [
+       -6.0,
+       1.5
+      ],
+      "pFdr": 0.12969675228928298
+     }
+    ],
+    "4.0": [
+     {
+      "tanggal": "2026-11-27",
+      "arah": "turun",
+      "s": -4.03,
+      "terkonfirmasi": false,
+      "selisihMedian": -3.5,
+      "ciSelisihMedian": [
+       -6.0,
+       1.0
+      ],
+      "pFdr": 0.06484837614464149
+     }
+    ],
+    "5.0": [],
+    "6.0": []
+   }
+  },
+  "respirasi": {
+   "jumlahResidu": 34,
+   "ewma": {
+    "lambda": 0.2,
+    "maksAbs": 0.63,
+    "tanggalMaks": "2026-12-01",
+    "nilaiAkhir": -0.19
+   },
+   "alarmPerH": {
+    "3.0": [],
+    "4.0": [],
+    "5.0": [],
+    "6.0": []
+   }
+  }
+ },
+ "catatan": "Mode bayangan: hasil ini bahan penilaian siklus berikutnya (Orchestrator + AI Engineer & Insight). Tidak ada vonis/tampilan yang berubah; menampilkan ke user = keputusan terpisah."
+}

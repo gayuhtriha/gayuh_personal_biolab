@@ -1,0 +1,19 @@
+[suntik stres_resiliensi.py: LABEL_MUTASI_T03 = "Tinggi"] T03 status=FAIL temuan=1 temuan: stres_resiliensi.py:339 label hardcoded: LABEL_MUTASI_T03 = "Tinggi"
+  pulih stres_resiliensi.py: SHA cocok=True
+[suntik stres_resiliensi.py: RENTANG_MUTASI_T03 = (51, 75)] T03 status=FAIL temuan=1 temuan: stres_resiliensi.py:339 tuple rentang stres: RENTANG_MUTASI_T03 = (51, 75)
+  pulih stres_resiliensi.py: SHA cocok=True
+[suntik stres_resiliensi.py: RENTANG_MUTASI_T03B = (0, 25)] T03 status=FAIL temuan=1 temuan: stres_resiliensi.py:339 tuple rentang stres: RENTANG_MUTASI_T03B = (0, 25)
+  pulih stres_resiliensi.py: SHA cocok=True
+[suntik stres_resiliensi.py: for mnt, bpm in ((0, 50), (2, 60), (4, 70)): pass] T03 status=FAIL temuan=1 temuan: stres_resiliensi.py:339 tuple rentang stres: for mnt, bpm in ((0, 50), (2, 60), (4, 70)): pass
+  pulih stres_resiliensi.py: SHA cocok=True
+[suntik tests_hermetik_bagian_09.py: MUTASI_T03_TANPA_KONTEKS = (0, 50)] T03 status=FAIL temuan=1 temuan: tests_hermetik_bagian_09.py:596 tuple rentang stres: MUTASI_T03_TANPA_KONTEKS = (0, 50)
+  pulih tests_hermetik_bagian_09.py: SHA cocok=True
+[keadaan bersih akhir] T03 status=PASS temuan=0 temuan
+RINGKASAN MUTASI T03:
+  i_label_tunggal_produksi: dapat FAIL harap FAIL -> OK
+  ii_tuple_rentang_produksi: dapat FAIL harap FAIL -> OK
+  ii_b_tuple_rentang_0_25: dapat FAIL harap FAIL -> OK
+  iii_a_tuple_h71_di_berkas_lain: dapat FAIL harap FAIL -> OK
+  iii_b_tuple_sama_tanpa_konteks_di_berkas_h71: dapat FAIL harap FAIL -> OK
+  iv_bersih: dapat PASS harap PASS -> OK
+MUTASI_T03_SEMUA_OK

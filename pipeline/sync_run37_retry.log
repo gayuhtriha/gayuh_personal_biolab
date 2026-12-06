@@ -1,0 +1,3 @@
+sync.py selesai: exit=0 status=sukses gate=peringatan syncId=37 counts={'new': 0, 'changed': 0, 'same': 92} durasi=370207 ms
+PERINGATAN: R04 Rekor sepanjang data acuan (per 27 Nov, hanya tanggal FINAL — D21): FAIL; C05 Histogram jam_pakai_bangun (kerja vs pekan) + profil pemakaian tampil: FAIL; C06 Usulan ambang dari histogram 59 hari tampil beserta angka pendukungnya: FAIL
+EXIT_CODE=0

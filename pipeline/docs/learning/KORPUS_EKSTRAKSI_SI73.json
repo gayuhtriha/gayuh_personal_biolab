@@ -1,0 +1,1381 @@
+{
+  "versi": 1,
+  "sumber": "korpus buatan tangan ronde SI-73, 2026-12-04",
+  "ambang": {
+    "kelas_berdampak_baseline_min": 0.9,
+    "rentang_waktu_min": 0.95
+  },
+  "butir": [
+    {
+      "id": "K01",
+      "teks": "Hari ini aku radang tenggorokan, agak pusing, lemas, dan badan hangat.",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "radang tenggorokan",
+            "pusing",
+            "lemas",
+            "badan hangat"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "agak",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Contoh user persis (a). Intensitas 'agak' dari teks."
+    },
+    {
+      "id": "K02",
+      "teks": "Hari ini aku bepergian keluar kota, perjalanan darat 6 jam, dari jam 05.00 sampai 11.00.",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perjalanan",
+          "sublabel": [
+            "bepergian keluar kota",
+            "perjalanan darat"
+          ],
+          "mulai": "05:00",
+          "selesai": "11:00",
+          "durasi_menit": 360,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Contoh user persis (b). Durasi 360 cocok dari rentang dan sebutan 6 jam."
+    },
+    {
+      "id": "K03",
+      "teks": "td pagi bangun2 tenggorokan sakit banget sama pilek",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "tenggorokan sakit",
+            "pilek"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Gejala pagi ini, tanpa jam eksplisit."
+    },
+    {
+      "id": "K04",
+      "teks": "kemarin flight ke jakarta jam 07.30 - 08.45, capek sih tp lancar",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perjalanan",
+          "sublabel": [
+            "flight ke jakarta"
+          ],
+          "mulai": "07:30",
+          "selesai": "08:45",
+          "durasi_menit": 75,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "Rentang jam format titik-dash. 'capek' tidak dijadikan entri gejala terpisah karena keluhan umum perjalanan."
+    },
+    {
+      "id": "K05",
+      "teks": "hari ini lembur sampe jam 9 malam krn deadline laporan numpuk",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "beban_kerja",
+          "sublabel": [
+            "lembur",
+            "deadline laporan numpuk"
+          ],
+          "mulai": null,
+          "selesai": "21:00",
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Hanya jam selesai dinyatakan ('sampe jam 9 malam' -> 21:00); mulai dan durasi null."
+    },
+    {
+      "id": "K06",
+      "teks": "sore ini ngopi 2 gelas, jam 4an, efeknya melek terus",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "konsumsi",
+          "sublabel": [
+            "ngopi"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "'jam 4an' perkiraan, bukan jam eksplisit persis, jadi mulai null."
+    },
+    {
+      "id": "K07",
+      "teks": "td abis minum parasetamol 1 tablet krn demam",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "obat_suplemen",
+          "sublabel": [
+            "parasetamol"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Obat yang diminum user sendiri. Demam adalah alasan, bukan sublabel obat."
+    },
+    {
+      "id": "K08",
+      "teks": "malam tadi begadang nonton bola sampe jam 2 pagi",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perilaku_tidur",
+          "sublabel": [
+            "begadang",
+            "nonton bola"
+          ],
+          "mulai": null,
+          "selesai": "02:00",
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        }
+      ],
+      "catatan": "Hanya jam selesai; acuan malam_tadi."
+    },
+    {
+      "id": "K09",
+      "teks": "hari ini dapet kabar buruk dari kantor, cemas banget rasanya",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "peristiwa_emosi",
+          "sublabel": [
+            "kabar buruk",
+            "cemas"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Peristiwa emosi hari ini."
+    },
+    {
+      "id": "K10",
+      "teks": "kamar panas banget semalam, AC mati total",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "lingkungan",
+          "sublabel": [
+            "kamar panas",
+            "AC mati"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        }
+      ],
+      "catatan": "'semalam' -> acuan malam_tadi."
+    },
+    {
+      "id": "K11",
+      "teks": "kemarin ada hajatan di rumah tetangga sampe larut, rame banget",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "sosial",
+          "sublabel": [
+            "hajatan"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "Kegiatan sosial kemarin."
+    },
+    {
+      "id": "K12",
+      "teks": "perasaan pagi ini 2 dari 5, badan masih berat",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perasaan_pagi",
+          "sublabel": [
+            "perasaan pagi ini 2 dari 5"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": 2,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Skala eksplisit user -> nilai_skala 2. Frasa 'badan masih berat' bagian penilaian pagi, tidak dipecah jadi gejala terpisah."
+    },
+    {
+      "id": "K13",
+      "teks": "besok cuaca di Purwokerto gimana?",
+      "samar": false,
+      "entri": [],
+      "catatan": "Jebakan: pertanyaan biasa ke AI tanpa konteks kesehatan user -> entri kosong."
+    },
+    {
+      "id": "K14",
+      "teks": "tolong bikinin ringkasan artikel ini dong",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "lainnya",
+          "sublabel": [
+            "minta ringkasan artikel"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Permintaan tugas umum, tidak masuk 10 kelas konteks -> lainnya."
+    },
+    {
+      "id": "K15",
+      "teks": "hari ini pusing lumayan parah abis makan pedas banget siang td",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "pusing"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "parah",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        },
+        {
+          "kelas": "konsumsi",
+          "sublabel": [
+            "makan pedas"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Multi-entri: gejala + konsumsi."
+    },
+    {
+      "id": "K16",
+      "teks": "kemarin rapat padat seharian, terus malamnya begadang lagi ngerjain slide sampe jam 1",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "beban_kerja",
+          "sublabel": [
+            "rapat padat"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        },
+        {
+          "kelas": "perilaku_tidur",
+          "sublabel": [
+            "begadang",
+            "ngerjain slide"
+          ],
+          "mulai": null,
+          "selesai": "01:00",
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "Multi-entri: beban kerja + perilaku tidur, keduanya kemarin."
+    },
+    {
+      "id": "K17",
+      "teks": "malam tadi kamar bising banget krn hujan deras, jd tidurku kepotong2",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "lingkungan",
+          "sublabel": [
+            "kamar bising",
+            "hujan deras"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        },
+        {
+          "kelas": "perilaku_tidur",
+          "sublabel": [
+            "tidur kepotong"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        }
+      ],
+      "catatan": "Multi-entri: lingkungan + perilaku tidur."
+    },
+    {
+      "id": "K18",
+      "teks": "nggak pusing kok, cuma lemes aja hari ini",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "lemes"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "NEGASI: 'nggak pusing' dikecualikan, hanya 'lemes' yang jadi sublabel."
+    },
+    {
+      "id": "K19",
+      "teks": "hari ini nggak mual sama sekali, cuma pegal doang di bahu",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "pegal di bahu"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "NEGASI: 'nggak mual' dikecualikan, hanya pegal yang jadi sublabel."
+    },
+    {
+      "id": "K20",
+      "teks": "bukan demam ya, cuma badan agak hangat aja td pagi",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "badan hangat"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "agak",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "NEGASI: 'bukan demam' dikecualikan, hanya badan hangat yang jadi sublabel."
+    },
+    {
+      "id": "K21",
+      "teks": "nggak batuk kok, cuma pilek ringan aja",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "pilek"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "ringan",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "NEGASI: 'nggak batuk' dikecualikan, hanya pilek yang jadi sublabel."
+    },
+    {
+      "id": "K22",
+      "teks": "besok mau perjalanan ke Semarang naik kereta",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perjalanan",
+          "sublabel": [
+            "perjalanan ke Semarang",
+            "naik kereta"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini",
+          "rencana": true
+        }
+      ],
+      "catatan": "Jebakan rencana masa depan: tetap kelas perjalanan, tandai rencana true."
+    },
+    {
+      "id": "K23",
+      "teks": "istriku lagi demam sama batuk dari kemarin",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "demam",
+            "batuk"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "kemarin",
+          "bukan_user": true
+        }
+      ],
+      "catatan": "Jebakan orang lain: gejala istri, bukan konteks user -> bukan_user true."
+    },
+    {
+      "id": "K24",
+      "teks": "kemarin berangkat dinas jam 08.00 sampe balik jam setengah 12 malam, jauh banget",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perjalanan",
+          "sublabel": [
+            "berangkat dinas"
+          ],
+          "mulai": "08:00",
+          "selesai": "23:30",
+          "durasi_menit": 930,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "Rentang format campuran; 'setengah 12 malam' -> 23:30; durasi 930 menit terturunkan persis."
+    },
+    {
+      "id": "K25",
+      "teks": "hari ini kerja larut 5 jam lebih dari biasanya, capek",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "beban_kerja",
+          "sublabel": [
+            "kerja larut"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": 300,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Durasi disebut tanpa jam (5 jam -> 300); mulai/selesai null."
+    },
+    {
+      "id": "K26",
+      "teks": "td malam makan berat jam 22.30, nasi padang full",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "konsumsi",
+          "sublabel": [
+            "makan berat",
+            "nasi padang"
+          ],
+          "mulai": "22:30",
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        }
+      ],
+      "catatan": "Satu titik waktu -> mulai 22:30, selesai null; acuan malam_tadi."
+    },
+    {
+      "id": "K27",
+      "teks": "malam tadi minum melatonin jam 21.00 biar bisa tidur, sama vitamin C",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "obat_suplemen",
+          "sublabel": [
+            "melatonin",
+            "vitamin C"
+          ],
+          "mulai": "21:00",
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        }
+      ],
+      "catatan": "Dua zat dalam satu entri obat/suplemen."
+    },
+    {
+      "id": "K28",
+      "teks": "siang td tidur siang panjang 3 jam, bangun2 malah pusing",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perilaku_tidur",
+          "sublabel": [
+            "tidur siang panjang"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": 180,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        },
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "pusing"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Multi-entri; durasi 3 jam tanpa jam untuk tidur siang."
+    },
+    {
+      "id": "K29",
+      "teks": "perasaan pagi ini 4 dari 5, lumayan seger",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perasaan_pagi",
+          "sublabel": [
+            "perasaan pagi ini 4 dari 5"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "lumayan",
+          "nilai_skala": 4,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Skala eksplisit 4 dari 5."
+    },
+    {
+      "id": "K30",
+      "teks": "kemarin main tenis malam2, pulang2 langsung tepar",
+      "samar": true,
+      "entri": [
+        {
+          "kelas": "perilaku_tidur",
+          "sublabel": [
+            "main tenis malam",
+            "tepar"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "SAMAR: tenis malam sebagai perilaku sekitar tidur vs kelelahan badan sebagai gejala.",
+      "kandidat_kelas": [
+        "perilaku_tidur",
+        "gejala_badan"
+      ]
+    },
+    {
+      "id": "K31",
+      "teks": "hari ini lemes banget abis meeting marathon",
+      "samar": true,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "lemes"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "SAMAR: lemes sebagai gejala badan vs akibat beban kerja meeting marathon.",
+      "kandidat_kelas": [
+        "gejala_badan",
+        "beban_kerja"
+      ]
+    },
+    {
+      "id": "K32",
+      "teks": "sore td ngopi lagi, malemnya susah tidur",
+      "samar": true,
+      "entri": [
+        {
+          "kelas": "konsumsi",
+          "sublabel": [
+            "ngopi"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "SAMAR: fokus bisa konsumsi kafein vs perilaku/gangguan tidur malamnya.",
+      "kandidat_kelas": [
+        "konsumsi",
+        "perilaku_tidur"
+      ]
+    },
+    {
+      "id": "K33",
+      "teks": "kemarin seharian di luar, pulang2 kepala berat",
+      "samar": true,
+      "entri": [
+        {
+          "kelas": "perjalanan",
+          "sublabel": [
+            "seharian di luar"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "SAMAR: seharian di luar sebagai perjalanan/aktivitas luar vs kepala berat sebagai gejala.",
+      "kandidat_kelas": [
+        "perjalanan",
+        "gejala_badan"
+      ]
+    },
+    {
+      "id": "K34",
+      "teks": "hari ini nyeri otot parah abis lari pagi, betis kenceng banget",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "nyeri otot",
+            "betis kenceng"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "parah",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Gejala pasca-lari; intensitas utama 'parah' dari teks."
+    },
+    {
+      "id": "K35",
+      "teks": "td pagi mudik ke Banyumas naik mobil, macet 2 jam di jalan",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perjalanan",
+          "sublabel": [
+            "mudik ke Banyumas",
+            "naik mobil"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "'macet 2 jam' adalah durasi macet, bukan durasi perjalanan, jadi durasi_menit null."
+    },
+    {
+      "id": "K36",
+      "teks": "deadline mepet banget minggu ini, tiap hari pulang malem",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "beban_kerja",
+          "sublabel": [
+            "deadline mepet",
+            "pulang malem"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Beban kerja tanpa jam eksplisit."
+    },
+    {
+      "id": "K37",
+      "teks": "semalem minum bir 2 botol pas nongkrong, pagi ini kepala berat",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "konsumsi",
+          "sublabel": [
+            "minum bir"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        },
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "kepala berat"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Multi-entri beda acuan: konsumsi malam tadi, gejala pagi ini."
+    },
+    {
+      "id": "K38",
+      "teks": "hari ini udah minum obat flu sama vitamin D pagi td",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "obat_suplemen",
+          "sublabel": [
+            "obat flu",
+            "vitamin D"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Obat + vitamin satu entri."
+    },
+    {
+      "id": "K39",
+      "teks": "hari ini udara buruk banget di luar, asap tebel",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "lingkungan",
+          "sublabel": [
+            "udara buruk",
+            "asap tebel"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Lingkungan yang dirasakan hari ini."
+    },
+    {
+      "id": "K40",
+      "teks": "tamu nginep di rumah semalam, ngobrol sampe jam 12 malam",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "sosial",
+          "sublabel": [
+            "tamu menginap"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        },
+        {
+          "kelas": "perilaku_tidur",
+          "sublabel": [
+            "ngobrol sampe larut"
+          ],
+          "mulai": null,
+          "selesai": "00:00",
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        }
+      ],
+      "catatan": "Multi-entri; 'jam 12 malam' -> 00:00 sebagai jam selesai."
+    },
+    {
+      "id": "K41",
+      "teks": "hari ini dapet kabar sangat baik, lolos seleksi, seneng banget",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "peristiwa_emosi",
+          "sublabel": [
+            "kabar sangat baik",
+            "lolos seleksi",
+            "seneng"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Peristiwa emosi positif (kabar sangat baik)."
+    },
+    {
+      "id": "K42",
+      "teks": "kemarin kerja dari pukul 09:00 sampai pukul 23:00 nonstop",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "beban_kerja",
+          "sublabel": [
+            "kerja nonstop"
+          ],
+          "mulai": "09:00",
+          "selesai": "23:00",
+          "durasi_menit": 840,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "Rentang format 'pukul HH:MM sampai pukul HH:MM'."
+    },
+    {
+      "id": "K43",
+      "teks": "hari ini naik pesawat jam 13.15 - 15.40 ke Surabaya",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perjalanan",
+          "sublabel": [
+            "naik pesawat ke Surabaya"
+          ],
+          "mulai": "13:15",
+          "selesai": "15:40",
+          "durasi_menit": 145,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Rentang format titik-dash untuk penerbangan."
+    },
+    {
+      "id": "K44",
+      "teks": "makan larut dari jam 21.00 sampe 22.00, mie instan pedas",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "konsumsi",
+          "sublabel": [
+            "makan larut",
+            "mie instan pedas"
+          ],
+          "mulai": "21:00",
+          "selesai": "22:00",
+          "durasi_menit": 60,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Rentang jam untuk konsumsi makan larut."
+    },
+    {
+      "id": "K45",
+      "teks": "malam tadi scroll hp sampe jam setengah 1, susah merem",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perilaku_tidur",
+          "sublabel": [
+            "scroll hp",
+            "susah merem"
+          ],
+          "mulai": null,
+          "selesai": "00:30",
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        }
+      ],
+      "catatan": "'setengah 1' malam -> 00:30 sebagai jam selesai."
+    },
+    {
+      "id": "K46",
+      "teks": "pusingnya 2 jam nggak ilang2 dari siang td",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "pusing"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": 120,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Durasi disebut tanpa jam (2 jam -> 120); mulai/selesai null."
+    },
+    {
+      "id": "K47",
+      "teks": "perasaan pagi ini 5 dari 5, best banget hari ini",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perasaan_pagi",
+          "sublabel": [
+            "perasaan pagi ini 5 dari 5"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": 5,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Skala eksplisit 5 dari 5."
+    },
+    {
+      "id": "K48",
+      "teks": "kemarin hujan deras seharian, banjir di jalan depan rumah, cemas banget takut air masuk rumah",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "lingkungan",
+          "sublabel": [
+            "hujan deras",
+            "banjir"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        },
+        {
+          "kelas": "peristiwa_emosi",
+          "sublabel": [
+            "cemas",
+            "takut air masuk rumah"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "Multi-entri: lingkungan + peristiwa emosi, keduanya kemarin."
+    },
+    {
+      "id": "K49",
+      "teks": "malam minggu kemarin acara keluarga sampe larut banget",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "sosial",
+          "sublabel": [
+            "acara keluarga"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "Sosial dengan acuan kemarin."
+    },
+    {
+      "id": "K50",
+      "teks": "sebelum tidur minum obat batuk, dosis sesuai anjuran",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "obat_suplemen",
+          "sublabel": [
+            "obat batuk"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Tanpa penanda hari eksplisit -> acuan hari_ini (hari penulisan)."
+    },
+    {
+      "id": "K51",
+      "teks": "hari ini lembur, skip makan siang, cuma kopi doang, ujungnya maag kambuh perih banget",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "beban_kerja",
+          "sublabel": [
+            "lembur"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        },
+        {
+          "kelas": "konsumsi",
+          "sublabel": [
+            "kopi"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        },
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "maag kambuh",
+            "perih"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Multi-entri 3 kelas: beban kerja + konsumsi + gejala."
+    },
+    {
+      "id": "K52",
+      "teks": "perjalanan kemarin panas banget di mobil, AC mobil rusak",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perjalanan",
+          "sublabel": [
+            "perjalanan"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        },
+        {
+          "kelas": "lingkungan",
+          "sublabel": [
+            "panas di mobil",
+            "AC mobil rusak"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "banget",
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "Multi-entri: perjalanan + lingkungan."
+    },
+    {
+      "id": "K53",
+      "teks": "lagi pengen belajar main gitar, ada rekomendasi channel youtube nggak?",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "lainnya",
+          "sublabel": [
+            "belajar main gitar"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Hobi umum tanpa konteks kesehatan -> lainnya."
+    },
+    {
+      "id": "K54",
+      "teks": "batuk pilek dari kemarin, hidung mampet parah",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "gejala_badan",
+          "sublabel": [
+            "batuk",
+            "pilek",
+            "hidung mampet"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": "parah",
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "Gejala berlanjut dari kemarin."
+    },
+    {
+      "id": "K55",
+      "teks": "rapat dari jam 10 pagi sampe jam 3 sore back to back, nggak sempet istirahat",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "beban_kerja",
+          "sublabel": [
+            "rapat back to back"
+          ],
+          "mulai": "10:00",
+          "selesai": "15:00",
+          "durasi_menit": 300,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Rentang format 'jam 10 pagi sampe jam 3 sore' -> 10:00-15:00."
+    },
+    {
+      "id": "K56",
+      "teks": "kafein sore td jam 17.00, kopi susu gula aren",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "konsumsi",
+          "sublabel": [
+            "kafein",
+            "kopi susu gula aren"
+          ],
+          "mulai": "17:00",
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Satu titik waktu -> mulai 17:00."
+    },
+    {
+      "id": "K57",
+      "teks": "kemarin tidur siang kelamaan, malamnya malah nggak ngantuk",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perilaku_tidur",
+          "sublabel": [
+            "tidur siang kelamaan",
+            "nggak ngantuk"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "kemarin"
+        }
+      ],
+      "catatan": "Perilaku tidur kemarin tanpa jam/durasi eksplisit."
+    },
+    {
+      "id": "K58",
+      "teks": "td ada konflik sama rekan kerja, kepikiran terus sampe sekarang",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "peristiwa_emosi",
+          "sublabel": [
+            "konflik sama rekan kerja",
+            "kepikiran"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Peristiwa emosi: konflik kerja hari ini."
+    },
+    {
+      "id": "K59",
+      "teks": "hari ini keluarga berkunjung ke rumah, rame dari siang",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "sosial",
+          "sublabel": [
+            "keluarga berkunjung"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "hari_ini"
+        }
+      ],
+      "catatan": "Kegiatan sosial hari ini."
+    },
+    {
+      "id": "K60",
+      "teks": "perasaan pagi ini 3 dari 5, semalam minum vitamin B kompleks jam 20.00",
+      "samar": false,
+      "entri": [
+        {
+          "kelas": "perasaan_pagi",
+          "sublabel": [
+            "perasaan pagi ini 3 dari 5"
+          ],
+          "mulai": null,
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": 3,
+          "acuan": "hari_ini"
+        },
+        {
+          "kelas": "obat_suplemen",
+          "sublabel": [
+            "vitamin B kompleks"
+          ],
+          "mulai": "20:00",
+          "selesai": null,
+          "durasi_menit": null,
+          "intensitas_kata": null,
+          "nilai_skala": null,
+          "acuan": "malam_tadi"
+        }
+      ],
+      "catatan": "Multi-entri beda acuan: perasaan pagi hari ini + suplemen semalam."
+    }
+  ]
+}

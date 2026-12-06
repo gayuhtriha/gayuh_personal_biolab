@@ -1,0 +1,25 @@
+rc 0 0 home /tmp/w-w10repro-yeki2t3s
+LEN /pipelineTests/syncLog 1 2
+VAL /pipelineTests/syncLog[0]/id 1 -> 2
+LEN /syncGate/peringatan 4 3
+VAL /syncGate/peringatan[0] 'S03 Log sinkron terakhir sukses dan durasinya wajar: FAIL' -> 'T08 Pemetaan kategori olahraga (D28): config -> aktivitas, fallback lainnya + unknownType
+VAL /syncGate/peringatan[1] 'T08 Pemetaan kategori olahraga (D28): config -> aktivitas, fallback lainnya + unknownType -> 'T09 Outlier HR di atas ambang config (D29): flag aktivitas & hari, rekor tidak tercemar a
+VAL /syncGate/peringatan[2] 'T09 Outlier HR di atas ambang config (D29): flag aktivitas & hari, rekor tidak tercemar a -> 'SC01 Kontrak skema snapshot (D27): cermin validator Space + aturan tipe checks: FAIL'
+VAL /syncGate/ranAt '2026-11-28T12:00:23.704308+07:00' -> '2026-11-28T12:00:20.464860+07:00'
+VAL /syncGate/syncId 1 -> 2
+LEN /syncLog 1 2
+VAL /syncLog[0]/duration_ms 23704 -> 20464
+LEN /syncLog[0]/endpointIdx 10 8
+VAL /syncLog[0]/fase_durasi '{"backfill": 3778, "finalitas1": 1, "kelengkapan": 2016, "respirasi": 4, "baseline": 34,  -> '{"backfill": 1677, "finalitas1": 1, "kelengkapan": 1817, "respirasi": 3, "baseline": 69, 
+VAL /syncLog[0]/finished_at '2026-11-28T12:00:23.704308+07:00' -> '2026-11-28T12:00:20.464860+07:00'
+VAL /syncLog[0]/id 1 -> 2
+VAL /syncLog[0]/new_records 14 -> 0
+VAL /syncLog[0]/same_records 0 -> 14
+VAL /syncLogEndpoints[3] '/hrv-service/hrv/daily/2026-06-02/2026-08-30' -> '/activitylist-service/activities/search/activities'
+VAL /syncLogEndpoints[4] '/hrv-service/hrv/daily/2026-03-04/2026-06-01' -> '/wellness-service/wellness/bodyBattery/reports/daily'
+VAL /syncLogEndpoints[5] '/activitylist-service/activities/search/activities' -> '/wellness-service/wellness/dailyHeartRate'
+VAL /syncLogEndpoints[6] '/wellness-service/wellness/bodyBattery/reports/daily' -> '/usersummary-service/usersummary/daily'
+VAL /syncLogEndpoints[7] '/wellness-service/wellness/dailyHeartRate' -> '/hrv-service/hrv/daily/2026-11-14/2026-11-28'
+VAL /syncLogEndpoints[8] '/usersummary-service/usersummary/daily' -> '/hrv-service/hrv/daily/2026-06-02/2026-08-30'
+VAL /syncLogEndpoints[9] '/hrv-service/hrv/daily/2026-11-14/2026-11-28' -> '/hrv-service/hrv/daily/2026-03-04/2026-06-01'
+done

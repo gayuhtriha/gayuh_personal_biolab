@@ -1,0 +1,2436 @@
+{
+ "per_hari": {
+  "2026-10-01": {
+   "sampel_valid": 127,
+   "sampel_null": 2,
+   "celah_ge30_menit": 818,
+   "celah_per_blok": {
+    "pagi": 300.0,
+    "siang": 180.0,
+    "sore": 240.0,
+    "malam": 98.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    },
+    "siang": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    },
+    "sore": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 7,
+     "sampel_dalam_blok": 82
+    }
+   }
+  },
+  "2026-10-02": {
+   "sampel_valid": 597,
+   "sampel_null": 7,
+   "celah_ge30_menit": 160,
+   "celah_per_blok": {
+    "pagi": 42.0,
+    "malam": 118.0
+   },
+   "aktivitas_menit": 70,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -23.1,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 119
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -7.8,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 89
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 89
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 91
+    }
+   }
+  },
+  "2026-10-03": {
+   "sampel_valid": 654,
+   "sampel_null": 2,
+   "celah_ge30_menit": 132,
+   "celah_per_blok": {
+    "pagi": 34.0,
+    "malam": 98.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -26.6,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 133
+    },
+    "siang": {
+     "status": "high_drain",
+     "deltaBB": -13.3,
+     "deltaHR": 23,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "high_drain",
+     "deltaBB": -12.1,
+     "deltaHR": 23,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "moderate_drain",
+     "deltaBB": 1.9,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 101
+    }
+   }
+  },
+  "2026-10-04": {
+   "sampel_valid": 564,
+   "sampel_null": 5,
+   "celah_ge30_menit": 264,
+   "celah_per_blok": {
+    "siang": 104.0,
+    "sore": 4.0,
+    "malam": 156.0
+   },
+   "aktivitas_menit": 70,
+   "blok": {
+    "pagi": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 146
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 38
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 98
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 66
+    }
+   }
+  },
+  "2026-10-05": {
+   "sampel_valid": 523,
+   "sampel_null": 4,
+   "celah_ge30_menit": 308,
+   "celah_per_blok": {
+    "pagi": 32.0,
+    "malam": 276.0
+   },
+   "aktivitas_menit": 29,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -22.3,
+     "deltaHR": 23,
+     "sampel_dalam_blok": 134
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -11.4,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 103
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 12
+    }
+   }
+  },
+  "2026-10-06": {
+   "sampel_valid": 650,
+   "sampel_null": 4,
+   "celah_ge30_menit": 84,
+   "celah_per_blok": {
+    "sore": 66.0,
+    "malam": 18.0
+   },
+   "aktivitas_menit": 175,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -22.9,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 140
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -10.9,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 84
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 126
+    }
+   }
+  },
+  "2026-10-07": {
+   "sampel_valid": 620,
+   "sampel_null": 3,
+   "celah_ge30_menit": 168,
+   "celah_per_blok": {
+    "malam": 168.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "floor_depleted",
+     "deltaBB": 0.0,
+     "deltaHR": 24,
+     "sampel_dalam_blok": 142
+    },
+    "siang": {
+     "status": "floor_depleted",
+     "deltaBB": 0.0,
+     "deltaHR": 14,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 66
+    }
+   }
+  },
+  "2026-10-08": {
+   "sampel_valid": 577,
+   "sampel_null": 3,
+   "celah_ge30_menit": 272,
+   "celah_per_blok": {
+    "pagi": 74.0,
+    "malam": 198.0
+   },
+   "aktivitas_menit": 31,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -24.0,
+     "deltaHR": 17,
+     "sampel_dalam_blok": 113
+    },
+    "siang": {
+     "status": "neutral",
+     "deltaBB": -8.0,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 98
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 51
+    }
+   }
+  },
+  "2026-10-09": {
+   "sampel_valid": 589,
+   "sampel_null": 2,
+   "celah_ge30_menit": 218,
+   "celah_per_blok": {
+    "malam": 218.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -15.0,
+     "deltaHR": 27,
+     "sampel_dalam_blok": 140
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -13.0,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -11.3,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 26,
+     "sampel_dalam_blok": 41
+    }
+   }
+  },
+  "2026-10-10": {
+   "sampel_valid": 445,
+   "sampel_null": 4,
+   "celah_ge30_menit": 530,
+   "celah_per_blok": {
+    "pagi": 166.0,
+    "siang": 180.0,
+    "sore": 180.0,
+    "malam": 4.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -22.2,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 67
+    },
+    "siang": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -11.9,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 30
+    },
+    "malam": {
+     "status": "moderate_drain",
+     "deltaBB": -11.2,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 133
+    }
+   }
+  },
+  "2026-10-11": {
+   "sampel_valid": 363,
+   "sampel_null": 3,
+   "celah_ge30_menit": 714,
+   "celah_per_blok": {
+    "pagi": 156.0,
+    "siang": 176.0,
+    "sore": 170.0,
+    "malam": 212.0
+   },
+   "aktivitas_menit": 49,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -23.0,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 72
+    },
+    "siang": {
+     "status": "high_drain",
+     "deltaBB": -12.1,
+     "deltaHR": 26,
+     "sampel_dalam_blok": 2
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 20
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 44
+    }
+   }
+  },
+  "2026-10-12": {
+   "sampel_valid": 627,
+   "sampel_null": 1,
+   "celah_ge30_menit": 66,
+   "celah_per_blok": {
+    "pagi": 66.0
+   },
+   "aktivitas_menit": 1,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -25.6,
+     "deltaHR": 31,
+     "sampel_dalam_blok": 117
+    },
+    "siang": {
+     "status": "high_drain",
+     "deltaBB": -13.2,
+     "deltaHR": 31,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 150
+    }
+   }
+  },
+  "2026-10-13": {
+   "sampel_valid": 441,
+   "sampel_null": 2,
+   "celah_ge30_menit": 198,
+   "celah_per_blok": {
+    "pagi": 90.0,
+    "sore": 64.0,
+    "malam": 44.0
+   },
+   "aktivitas_menit": 117,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 105
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -7.8,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 17,
+     "sampel_dalam_blok": 88
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 113
+    }
+   }
+  },
+  "2026-10-14": {
+   "sampel_valid": 512,
+   "sampel_null": 3,
+   "celah_ge30_menit": 374,
+   "celah_per_blok": {
+    "pagi": 98.0,
+    "sore": 84.0,
+    "malam": 192.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -9.1,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 101
+    },
+    "siang": {
+     "status": "floor_depleted",
+     "deltaBB": 0.0,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 12,
+     "sampel_dalam_blok": 78
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 7,
+     "sampel_dalam_blok": 39
+    }
+   }
+  },
+  "2026-10-15": {
+   "sampel_valid": 506,
+   "sampel_null": 2,
+   "celah_ge30_menit": 414,
+   "celah_per_blok": {
+    "pagi": 96.0,
+    "sore": 88.0,
+    "malam": 230.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -13.7,
+     "deltaHR": 17,
+     "sampel_dalam_blok": 101
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -5.2,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -7.2,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 76
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 20
+    }
+   }
+  },
+  "2026-10-16": {
+   "sampel_valid": 618,
+   "sampel_null": 4,
+   "celah_ge30_menit": 188,
+   "celah_per_blok": {
+    "pagi": 46.0,
+    "sore": 34.0,
+    "malam": 108.0
+   },
+   "aktivitas_menit": 35,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -16.2,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 127
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -12.5,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 88
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 88
+    }
+   }
+  },
+  "2026-10-17": {
+   "sampel_valid": 505,
+   "sampel_null": 2,
+   "celah_ge30_menit": 430,
+   "celah_per_blok": {
+    "pagi": 78.0,
+    "sore": 96.0,
+    "malam": 256.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -19.6,
+     "deltaHR": 14,
+     "sampel_dalam_blok": 111
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -10.3,
+     "deltaHR": 12,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -10.3,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 72
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 10,
+     "sampel_dalam_blok": 7
+    }
+   }
+  },
+  "2026-10-18": {
+   "sampel_valid": 311,
+   "sampel_null": 4,
+   "celah_ge30_menit": 644,
+   "celah_per_blok": {
+    "pagi": 66.0,
+    "siang": 78.0,
+    "sore": 230.0,
+    "malam": 270.0
+   },
+   "aktivitas_menit": 136,
+   "blok": {
+    "pagi": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 117
+    },
+    "siang": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 23,
+     "sampel_dalam_blok": 51
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 5
+    },
+    "malam": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    }
+   }
+  },
+  "2026-10-19": {
+   "sampel_valid": 610,
+   "sampel_null": 2,
+   "celah_ge30_menit": 220,
+   "celah_per_blok": {
+    "pagi": 34.0,
+    "sore": 34.0,
+    "malam": 152.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -15.9,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 133
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -10.5,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -11.0,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 103
+    },
+    "malam": {
+     "status": "moderate_drain",
+     "deltaBB": -1.8,
+     "deltaHR": 14,
+     "sampel_dalam_blok": 59
+    }
+   }
+  },
+  "2026-10-20": {
+   "sampel_valid": 632,
+   "sampel_null": 3,
+   "celah_ge30_menit": 146,
+   "celah_per_blok": {
+    "pagi": 88.0,
+    "sore": 32.0,
+    "malam": 26.0
+   },
+   "aktivitas_menit": 162,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -21.8,
+     "deltaHR": 12,
+     "sampel_dalam_blok": 106
+    },
+    "siang": {
+     "status": "neutral",
+     "deltaBB": -8.5,
+     "deltaHR": 8,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 104
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 122
+    }
+   }
+  },
+  "2026-10-21": {
+   "sampel_valid": 510,
+   "sampel_null": 3,
+   "celah_ge30_menit": 378,
+   "celah_per_blok": {
+    "pagi": 38.0,
+    "sore": 70.0,
+    "malam": 270.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -9.4,
+     "deltaHR": 17,
+     "sampel_dalam_blok": 131
+    },
+    "siang": {
+     "status": "neutral",
+     "deltaBB": 0.5,
+     "deltaHR": 10,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "neutral",
+     "deltaBB": -1.1,
+     "deltaHR": 12,
+     "sampel_dalam_blok": 84
+    },
+    "malam": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    }
+   }
+  },
+  "2026-10-22": {
+   "sampel_valid": 601,
+   "sampel_null": 4,
+   "celah_ge30_menit": 218,
+   "celah_per_blok": {
+    "pagi": 68.0,
+    "malam": 150.0
+   },
+   "aktivitas_menit": 42,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -27.3,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 116
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -11.8,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 95
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 75
+    }
+   }
+  },
+  "2026-10-23": {
+   "sampel_valid": 516,
+   "sampel_null": 4,
+   "celah_ge30_menit": 404,
+   "celah_per_blok": {
+    "pagi": 78.0,
+    "sore": 80.0,
+    "malam": 246.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -23.8,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 111
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -11.3,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 89
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -11.2,
+     "deltaHR": 17,
+     "sampel_dalam_blok": 79
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 7,
+     "sampel_dalam_blok": 12
+    }
+   }
+  },
+  "2026-10-24": {
+   "sampel_valid": 539,
+   "sampel_null": 4,
+   "celah_ge30_menit": 358,
+   "celah_per_blok": {
+    "pagi": 88.0,
+    "sore": 178.0,
+    "malam": 92.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -24.6,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 106
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -11.7,
+     "deltaHR": 14,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -12.9,
+     "deltaHR": 21,
+     "sampel_dalam_blok": 17
+    },
+    "malam": {
+     "status": "recharged",
+     "deltaBB": 16.3,
+     "deltaHR": 5,
+     "sampel_dalam_blok": 101
+    }
+   }
+  },
+  "2026-10-25": {
+   "sampel_valid": 469,
+   "sampel_null": 3,
+   "celah_ge30_menit": 476,
+   "celah_per_blok": {
+    "siang": 30.0,
+    "sore": 202.0,
+    "malam": 244.0
+   },
+   "aktivitas_menit": 319,
+   "blok": {
+    "pagi": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 142
+    },
+    "siang": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 75
+    },
+    "sore": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 28,
+     "sampel_dalam_blok": 19
+    },
+    "malam": {
+     "status": "high_drain",
+     "deltaBB": -8.1,
+     "deltaHR": 23,
+     "sampel_dalam_blok": 13
+    }
+   }
+  },
+  "2026-10-26": {
+   "sampel_valid": 634,
+   "sampel_null": 4,
+   "celah_ge30_menit": 86,
+   "celah_per_blok": {
+    "pagi": 86.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -17.8,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 107
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -6.8,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -5.0,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 94
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": 8.4,
+     "deltaHR": 12,
+     "sampel_dalam_blok": 130
+    }
+   }
+  },
+  "2026-10-27": {
+   "sampel_valid": 632,
+   "sampel_null": 3,
+   "celah_ge30_menit": 172,
+   "celah_per_blok": {
+    "pagi": 96.0,
+    "sore": 62.0,
+    "malam": 14.0
+   },
+   "aktivitas_menit": 248,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -24.1,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 102
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -9.3,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 87
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 128
+    }
+   }
+  },
+  "2026-10-28": {
+   "sampel_valid": 661,
+   "sampel_null": 3,
+   "celah_ge30_menit": 58,
+   "celah_per_blok": {
+    "pagi": 58.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "neutral",
+     "deltaBB": -1.8,
+     "deltaHR": 12,
+     "sampel_dalam_blok": 121
+    },
+    "siang": {
+     "status": "floor_depleted",
+     "deltaBB": 0.0,
+     "deltaHR": 10,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 6,
+     "sampel_dalam_blok": 150
+    }
+   }
+  },
+  "2026-10-29": {
+   "sampel_valid": 597,
+   "sampel_null": 3,
+   "celah_ge30_menit": 218,
+   "celah_per_blok": {
+    "pagi": 30.0,
+    "sore": 66.0,
+    "malam": 122.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -22.7,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 121
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -10.2,
+     "deltaHR": 21,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -9.7,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 87
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 12,
+     "sampel_dalam_blok": 74
+    }
+   }
+  },
+  "2026-10-30": {
+   "sampel_valid": 618,
+   "sampel_null": 3,
+   "celah_ge30_menit": 202,
+   "celah_per_blok": {
+    "pagi": 40.0,
+    "malam": 162.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -21.3,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 130
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -11.9,
+     "deltaHR": 17,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -11.7,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 104
+    },
+    "malam": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 14,
+     "sampel_dalam_blok": 69
+    }
+   }
+  },
+  "2026-10-31": {
+   "sampel_valid": 611,
+   "sampel_null": 2,
+   "celah_ge30_menit": 194,
+   "celah_per_blok": {
+    "malam": 194.0
+   },
+   "aktivitas_menit": 169,
+   "blok": {
+    "pagi": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 10,
+     "sampel_dalam_blok": 138
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 53
+    }
+   }
+  },
+  "2026-11-01": {
+   "sampel_valid": 360,
+   "sampel_null": 4,
+   "celah_ge30_menit": 658,
+   "celah_per_blok": {
+    "pagi": 152.0,
+    "siang": 120.0,
+    "sore": 116.0,
+    "malam": 270.0
+   },
+   "aktivitas_menit": 48,
+   "blok": {
+    "pagi": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 74
+    },
+    "siang": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 26,
+     "sampel_dalam_blok": 30
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 21,
+     "sampel_dalam_blok": 62
+    },
+    "malam": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    }
+   }
+  },
+  "2026-11-02": {
+   "sampel_valid": 502,
+   "sampel_null": 2,
+   "celah_ge30_menit": 424,
+   "celah_per_blok": {
+    "pagi": 78.0,
+    "sore": 76.0,
+    "malam": 270.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -22.1,
+     "deltaHR": 27,
+     "sampel_dalam_blok": 109
+    },
+    "siang": {
+     "status": "high_drain",
+     "deltaBB": -12.3,
+     "deltaHR": 29,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 24,
+     "sampel_dalam_blok": 82
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    }
+   }
+  },
+  "2026-11-03": {
+   "sampel_valid": 626,
+   "sampel_null": 5,
+   "celah_ge30_menit": 180,
+   "celah_per_blok": {
+    "pagi": 66.0,
+    "siang": 14.0,
+    "sore": 64.0,
+    "malam": 36.0
+   },
+   "aktivitas_menit": 196,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -14.9,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 117
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -9.6,
+     "deltaHR": 17,
+     "sampel_dalam_blok": 81
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 71
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 132
+    }
+   }
+  },
+  "2026-11-04": {
+   "sampel_valid": 555,
+   "sampel_null": 3,
+   "celah_ge30_menit": 284,
+   "celah_per_blok": {
+    "sore": 82.0,
+    "malam": 202.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -6.5,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 139
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -2.3,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "neutral",
+     "deltaBB": -2.7,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 79
+    },
+    "malam": {
+     "status": "recharged",
+     "deltaBB": 5.7,
+     "deltaHR": 8,
+     "sampel_dalam_blok": 34
+    }
+   }
+  },
+  "2026-11-05": {
+   "sampel_valid": 563,
+   "sampel_null": 2,
+   "celah_ge30_menit": 314,
+   "celah_per_blok": {
+    "pagi": 36.0,
+    "sore": 36.0,
+    "malam": 242.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -18.9,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 132
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -13.0,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -9.2,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 102
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 14
+    }
+   }
+  },
+  "2026-11-06": {
+   "sampel_valid": 580,
+   "sampel_null": 7,
+   "celah_ge30_menit": 262,
+   "celah_per_blok": {
+    "pagi": 50.0,
+    "malam": 212.0
+   },
+   "aktivitas_menit": 37,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -19.1,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 125
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -12.1,
+     "deltaHR": 17,
+     "sampel_dalam_blok": 89
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 97
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 44
+    }
+   }
+  },
+  "2026-11-07": {
+   "sampel_valid": 609,
+   "sampel_null": 4,
+   "celah_ge30_menit": 194,
+   "celah_per_blok": {
+    "pagi": 36.0,
+    "malam": 158.0
+   },
+   "aktivitas_menit": 153,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 132
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 89
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 92
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 71
+    }
+   }
+  },
+  "2026-11-08": {
+   "sampel_valid": 403,
+   "sampel_null": 7,
+   "celah_ge30_menit": 502,
+   "celah_per_blok": {
+    "pagi": 144.0,
+    "siang": 120.0,
+    "malam": 238.0
+   },
+   "aktivitas_menit": 64,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 31,
+     "sampel_dalam_blok": 69
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 17,
+     "sampel_dalam_blok": 30
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 96
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 27
+    }
+   }
+  },
+  "2026-11-09": {
+   "sampel_valid": 489,
+   "sampel_null": 3,
+   "celah_ge30_menit": 418,
+   "celah_per_blok": {
+    "pagi": 62.0,
+    "sore": 86.0,
+    "malam": 270.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -22.9,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 111
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -8.0,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -6.8,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 77
+    },
+    "malam": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    }
+   }
+  },
+  "2026-11-10": {
+   "sampel_valid": 656,
+   "sampel_null": 3,
+   "celah_ge30_menit": 128,
+   "celah_per_blok": {
+    "pagi": 80.0,
+    "malam": 48.0
+   },
+   "aktivitas_menit": 242,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -26.5,
+     "deltaHR": 23,
+     "sampel_dalam_blok": 110
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -12.0,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 126
+    }
+   }
+  },
+  "2026-11-11": {
+   "sampel_valid": 485,
+   "sampel_null": 9,
+   "celah_ge30_menit": 412,
+   "celah_per_blok": {
+    "siang": 34.0,
+    "sore": 130.0,
+    "malam": 248.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "neutral",
+     "deltaBB": -1.7,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 137
+    },
+    "siang": {
+     "status": "floor_depleted",
+     "deltaBB": 0.0,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 71
+    },
+    "sore": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 7,
+     "sampel_dalam_blok": 55
+    },
+    "malam": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 8
+    }
+   }
+  },
+  "2026-11-12": {
+   "sampel_valid": 508,
+   "sampel_null": 2,
+   "celah_ge30_menit": 402,
+   "celah_per_blok": {
+    "pagi": 48.0,
+    "sore": 84.0,
+    "malam": 270.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -15.7,
+     "deltaHR": 21,
+     "sampel_dalam_blok": 126
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -11.1,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -7.2,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 78
+    },
+    "malam": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    }
+   }
+  },
+  "2026-11-13": {
+   "sampel_valid": 545,
+   "sampel_null": 3,
+   "celah_ge30_menit": 312,
+   "celah_per_blok": {
+    "pagi": 58.0,
+    "malam": 254.0
+   },
+   "aktivitas_menit": 49,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -27.0,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 121
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -14.3,
+     "deltaHR": 17,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 23
+    }
+   }
+  },
+  "2026-11-14": {
+   "sampel_valid": 442,
+   "sampel_null": 10,
+   "celah_ge30_menit": 480,
+   "celah_per_blok": {
+    "pagi": 60.0,
+    "sore": 132.0,
+    "malam": 288.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -23.8,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 120
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -11.5,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 88
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -8.8,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 25
+    },
+    "malam": {
+     "status": "moderate_drain",
+     "deltaBB": -6.4,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 1
+    }
+   }
+  },
+  "2026-11-15": {
+   "sampel_valid": 334,
+   "sampel_null": 2,
+   "celah_ge30_menit": 738,
+   "celah_per_blok": {
+    "pagi": 48.0,
+    "siang": 180.0,
+    "sore": 240.0,
+    "malam": 270.0
+   },
+   "aktivitas_menit": 133,
+   "blok": {
+    "pagi": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 114
+    },
+    "siang": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    },
+    "sore": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    },
+    "malam": {
+     "status": "moderate_drain",
+     "deltaBB": -12.6,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    }
+   }
+  },
+  "2026-11-16": {
+   "sampel_valid": 500,
+   "sampel_null": 2,
+   "celah_ge30_menit": 404,
+   "celah_per_blok": {
+    "pagi": 90.0,
+    "sore": 56.0,
+    "malam": 258.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -21.8,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 105
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -9.1,
+     "deltaHR": 8,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -9.4,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 92
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 6,
+     "sampel_dalam_blok": 6
+    }
+   }
+  },
+  "2026-11-17": {
+   "sampel_valid": 603,
+   "sampel_null": 3,
+   "celah_ge30_menit": 198,
+   "celah_per_blok": {
+    "pagi": 90.0,
+    "malam": 108.0
+   },
+   "aktivitas_menit": 133,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -20.7,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 105
+    },
+    "siang": {
+     "status": "neutral",
+     "deltaBB": -8.4,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 97
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 96
+    }
+   }
+  },
+  "2026-11-18": {
+   "sampel_valid": 557,
+   "sampel_null": 3,
+   "celah_ge30_menit": 264,
+   "celah_per_blok": {
+    "pagi": 96.0,
+    "sore": 90.0,
+    "malam": 78.0
+   },
+   "aktivitas_menit": 170,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -18.5,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 102
+    },
+    "siang": {
+     "status": "neutral",
+     "deltaBB": 0.4,
+     "deltaHR": 8,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 9,
+     "sampel_dalam_blok": 75
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 96
+    }
+   }
+  },
+  "2026-11-19": {
+   "sampel_valid": 564,
+   "sampel_null": 3,
+   "celah_ge30_menit": 308,
+   "celah_per_blok": {
+    "pagi": 124.0,
+    "malam": 184.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -10.1,
+     "deltaHR": 21,
+     "sampel_dalam_blok": 88
+    },
+    "siang": {
+     "status": "neutral",
+     "deltaBB": -6.7,
+     "deltaHR": 9,
+     "sampel_dalam_blok": 88
+    },
+    "sore": {
+     "status": "recharged",
+     "deltaBB": 4.6,
+     "deltaHR": 6,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 4,
+     "sampel_dalam_blok": 58
+    }
+   }
+  },
+  "2026-11-20": {
+   "sampel_valid": 643,
+   "sampel_null": 2,
+   "celah_ge30_menit": 154,
+   "celah_per_blok": {
+    "pagi": 32.0,
+    "malam": 122.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -19.7,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 134
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -11.8,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -9.0,
+     "deltaHR": 12,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "neutral",
+     "deltaBB": null,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 89
+    }
+   }
+  },
+  "2026-11-21": {
+   "sampel_valid": 502,
+   "sampel_null": 5,
+   "celah_ge30_menit": 360,
+   "celah_per_blok": {
+    "sore": 94.0,
+    "malam": 266.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -12.8,
+     "deltaHR": 12,
+     "sampel_dalam_blok": 142
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -13.5,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -14.5,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 64
+    },
+    "malam": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 25,
+     "sampel_dalam_blok": 2
+    }
+   }
+  },
+  "2026-11-22": {
+   "sampel_valid": 262,
+   "sampel_null": 4,
+   "celah_ge30_menit": 818,
+   "celah_per_blok": {
+    "pagi": 142.0,
+    "siang": 180.0,
+    "sore": 238.0,
+    "malam": 258.0
+   },
+   "aktivitas_menit": 45,
+   "blok": {
+    "pagi": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 79
+    },
+    "siang": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 1
+    },
+    "malam": {
+     "status": "moderate_drain",
+     "deltaBB": -8.1,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 2
+    }
+   }
+  },
+  "2026-11-23": {
+   "sampel_valid": 528,
+   "sampel_null": 5,
+   "celah_ge30_menit": 318,
+   "celah_per_blok": {
+    "pagi": 30.0,
+    "malam": 288.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -26.6,
+     "deltaHR": 23,
+     "sampel_dalam_blok": 135
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -9.6,
+     "deltaHR": 9,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -11.4,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 28,
+     "sampel_dalam_blok": 6
+    }
+   }
+  },
+  "2026-11-24": {
+   "sampel_valid": 640,
+   "sampel_null": 2,
+   "celah_ge30_menit": 160,
+   "celah_per_blok": {
+    "pagi": 46.0,
+    "sore": 90.0,
+    "malam": 24.0
+   },
+   "aktivitas_menit": 208,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -25.8,
+     "deltaHR": 23,
+     "sampel_dalam_blok": 127
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -11.4,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 75
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 123
+    }
+   }
+  },
+  "2026-11-25": {
+   "sampel_valid": 475,
+   "sampel_null": 5,
+   "celah_ge30_menit": 406,
+   "celah_per_blok": {
+    "pagi": 56.0,
+    "sore": 80.0,
+    "malam": 270.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -1.6,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 110
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": 4.2,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -2.4,
+     "deltaHR": 13,
+     "sampel_dalam_blok": 80
+    },
+    "malam": {
+     "status": "no_wear",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 0
+    }
+   }
+  },
+  "2026-11-26": {
+   "sampel_valid": 505,
+   "sampel_null": 4,
+   "celah_ge30_menit": 350,
+   "celah_per_blok": {
+    "sore": 82.0,
+    "malam": 268.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -6.6,
+     "deltaHR": 18,
+     "sampel_dalam_blok": 140
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -11.8,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -10.9,
+     "deltaHR": 11,
+     "sampel_dalam_blok": 79
+    },
+    "malam": {
+     "status": "moderate_drain",
+     "deltaBB": -14.9,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 1
+    }
+   }
+  },
+  "2026-11-27": {
+   "sampel_valid": 593,
+   "sampel_null": 3,
+   "celah_ge30_menit": 248,
+   "celah_per_blok": {
+    "pagi": 74.0,
+    "malam": 174.0
+   },
+   "aktivitas_menit": 46,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -28.1,
+     "deltaHR": 22,
+     "sampel_dalam_blok": 113
+    },
+    "siang": {
+     "status": "high_drain",
+     "deltaBB": -13.4,
+     "deltaHR": 24,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "excluded",
+     "deltaBB": null,
+     "deltaHR": null,
+     "sampel_dalam_blok": 60
+    }
+   }
+  },
+  "2026-11-28": {
+   "sampel_valid": 387,
+   "sampel_null": 7,
+   "celah_ge30_menit": 562,
+   "celah_per_blok": {
+    "pagi": 154.0,
+    "siang": 4.0,
+    "sore": 144.0,
+    "malam": 260.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": -17.5,
+     "deltaHR": 20,
+     "sampel_dalam_blok": 74
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -12.3,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 87
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -12.0,
+     "deltaHR": 14,
+     "sampel_dalam_blok": 35
+    },
+    "malam": {
+     "status": "high_drain",
+     "deltaBB": -5.1,
+     "deltaHR": 24,
+     "sampel_dalam_blok": 4
+    }
+   }
+  },
+  "2026-11-29": {
+   "sampel_valid": 305,
+   "sampel_null": 7,
+   "celah_ge30_menit": 766,
+   "celah_per_blok": {
+    "pagi": 86.0,
+    "siang": 178.0,
+    "sore": 214.0,
+    "malam": 288.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -34.2,
+     "deltaHR": 34,
+     "sampel_dalam_blok": 101
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -13.8,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 1
+    },
+    "sore": {
+     "status": "high_drain",
+     "deltaBB": -12.5,
+     "deltaHR": 24,
+     "sampel_dalam_blok": 2
+    },
+    "malam": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 23,
+     "sampel_dalam_blok": 2
+    }
+   }
+  },
+  "2026-11-30": {
+   "sampel_valid": 521,
+   "sampel_null": 2,
+   "celah_ge30_menit": 290,
+   "celah_per_blok": {
+    "pagi": 84.0,
+    "malam": 206.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "high_drain",
+     "deltaBB": -24.5,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 108
+    },
+    "siang": {
+     "status": "moderate_drain",
+     "deltaBB": -10.9,
+     "deltaHR": 16,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "moderate_drain",
+     "deltaBB": -12.1,
+     "deltaHR": 15,
+     "sampel_dalam_blok": 105
+    },
+    "malam": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 19,
+     "sampel_dalam_blok": 38
+    }
+   }
+  },
+  "2026-12-01": {
+   "sampel_valid": 639,
+   "sampel_null": 2,
+   "celah_ge30_menit": 156,
+   "celah_per_blok": {
+    "pagi": 36.0,
+    "sore": 78.0,
+    "malam": 42.0
+   },
+   "aktivitas_menit": 0,
+   "blok": {
+    "pagi": {
+     "status": "moderate_drain",
+     "deltaBB": null,
+     "deltaHR": 21,
+     "sampel_dalam_blok": 132
+    },
+    "siang": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 24,
+     "sampel_dalam_blok": 90
+    },
+    "sore": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 29,
+     "sampel_dalam_blok": 81
+    },
+    "malam": {
+     "status": "high_drain",
+     "deltaBB": null,
+     "deltaHR": 86,
+     "sampel_dalam_blok": 114
+    }
+   }
+  }
+ },
+ "agregat": {
+  "v1_status_62hari": {
+   "no_wear": 13,
+   "neutral": 29,
+   "high_drain": 52,
+   "moderate_drain": 102,
+   "excluded": 44,
+   "floor_depleted": 5,
+   "recharged": 3
+  },
+  "v1_per_blok": {
+   "pagi": {
+    "no_wear": 1,
+    "high_drain": 32,
+    "excluded": 6,
+    "floor_depleted": 1,
+    "moderate_drain": 19,
+    "neutral": 3
+   },
+   "siang": {
+    "no_wear": 4,
+    "moderate_drain": 39,
+    "high_drain": 8,
+    "floor_depleted": 4,
+    "neutral": 6,
+    "excluded": 1
+   },
+   "sore": {
+    "no_wear": 2,
+    "moderate_drain": 34,
+    "high_drain": 5,
+    "excluded": 14,
+    "neutral": 6,
+    "recharged": 1
+   },
+   "malam": {
+    "neutral": 14,
+    "excluded": 23,
+    "moderate_drain": 10,
+    "high_drain": 7,
+    "no_wear": 6,
+    "recharged": 2
+   }
+  },
+  "persen_merah_kuning_dari_terevaluasi": 75.5,
+  "penggerak_klasifikasi": {
+   "high_drain/BB": 23,
+   "moderate_drain/HR": 44,
+   "high_drain/HR": 22,
+   "high_drain/BB+HR": 7,
+   "moderate_drain/BB+HR": 50,
+   "moderate_drain/BB": 8
+  },
+  "deltaBB_none_dari_terevaluasi": 52,
+  "deltaHR_persentil": {
+   "10": 10,
+   "25": 13,
+   "50": 16,
+   "75": 20,
+   "90": 24
+  },
+  "deltaHR_le_12_persen": 22.2,
+  "deltaBB_median_per_blok": {
+   "pagi": -21.6,
+   "siang": -10.9,
+   "sore": -10.3,
+   "malam": -5.8
+  },
+  "sampel_blok_terevaluasi_median": 90,
+  "sampel_blok_kurang_dari_10_persen": 8.9,
+  "celah_menit_per_jam_62hari": {
+   "6": 1610,
+   "7": 1316,
+   "8": 152,
+   "9": 452,
+   "10": 576,
+   "11": 478,
+   "12": 570,
+   "13": 530,
+   "14": 588,
+   "15": 604,
+   "16": 1064,
+   "17": 2090,
+   "18": 2488,
+   "19": 2716,
+   "20": 2552,
+   "21": 2094,
+   "22": 702
+  },
+  "pangsa_celah_malam_rata2": 0.534,
+  "pangsa_celah_jamkerja_rata2": 0.466,
+  "sampel_terakhir_umum": [
+   [
+    "23:58",
+    57
+   ],
+   [
+    "23:48",
+    1
+   ],
+   [
+    "22:46",
+    1
+   ],
+   [
+    "20:50",
+    1
+   ],
+   [
+    "19:04",
+    1
+   ]
+  ]
+ },
+ "usersummary_hari_tersedia": 62,
+ "usersummary_contoh": {
+  "2026-11-28": {
+   "averageStressLevel": 24,
+   "stressDuration": 10800,
+   "restStressDuration": 27960,
+   "activityStressDuration": 4320,
+   "uncategorizedStressDuration": 31620,
+   "lowStressDuration": 6900,
+   "mediumStressDuration": 2760,
+   "highStressDuration": 1140,
+   "totalStressDuration": 74700,
+   "measurableAwakeDuration": 23760,
+   "measurableAsleepDuration": 19320,
+   "stressQualifier": "UNKNOWN"
+  },
+  "2026-11-30": {
+   "averageStressLevel": 21,
+   "stressDuration": 16560,
+   "restStressDuration": 38880,
+   "activityStressDuration": 5460,
+   "uncategorizedStressDuration": 23820,
+   "lowStressDuration": 12180,
+   "mediumStressDuration": 2760,
+   "highStressDuration": 1620,
+   "totalStressDuration": 84720,
+   "measurableAwakeDuration": 43560,
+   "measurableAsleepDuration": 17340,
+   "stressQualifier": "BALANCED"
+  },
+  "2026-12-01": {
+   "averageStressLevel": 34,
+   "stressDuration": 26160,
+   "restStressDuration": 27360,
+   "activityStressDuration": 15900,
+   "uncategorizedStressDuration": 16080,
+   "lowStressDuration": 10860,
+   "mediumStressDuration": 9000,
+   "highStressDuration": 6300,
+   "totalStressDuration": 85500,
+   "measurableAwakeDuration": 51360,
+   "measurableAsleepDuration": 18060,
+   "stressQualifier": "BALANCED"
+  }
+ },
+ "pangsa_stres_sedang_tinggi_dari_terukur_median": 0.086
+}

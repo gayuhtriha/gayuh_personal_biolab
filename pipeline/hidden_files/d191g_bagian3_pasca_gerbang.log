@@ -1,0 +1,18 @@
+=== Pemeriksaan sesudah gerbang penutup (D191-G Bagian 3) ===
+manifest OK — kode sesuai deploy terakhir
+EXIT check-manifest=0
+[LULUS] KESEGARAN LOG BELAJAR — RUN_LOG & LEARNING_DIGEST ada dan RUN_LOG terurai
+    RUN_LOG.jsonl: ada, umur berkas 3 menit
+    LEARNING_DIGEST.md: ada, umur berkas 10 menit
+    RUN_LOG terurai: 167 entri, terakhir run_id d191g-bagian1-data-ingestion-20261206
+EXIT kesegaran-log= 0
+--- status_backup_github.json kini:
+{
+  "waktuPush": null,
+  "hashMain": "cc15ffcb8b0d9c2aab58dc0aab6ff0109a6d23b3",
+  "hashStateLengkap": "abd86cfada15963557ac0413caf4472eae0e9c1b",
+  "jumlahBerkas": 2035,
+  "lolosPindaiToken": true,
+  "status": "belum-terkonfigurasi",
+  "pesan": "berkas token belum ada di ~/.config/biolab_github/pat_token; komit lokal siap, dorong ditunda"
+}

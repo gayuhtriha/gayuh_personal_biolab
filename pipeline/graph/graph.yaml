@@ -1,0 +1,434 @@
+# Catatan Agen ke-10 (2026-12-02, hanya komentar + layer agen —
+# node/edge/anchor TIDAK berubah): agen ai-engineer-insight
+# dibentuk (D91-G) sebagai pendukung PENGUSUL + PENEMU tanpa node
+# produksi, sejajar research-development. Siklus analisisnya
+# terpicu setiap sinkron manual selesai (D89-G) dan oleh
+# peristiwa taksonomi D90-G — TANPA cron. Modul hitung
+# analisis_pasca_olahraga.py (D92-G) berjalan di dalam node
+# computation yang sudah ada, sama seperti modul Gelombang 1/2/5.
+# Catatan Gelombang 3 (2026-12-02, hanya komentar — node/edge/anchor
+# TIDAK berubah): node modul ambient kini menjalankan cara baru
+# "Beban di luar olahraga" (ambient_strain_v2.py; D68-G..D74-G);
+# modul cara lama diarsipkan ke arsip/ambient_strain_v1.py dan
+# tidak lagi terhubung ke pipeline. Edge data baru yang nyata:
+# raw store -> seri detak + tanda tak-terbaca (hr_unreadable) kini
+# mengalir pada setiap sinkron, bukan pengisian khusus.
+# Catatan Gelombang 4 (2026-12-02, hanya komentar — node/edge/anchor
+# TIDAK berubah): pensiun tes cara lama T27/T28/T31/T32/T33 (D75-G);
+# perbaikan audit algoritma FIX-1/FIX-2/FIX-3 + A-02/A-03/A-20/A-21/
+# A-24/A-25/A-31/A-32/A-36 (D77-G..D81-G, D83-G); agregat bulanan
+# kanonis median (D82-G); kontrak jembatan Lapisan 3 diterbitkan node
+# guardrails sebagai sub-blok aiGuardrails.jembatanLapisan3 dan tiga
+# perintah baca query_history (--tren/--banding/--distribusi) menjadi
+# edge resmi yang bisa dipicu perute chat (D84-G).
+# ============================================================================
+# GRAPH RESMI — Gayuh BioLab Graph (Graph Engineering)
+# ============================================================================
+# Salinan baru dari Gayuh BioLab (gayuh-garmin-health-base / garmin_base),
+# dibuat 2026-12-02 atas permintaan user: "Cadangkan dan buat salinan space
+# dan semua data untuk dibuat baru untuk project gayuh bio lab yang sama
+# dengan menggunakan system graph engineering".
+# Produksi lama TIDAK diubah. Pipeline salinan: ~/workspace/garmin_base_graph/
+# Dokumen pendamping: docs/LAPORAN_GRAPH_ENGINEERING.md
+#
+# Kaidah membaca (sama seperti graph WA Content Factory):
+#   * Edge hanya digambar bila node tujuan BENAR-BENAR membaca output
+#     node sumber (Uji Edge). Penjadwalan cron / sync.py sebagai Router
+#     BUKAN edge data.
+#   * Graph per run sinkron adalah DAG. Satu-satunya siklus sah adalah
+#     Feedback Edge terbatas (followup susulan & gate karantina) dan
+#     loop ANTAR-run (Diagnostik -> perbaikan -> run berikutnya).
+#   * Anchor TIDAK boleh diubah/dilonggarkan agen mana pun selama run.
+#     Perubahan anchor hanya lewat DECISION_NEEDED ke user (Human Gate).
+# ============================================================================
+
+graph:
+  id: "gayuh-biolab-graph"
+  versi: "1.2"
+  tanggal: "2026-12-05"
+  riwayat_versi: "1.0 definisi graph awal (23 node, 27 edge, anchor A1-A10). 1.1 menambahkan layer multi-agen (bagian layer_multiagen di bawah) atas permintaan user untuk sistem multi-agen lengkap; node, edge, dan 10 anchor TIDAK berubah dari 1.0. 1.2 (D169-G, Transformasi v3.0 WP-10): mencatat arsitektur akhir — basis data pendamping series.db di samping history.db, kontrak istimewa execPipelineTool (operasi tanpa-shell berdaftar-putih), arsitektur FeaturePlugin FP-01..FP-07 + registri pusat feature_plugin.py, tabel materialisasi derived_daily, tabel kalibrasi bertanggal parameter_epochs; teks usang Jangkar A3 dan A4 diperbaiki ke keadaan saat ini; aturan jendela cron D12 DICABUT dari salinan ini (salinan tanpa cron, sesuai D169-G); amplop MSG-GBG tidak lagi wajib untuk koordinasi internal rutin (R-DEV-12)."
+  sumber_salinan:
+    space_asal: "gayuh-garmin-health-base (Gayuh BioLab, space_id 54c0a7fd-afb2-46d7-95b9-94754a84d430)"
+    pipeline_asal: "~/workspace/garmin_base/ (config v6, schemaVersion 7, snapshot asOf 2026-12-01T21:29:40+07:00)"
+    cadangan: "~/workspace/garmin_base_backup_graph_pre/ (combined SHA-256 excl. __pycache__: d7efc525cce622547462b4f2b1fa0f279a301ca62ee4a643e422180317631afa, 867 file, IDENTIK)"
+    bundel_zip: "~/workspace/gayuh_biolab_graph_backup_20261202.zip (22.363.711 byte, SHA-256 f3050408204f861850acd8dd1b900418306a486497d1ee53fd19bdab76267dec)"
+  tujuan: >-
+    Menjalankan pipeline kesehatan personal yang sama dengan Gayuh BioLab
+    produksi — tarik data Garmin Personal API, simpan ke history.db sebagai
+    satu-satunya sumber kebenaran, hitung semua angka dengan kode, terbitkan
+    snapshot.json yang lolos gerbang, tampilkan di Space, dan jawab Tanya AI
+    dengan prinsip 3 lapis — tetapi digambar dan diatur sebagai GRAPH:
+    executor yang independen berjalan fan-out, hasil penting hanya mengalir
+    lewat verifier/anchor, dan Space hanya menerima snapshot yang LULUS gate.
+  mode: >-
+    DEFINISI + ATURAN DOKUMEN (Fase awal salinan). Runtime saat ini tetap
+    Python serial di dalam build_snapshot.py / sync.py — fan-out di graph
+    ini adalah dependensi NYATA yang terbukti dari bacaan kode (semua
+    modul fan-out hanya membaca history.db, tidak saling membaca), bukan
+    klaim paralelisme runtime. Eksekusi paralel sejati adalah pekerjaan
+    fase berikutnya, hanya lewat keputusan user.
+
+  batas:
+    maks_putaran_feedback:
+      followup_susulan_per_hari: 4        # config susulan: interval 30 mnt, batas pagi 10:00
+      gate_karantina: 0                   # gate GAGAL = snapshot kandidat diblokir, BUKAN di-loop sampai lulus
+    berhenti_jika: >-
+      snapshot kandidat LULUS semua anchor + gate lalu diterbitkan, ATAU
+      gate GAGAL dan kandidat masuk blocked/ (produksi lama tidak tertimpa), ATAU
+      followup memutuskan berhenti (tidur+HRV hari ini sudah ada / maks percobaan tercapai)
+    jendela_larangan_deploy: "TIDAK ADA — D12 dicabut dari salinan ini oleh D169-G (salinan pengembangan tanpa cron otomatis; aturan jendela cron hanya berlaku untuk produksi)"
+    konkurensi_awal: >-
+      1 run sinkron pada satu waktu (sync.lock). Fan-out hitung bersifat
+      logis/dokumenter dulu; jangan lebarkan ke paralel runtime sebelum
+      perilaku & hasil identik teramati pada run serial.
+
+  anchors:
+    - id: "A1"
+      nama: "Satu sumber kebenaran — history.db (D1)"
+      isi: "Semua perhitungan (agregat, rekor, insight, label, baseline) dihitung pipeline Python dari history.db. Space hanya menampilkan & memformat."
+      dapat_diubah_oleh_agen: false
+    - id: "A2"
+      nama: "Kontrak skema snapshot — schema_contract.py (SC01)"
+      isi: "snapshot.json wajib schemaVersion 10 (daftar-putih ketat, 62 kunci tingkat atas termasuk blok perangkat, blok petaPanasDetakJam dan 7 blok plugin) dan lolos validate_snapshot. Blok wajib termasuk dailyHistoryCompact, monthlyAggregates, baselines, ambientStrain, physicalStrainNeuralRecovery, sportsSummary7d, healthRecords, lifeEvents, aiGuardrails, petaPanasDetakJam."
+      dapat_diubah_oleh_agen: false
+    - id: "A3"
+      nama: "Suite tes pipeline — tests_pipeline.py (gerbang Diagnostik)"
+      isi: "Suite pipeline tests_pipeline.py (162 tes: invarian live + penuh) dan suite hermetik tests_hermetik.py atas fikstur sintetis wajib 0 FAIL pada gerbang master; tes tidak boleh dilemahkan / nilai acuan tidak boleh diubah agar lulus — penyelarasan ekspektasi hanya sah bila perilaku resmi berubah oleh keputusan tercatat, dengan alasan tertulis per tes."
+      dapat_diubah_oleh_agen: false
+    - id: "A4"
+      nama: "Kalibrasi salinan — config.json v9 via config_store.py"
+      isi: "hrMaks 195 bpm, hrOutlierBatas 200 bpm, siang_standar_jam 7.0, kebutuhanTidurJam 8. Hanya berubah lewat Pengaturan oleh user / keputusan eksplisit, tercatat di config_history."
+      dapat_diubah_oleh_agen: false
+    - id: "A5"
+      nama: "Kerahasiaan kredensial"
+      isi: "API key/token Garmin & Gemini tidak pernah muncul di UI, console, log, data mentah tersimpan, snapshot, atau konteks AI chat. Gemini key hanya di localStorage browser user."
+      dapat_diubah_oleh_agen: false
+    - id: "A6"
+      nama: "Prinsip data 3 lapis untuk jawaban & AI"
+      isi: "Lapis 1: 14 hari terakhir untuk keputusan harian saja. Lapis 2: agregat bulanan untuk tren. Lapis 3: query deterministik ke history.db penuh (sejak 2026-10-01) untuk tanggal di luar jendela / bulan / 'tahun ini' / rekor — sebut angka + tanggal asal; bila tidak ada data, katakan jujur."
+      dapat_diubah_oleh_agen: false
+    - id: "A7"
+      nama: "Lantai faktual AI (berlaku di semua mode, termasuk Unhinged)"
+      isi: "Semua angka dihitung kode, tidak pernah diestimasi model. Metrik yang tidak diekspos API (mis. Training Readiness) = tidak tersedia. Lab/MCU yang belum tercatat = 'belum tercatat'. Simpan MCU/lab hanya lewat preview + konfirmasi eksplisit user."
+      dapat_diubah_oleh_agen: false
+    - id: "A8"
+      nama: "Aturan tampilan"
+      isi: "UI Bahasa Indonesia, format angka Indonesia, zona waktu Asia/Jakarta, 0 emoji, ikon lucide strokeWidth 1.75."
+      dapat_diubah_oleh_agen: false
+    - id: "A9"
+      nama: "Gerbang deploy & manifest kode — deploy_tools.py + code_manifest.json + close_round_gate.py"
+      isi: "Deploy/sinkron hanya bila manifest cocok dan tidak ada deploy in-progress; snapshot disimpan hanya jika sync.py exit 0; kandidat gagal masuk blocked/, bukan menimpa snapshot baik terakhir."
+      dapat_diubah_oleh_agen: false
+    - id: "A10"
+      nama: "Nilai Fakta Acuan hanya di Diagnostik"
+      isi: "Nilai acuan referensi dipakai hanya di tes Diagnostik, tidak pernah di-hardcode di UI."
+      dapat_diubah_oleh_agen: false
+
+  nodes:
+    - id: "cron-trigger"
+      peran: "ROUTER"
+      jenis: "jadwal (06:30 / 12:30 / 21:30 WIB untuk produksi; salinan Graph BELUM punya cron aktif — menunggu keputusan user)"
+      tugas: "Memicu run sinkron; bukan mata rantai data"
+      input: "waktu"
+      output: "penugasan run ke sync-orchestrator"
+      wilayah_kerja: "jadwal saja"
+    - id: "sync-orchestrator"
+      peran: "ROUTER"
+      peran_tambahan: ["SUPERVISOR"]
+      jenis: "kode deterministik — sync.py"
+      tugas: "Lock (sync.lock), cek manifest & deploy in-progress, staging, pemanggilan fetch & build, keputusan gate, karantina blocked/, tulis sync_status.json & followup"
+      input: "penugasan run, sync_status sebelumnya"
+      output: "run terkoordinasi, status akhir, keputusan followup"
+      wilayah_kerja: "staging + status + blocked/ (satu-satunya penulis transisi run)"
+    - id: "garmin-fetch"
+      peran: "EXECUTOR"
+      jenis: "kode — garmin_helper.py (salinan lokal, D8) via Garmin Personal API"
+      tugas: "Tarik data wellness & aktivitas Garmin untuk jendela sinkron"
+      input: "jendela tanggal dari orchestrator (kredensial dari vault konektor, tidak pernah dicatat)"
+      output: "respons mentah untuk raw-store"
+      wilayah_kerja: "staging saja selama run"
+    - id: "raw-store"
+      peran: "EXECUTOR"
+      jenis: "kode — raw_store.py"
+      tugas: "Simpan respons mentah ter-hash ke raw/ + index.jsonl (tanpa kredensial)"
+      input: "respons mentah fetch"
+      output: "file raw/ terindeks"
+      wilayah_kerja: "raw/ di GARMIN_HOME salinan ini"
+    - id: "history-writer"
+      peran: "EXECUTOR"
+      jenis: "kode — history_store.py"
+      tugas: "Tulis/normalisasi daily & activities ke history.db (A1)"
+      input: "raw terindeks + history.db saat ini"
+      output: "history.db terbarui (62 hari, 2026-10-01..2026-12-01 pada saat salinan dibuat)"
+      wilayah_kerja: "history.db salinan ini (penulis tunggal tabel daily/activities)"
+    - id: "calc-completeness"
+      peran: "EXECUTOR"
+      jenis: "kode — completeness.py (spesifikasi Step 0.5 v2.3)"
+      tugas: "Skor kelengkapan harian dua dimensi MALAM & SIANG per metrik"
+      input: "history.db"
+      output: "blok completeness untuk snapshot"
+      wilayah_kerja: "read-only history.db; hasil di memori staging snapshot"
+    - id: "calc-baselines"
+      peran: "EXECUTOR"
+      jenis: "kode — baselines.py"
+      tugas: "Baseline 28 hari (min 14 sampel, MAD) untuk HRV/RHR/tidur/stres/respirasi"
+      input: "history.db + config baseline (A4)"
+      output: "blok baselines"
+      wilayah_kerja: "read-only history.db"
+    - id: "calc-strain-recovery"
+      peran: "EXECUTOR"
+      jenis: "kode — strain_recovery.py"
+      tugas: "Physical Strain & Neural Recovery"
+      input: "history.db"
+      output: "blok physicalStrainNeuralRecovery"
+      wilayah_kerja: "read-only history.db"
+    - id: "calc-ambient-strain"
+      peran: "EXECUTOR"
+      jenis: "kode — ambient_strain.py (hybrid)"
+      tugas: "Ambient Strain"
+      input: "history.db"
+      output: "blok ambientStrain"
+      wilayah_kerja: "read-only history.db"
+    - id: "calc-sports-summary"
+      peran: "EXECUTOR"
+      jenis: "kode — sports_summary.py"
+      tugas: "Ringkasan olahraga 7 hari per kategori config olahraga"
+      input: "history.db (activities) + config kategori"
+      output: "blok sportsSummary7d + olahragaInfo"
+      wilayah_kerja: "read-only history.db"
+    - id: "calc-health-life"
+      peran: "EXECUTOR"
+      jenis: "kode — health_records.py + life_events.py"
+      tugas: "Gabungkan catatan MCU/lab terkonfirmasi & life events ke konteks snapshot"
+      input: "history.db (health_records, life_events)"
+      output: "blok healthRecords + lifeEvents"
+      wilayah_kerja: "read-only history.db"
+    - id: "tool-schema-contract"
+      peran: "ANCHOR"
+      jenis: "alat deterministik — schema_contract.py (A2)"
+      tugas: "Validasi snapshot kandidat terhadap kontrak schemaVersion 10"
+      input: "snapshot kandidat"
+      output: "LULUS / GAGAL + pelanggaran"
+      wilayah_kerja: "read-only terhadap kandidat"
+    - id: "tool-pipeline-tests"
+      peran: "ANCHOR"
+      jenis: "alat deterministik — tests_pipeline.py (A3)"
+      tugas: "Suite tes pipeline & Diagnostik, termasuk eval grounding AI dan T47/D57"
+      input: "snapshot kandidat + history.db + config"
+      output: "PASS/WARN/FAIL per tes + ringkasan untuk blok pipelineTests/Diagnostik"
+      wilayah_kerja: "read-only; tidak menulis snapshot"
+    - id: "deploy-gate"
+      peran: "VERIFIER"
+      jenis: "kode deterministik di sync.py + deploy_tools.py (di atas A9)"
+      tugas: "Putuskan terbit / karantina: manifest cocok, schema LULUS, tes tidak FAIL, exit code 0"
+      input: "snapshot kandidat + hasil A2 + hasil A3 + manifest"
+      output: "TERBIT ke snapshot.json | BLOKIR ke blocked/"
+      wilayah_kerja: "snapshot.json & blocked/ salinan ini"
+      catatan: "Konteks bersih relatif: gate membaca artefak + hasil anchor, bukan penalaran executor."
+    - id: "snapshot-synthesizer"
+      peran: "SYNTHESIZER"
+      jenis: "kode — build_snapshot.py"
+      tugas: "Rakit SATU snapshot.json hanya dari blok-blok hasil hitung yang selesai (fan-in)"
+      input: "history.db + semua blok calc-* + completeness + followup decision"
+      output: "snapshot kandidat -> (lewat deploy-gate) snapshot.json terbit"
+      wilayah_kerja: "snapshot kandidat di staging, lalu snapshot.json"
+      catatan: "Blok yang gagal hitung tidak 'dirapikan' masuk; kegagalan menahan kandidat di gate."
+    - id: "followup-decider"
+      peran: "EXECUTOR"
+      jenis: "kode — followup.py"
+      tugas: "Putuskan susulan pagi: perlu/tidak, berhenti, ditahan (tidur/HRV belum ada?) maks 4x, interval 30 mnt, batas 10:00"
+      input: "history.db hari ini + config susulan"
+      output: "blok followup di snapshot + sinyal ke orchestrator"
+      wilayah_kerja: "read-only history.db"
+    - id: "space-server"
+      peran: "EXECUTOR"
+      jenis: "Space — server actions (salinan Space baru)"
+      tugas: "Sajikan dashboard, At a Glance, aktivitas, tren, jurnal, Diagnostik, Pengaturan dari snapshot terbit; simpan chat/jurnal/catatan di DB Space-nya sendiri"
+      input: "snapshot.json terbit (GARMIN graph pipeline) + DB Space salinan"
+      output: "tampilan UI (A8) + pesan chat tersimpan"
+      wilayah_kerja: "DB Space salinan ini saja; TIDAK menulis history.db / snapshot"
+    - id: "ai-router-3layer"
+      peran: "ROUTER"
+      jenis: "kode deterministik di Space (sebelum model dipanggil)"
+      tugas: "Rutekan pertanyaan: Lapis 1 / Lapis 2 / Lapis 3 (query_history.py) sesuai pemicu tanggal/bulan/rekor (A6)"
+      input: "pertanyaan user + snapshot"
+      output: "konteks AI ramping terpilih + bukti Lapis 3 bila dipicu"
+      wilayah_kerja: "read-only snapshot + history.db (query)"
+    - id: "tool-query-history"
+      peran: "ANCHOR"
+      jenis: "alat deterministik — query_history.py"
+      tugas: "Query SQL persis ke history.db penuh untuk klaim di luar 14 hari"
+      input: "parameter tanggal/metrik dari router"
+      output: "angka + tanggal asal (fakta, bukan penalaran)"
+      wilayah_kerja: "read-only history.db"
+    - id: "ai-chat"
+      peran: "EXECUTOR"
+      jenis: "agen LLM di Space — Tanya AI tentang data saya"
+      tugas: "Jawab dari konteks terpilih saja; saran gaya hidup/latihan umum, bukan diagnosis medis"
+      input: "konteks router + guardrails (A7) + maks riwayat chat yang berlaku"
+      output: "jawaban chat"
+      wilayah_kerja: "chat Space salinan ini"
+    - id: "tool-ai-guardrails"
+      peran: "VERIFIER"
+      jenis: "kode + aturan — ai_guardrails.py + eval_ai_grounding di tests_pipeline"
+      tugas: "Periksa jawaban/klaim AI terhadap lantai faktual (A7): angka harus cocok bukti, lab absen = belum tercatat, Deep-Path medis/MCU ketat"
+      input: "draf jawaban AI + bukti konteks (TANPA penalaran internal ai-chat)"
+      output: "LULUS / koreksi / blokir klaim tak berdasar"
+      wilayah_kerja: "read-only terhadap draf + bukti"
+    - id: "human-gate"
+      peran: "HUMAN_GATE"
+      jenis: "manusia (user TRI)"
+      tugas: "Ubah kalibrasi di Pengaturan, konfirmasi simpan MCU/lab (preview dulu), keputusan perubahan anchor/kontrak/skema, persetujuan deploy & aktivasi cron salinan"
+      input: "preview / proposal DECISION_NEEDED / laporan gate"
+      output: "keputusan mengikat semua node"
+      wilayah_kerja: "di luar sistem"
+    - id: "outer-loop-supervisor"
+      peran: "SUPERVISOR"
+      peran_tambahan: ["OUTER_LOOP"]
+      jenis: "Muse + tab Diagnostik (di luar run produksi)"
+      tugas: "Awasi graph itu sendiri: pola FAIL >=3x jadi cek permanen, edge palsu/hilang, risiko Goodhart (skor/strain jadi target), usulan perbaikan — perubahan anchor hanya DECISION_NEEDED"
+      input: "sync_status, hasil Diagnostik historis, CHANGELOG/DECISIONS salinan ini"
+      output: "usulan / DECISION_NEEDED ke human-gate; pembelajaran tertulis di docs salinan ini"
+      wilayah_kerja: "dokumen graph & laporan — TIDAK menulis snapshot/history.db produksi maupun salinan saat run berjalan"
+
+  edges:
+    - {dari: "cron-trigger", ke: "sync-orchestrator", jenis: "DATA", mengangkut: "penugasan run (bukan data kesehatan)"}
+    - {dari: "sync-orchestrator", ke: "garmin-fetch", jenis: "DATA", mengangkut: "jendela tanggal run di staging"}
+    - {dari: "garmin-fetch", ke: "raw-store", jenis: "DATA", mengangkut: "respons mentah Garmin"}
+    - {dari: "raw-store", ke: "history-writer", jenis: "DATA", mengangkut: "raw terindeks untuk dinormalisasi"}
+    - {dari: "history-writer", ke: "calc-completeness", jenis: "FAN_OUT", mengangkut: "history.db terbarui (read-only)"}
+    - {dari: "history-writer", ke: "calc-baselines", jenis: "FAN_OUT", mengangkut: "history.db terbarui (read-only)"}
+    - {dari: "history-writer", ke: "calc-strain-recovery", jenis: "FAN_OUT", mengangkut: "history.db terbarui (read-only)"}
+    - {dari: "history-writer", ke: "calc-ambient-strain", jenis: "FAN_OUT", mengangkut: "history.db terbarui (read-only)"}
+    - {dari: "history-writer", ke: "calc-sports-summary", jenis: "FAN_OUT", mengangkut: "history.db terbarui (read-only)"}
+    - {dari: "history-writer", ke: "calc-health-life", jenis: "FAN_OUT", mengangkut: "history.db terbarui (read-only)"}
+    - {dari: "history-writer", ke: "followup-decider", jenis: "FAN_OUT", mengangkut: "history.db terbarui (read-only)"}
+    - {dari: ["calc-completeness", "calc-baselines", "calc-strain-recovery", "calc-ambient-strain", "calc-sports-summary", "calc-health-life", "followup-decider"], ke: "snapshot-synthesizer", jenis: "FAN_IN", mengangkut: "semua blok hitung wajib; snapshot hanya dirakit bila semua selesai"}
+    - {dari: "snapshot-synthesizer", ke: "tool-schema-contract", jenis: "DATA", mengangkut: "snapshot kandidat untuk validasi A2"}
+    - {dari: "snapshot-synthesizer", ke: "tool-pipeline-tests", jenis: "DATA", mengangkut: "snapshot kandidat + history.db untuk suite A3"}
+    - {dari: "tool-schema-contract", ke: "deploy-gate", jenis: "GATE", mengangkut: "LULUS schema = syarat terbit; GAGAL = karantina"}
+    - {dari: "tool-pipeline-tests", ke: "deploy-gate", jenis: "GATE", mengangkut: "tidak ada FAIL = syarat terbit; FAIL = karantina"}
+    - {dari: "deploy-gate", ke: "space-server", jenis: "DATA", mengangkut: "snapshot.json TERBIT saja; kandidat terblokir tidak pernah dibaca Space"}
+    - {dari: "deploy-gate", ke: "sync-orchestrator", jenis: "FEEDBACK", mengangkut: "putusan BLOKIR + alasan -> kandidat ke blocked/, snapshot baik terakhir tetap terbit", maks_putaran: 0}
+    - {dari: "followup-decider", ke: "sync-orchestrator", jenis: "FEEDBACK", mengangkut: "keputusan susulan (perlu/berhenti/ditahan)", maks_putaran: 4}
+    - {dari: "space-server", ke: "ai-router-3layer", jenis: "DATA", mengangkut: "pertanyaan user dari Tanya AI"}
+    - {dari: "ai-router-3layer", ke: "tool-query-history", jenis: "GATE", mengangkut: "hanya bila pemicu Lapis 3 terpenuhi (tanggal luar jendela / bulan / tahun ini / rekor)"}
+    - {dari: "tool-query-history", ke: "ai-router-3layer", jenis: "DATA", mengangkut: "angka Lapis 3 + tanggal asal"}
+    - {dari: "ai-router-3layer", ke: "ai-chat", jenis: "DATA", mengangkut: "konteks terpilih (Lapis 1+2 selalu; Lapis 3 hanya hasil query)"}
+    - {dari: "ai-chat", ke: "tool-ai-guardrails", jenis: "DATA", mengangkut: "draf jawaban + bukti konteks"}
+    - {dari: "tool-ai-guardrails", ke: "space-server", jenis: "GATE", mengangkut: "jawaban LULUS lantai faktual saja yang ditampilkan"}
+    - {dari: "human-gate", ke: "calc-baselines", jenis: "DATA", mengangkut: "perubahan kalibrasi A4 lewat Pengaturan (berlaku run berikutnya, tercatat di config_history)"}
+    - {dari: "outer-loop-supervisor", ke: "human-gate", jenis: "DATA", mengangkut: "DECISION_NEEDED: usulan perubahan anchor/kontrak/graph"}
+
+  tanpa_edge:
+    - "calc-* antar sesama TIDAK ada edge: completeness tidak membaca baselines, ambient tidak membaca strain-recovery, sports tidak membaca completeness — semuanya hanya membaca history.db (paralel logis penuh)"
+    - "garmin-fetch TIDAK ada edge ke calc-*: tidak ada hitungan dari data mentah langsung, semua lewat history.db (A1)"
+    - "space-server TIDAK ada edge tulis ke history-writer / snapshot-synthesizer: Space tidak menghitung ulang dan tidak menulis pipeline (D1)"
+    - "ai-chat TIDAK ada edge langsung ke tool-query-history: query Lapis 3 selalu lewat router deterministik, model tidak mengarang SQL/angka (A6/A7)"
+    - "tool-pipeline-tests TIDAK ada edge ke calc-*: tes menilai artefak akhir (snapshot kandidat), bukan mengarahkan hitungan di tengah run"
+    - "cron-trigger TIDAK ada edge data ke node mana pun selain penugasan ke orchestrator"
+    - "outer-loop-supervisor TIDAK ada edge ke produksi di dalam run: pengawasannya antar-run"
+
+  rencana_gabung:
+    konflik: "Gate vs executor tidak setuju -> anchor & gate menang untuk fakta teruji (schema/tes/manifest); sengketa penilaian naik ke Human Gate"
+    sumber_kebenaran: "history.db salinan ini; untuk Space: snapshot.json TERBIT terakhir yang lulus gate"
+    isolasi: "Salinan Graph memakai GARMIN_HOME-nya sendiri (~/workspace/garmin_base_graph/) dan DB Space-nya sendiri; tidak berbagi file tulis dengan produksi garmin_base / Space lama"
+
+  temuan_kesesuaian_ringkas:
+    - "GB-G01: build_snapshot.py menjalankan calc-* secara serial padahal tidak saling bergantung — fan-out logis kini eksplisit; paralel runtime = fase berikutnya"
+    - "GB-G02: deploy-gate & executor masih satu proses (sync.py) — mitigasi saat ini: gate hanya membaca artefak + anchor deterministik, bukan penalaran executor"
+    - "GB-G03: guardrails AI sebagian berupa aturan untuk model yang sama — risiko Goodhart dipantau outer loop; lantai faktual kode (A7) tidak boleh digeser ke prompt saja"
+    - "GB-G04: followup adalah satu-satunya feedback loop di dalam hari yang sama; loop perbaikan kualitas adalah antar-run lewat Diagnostik (outer loop)"
+    - "GB-G05: Human Gate sebelumnya tersembunyi (Pengaturan, konfirmasi MCU/lab, persetujuan deploy) — kini satu node eksplisit"
+
+  # ------------------------------------------------------------------
+  # LAYER MULTI-AGEN (baru di v1.1) — pemetaan agen -> node yang SUDAH
+  # ada di atas. Layer ini TIDAK menambah node, TIDAK menambah edge, dan
+  # TIDAK mengubah anchor. Edge antar agen mengikuti edge node yang
+  # dimilikinya; komunikasi sebaya antar agen adalah protokol usulan di
+  # docs/SISTEM_MULTIAGEN.md, BUKAN edge graph (Uji Edge tetap berlaku).
+  # Dokumen agen: agents/*.md, terdaftar di agents.json.
+  # ------------------------------------------------------------------
+  layer_multiagen:
+    versi_layer: "1.2"
+    dokumen_sistem: "docs/SISTEM_MULTIAGEN.md"
+    registri_agen: "agents.json"
+    agen:
+      - id: "orchestrator"
+        peran: "ROUTER + SUPERVISOR (run)"
+        file: "agents/orchestrator.md"
+        node_graph: ["cron-trigger", "sync-orchestrator", "followup-decider"]
+      - id: "data-ingestion"
+        peran: "EXECUTOR"
+        file: "agents/data-ingestion.md"
+        node_graph: ["garmin-fetch", "raw-store", "history-writer"]
+      - id: "computation"
+        peran: "EXECUTOR + SYNTHESIZER"
+        file: "agents/computation.md"
+        node_graph: ["calc-completeness", "calc-baselines", "calc-strain-recovery", "calc-ambient-strain", "calc-sports-summary", "calc-health-life", "snapshot-synthesizer"]
+      - id: "verification-gate"
+        peran: "ANCHOR + VERIFIER"
+        file: "agents/verification-gate.md"
+        node_graph: ["tool-schema-contract", "tool-pipeline-tests", "deploy-gate"]
+      - id: "ai-chat-guardrails"
+        peran: "ROUTER + EXECUTOR + VERIFIER"
+        file: "agents/ai-chat-guardrails.md"
+        node_graph: ["ai-router-3layer", "tool-query-history", "ai-chat", "tool-ai-guardrails"]
+      - id: "diagnostics-supervisor"
+        peran: "SUPERVISOR / OUTER_LOOP"
+        file: "agents/diagnostics-supervisor.md"
+        node_graph: ["outer-loop-supervisor"]
+      - id: "research-development"
+        peran: "pendukung (di luar pipeline produksi)"
+        file: "agents/research-development.md"
+        node_graph: []
+        catatan: "Sengaja tanpa node produksi: wilayahnya riset, usulan fitur, dan audit graph. Usulannya masuk pipeline fitur hanya lewat diagnostics-supervisor lalu DECISION_NEEDED ke human-gate."
+      - id: "ai-engineer-insight"
+        peran: "pendukung (di luar pipeline produksi) — PENGUSUL + PENEMU"
+        file: "agents/ai-engineer-insight.md"
+        node_graph: []
+        catatan: "Sengaja tanpa node produksi: wilayahnya analisis data user per siklus pemicu (setiap sinkron manual selesai, D89-G; dan peristiwa taksonomi, D90-G), penemuan pola & keunikan berbasis ambang bukti blok penghubung, dan usulan fitur analisis. Modul hitung hasil usulannya (analisis_pasca_olahraga.py, D92-G) adalah wilayah computation di dalam node yang sudah ada. Node khusus untuk agen ini = perubahan graph, hanya lewat DECISION_NEEDED (usulan terbuka MSG-GBG-20261202-084)."
+      - id: "frontend-qa-uiux"
+        peran: "VERIFIER (frontend Space salinan)"
+        file: "agents/frontend-qa-uiux.md"
+        node_graph: ["space-server"]
+        catatan: "space-server dicantumkan sebagai wilayah VERIFIKASI, bukan kepemilikan logika: agen ini menguji Space gayuh-biolab-graph dan boleh memperbaiki frontend salinan, tidak mengubah logika pipeline/skema di balik space-server."
+      - id: "human-gate"
+        peran: "HUMAN_GATE"
+        file: "agents/human-gate.md"
+        node_graph: ["human-gate"]
+        catatan: "Bukan agen otonom: user TRI, satu-satunya yang boleh mengubah anchor, kalibrasi, skema/kontrak, mengaktifkan cron salinan, dan menyetujui deploy."
+    cakupan_node: "10 agen memetakan 23/23 node graph (research-development dan ai-engineer-insight sengaja 0 node produksi; space-server terpetakan sebagai wilayah verifikasi frontend-qa-uiux)."
+    protokol_komunikasi:
+      amplop: "MSG-GBG-YYYYMMDD-NNN (DARI/KE/JENIS/TOPIK/PRIORITAS/BUKTI/TINDAK LANJUT/BATAS TANGGAPAN) — TIDAK lagi wajib untuk koordinasi internal rutin dalam satu sesi (R-DEV-12/D169-G); tetap dipakai untuk usulan lintas-ronde, DECISION_NEEDED, dan catatan belajar"
+      jenis_pesan: ["PROPOSAL", "PROBLEM_REPORT", "SOLUTION_OFFER", "RECOMMENDATION", "HELP_REQUEST", "LEARNING_SHARE", "DECISION_NEEDED"]
+      maks_hop: 2
+      aturan: "Pesan sebaya adalah usulan, bukan perintah; konflik operasional diputuskan orchestrator, konflik kontrak/anchor/skema diputuskan human-gate. Detail: docs/SISTEM_MULTIAGEN.md Bagian 4."
+    pipeline_multiagen:
+      - "Run Sinkron: orchestrator -> data-ingestion -> computation (fan-out 7 modul) -> verification-gate -> snapshot terbit/karantina (edge mengikuti graph di atas)"
+      - "Pertanyaan AI: space-server -> ai-chat-guardrails (router 3 lapis -> query-history bersyarat -> ai-chat -> guardrails) -> space-server"
+      - "Siklus Fitur: research-development -> diagnostics-supervisor -> human-gate (DECISION_NEEDED) -> implementasi dev salinan -> verification-gate -> frontend-qa-uiux bila menyentuh Space -> deploy (tanpa jendela D12 — dicabut D169-G)"
+
+# Gelombang 1 (2026-12-02, D58-G..D62-G): modul wave1_features.py
+# (pemilik computation) menghitung blok snapshot fiturGelombang1
+# F01-F05 dari history.db; ditanam build_snapshot sebelum gerbang
+# tes; diverifikasi T48-T52. TANPA perubahan node/edge/anchor di
+# atas — fan-out logis modul hitung bertambah satu berkas kode di
+# dalam node computation yang sama.
+
+# Gelombang 2 (2026-12-02, D63-G..D66-G): modul insight_engine.py
+# (pemilik computation) menurunkan blok snapshot wawasanAtAGlance
+# dari blok yang sudah terhitung (fiturGelombang1, baselines,
+# atAGlance) di dalam node computation yang sama; ronde
+# rekomendasi 24 pesan MSG-GBG + spek UI Frontend QA tercatat di
+# docs/REKOMENDASI_AGEN_GELOMBANG2.md dan
+# docs/SPEC_UI_GELOMBANG2.md; diverifikasi T53-T58. TANPA
+# perubahan node/edge/anchor di atas.
+
+# Catatan v1.2 (2026-12-05, D169-G / WP-10): arsitektur akhir tercatat —
+# series.db pendamping history.db (deret rapat), execPipelineTool kontrak
+# istimewa Space (queryHistoryReadOnly/mutateLifeEvent/updateConfigSafe/
+# manageN1Trial), FeaturePlugin FP-01..FP-07 + REGISTRI_PLUGIN, derived_daily
+# materialisasi inkremental, parameter_epochs kalibrasi bertanggal efektif.
+# D12 dicabut dari salinan tanpa cron ini. MSG-GBG tidak wajib untuk
+# koordinasi internal rutin (R-DEV-12).

@@ -1,0 +1,1176 @@
+{
+ "meta": {
+  "rentang": [
+   "2026-10-01",
+   "2026-12-01"
+  ],
+  "jumlah_hari": 62,
+  "jumlah_aktivitas": 31,
+  "hari_beraktivitas": 28
+ },
+ "kelompok": [
+  {
+   "hipotesis": "W01 durasi tidur: hari kerja vs akhir pekan",
+   "label_a": "hari kerja (Sen-Jum)",
+   "label_b": "akhir pekan (Sab-Min)",
+   "n_a": 42,
+   "n_b": 18,
+   "median_a": 4.508333333333333,
+   "median_b": 4.708333333333334,
+   "selisih_b_kurang_a": 0.2,
+   "spearman_indikator": 0.1,
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "selisih median di bawah ambang praktis",
+    "pemeriksaan peringkat indikator lemah/berlawanan (rho 0.10396044657449975)"
+   ]
+  },
+  {
+   "hipotesis": "W01 langkah: hari kerja vs akhir pekan",
+   "label_a": "hari kerja (Sen-Jum)",
+   "label_b": "akhir pekan (Sab-Min)",
+   "n_a": 44,
+   "n_b": 18,
+   "median_a": 3208.0,
+   "median_b": 4522.5,
+   "selisih_b_kurang_a": 1314.5,
+   "spearman_indikator": -0.05,
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "pemeriksaan peringkat indikator lemah/berlawanan (rho -0.0516257278880393)"
+   ]
+  },
+  {
+   "hipotesis": "W01 stres rata-rata: hari kerja vs akhir pekan",
+   "label_a": "hari kerja (Sen-Jum)",
+   "label_b": "akhir pekan (Sab-Min)",
+   "n_a": 44,
+   "n_b": 18,
+   "median_a": 27.0,
+   "median_b": 27.5,
+   "selisih_b_kurang_a": 0.5,
+   "spearman_indikator": -0.05,
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "selisih median di bawah ambang praktis",
+    "pemeriksaan peringkat indikator lemah/berlawanan (rho -0.05073395479245354)"
+   ]
+  },
+  {
+   "hipotesis": "W03 durasi tidur berakhir Rabu pagi vs hari lain (eksploratori: terlihat dari tabel per hari, lalu diuji)",
+   "label_a": "berakhir hari lain",
+   "label_b": "berakhir Rabu pagi",
+   "n_a": 52,
+   "n_b": 8,
+   "median_a": 4.7,
+   "median_b": 2.966666666666667,
+   "selisih_b_kurang_a": -1.73,
+   "spearman_indikator": -0.4,
+   "status": "TERBIT",
+   "alasan_ditahan": []
+  },
+  {
+   "hipotesis": "W04 olahraga pagi vs sore/malam -> durasi tidur malam sesudahnya",
+   "label_a": "sesi utama mulai < 12:00",
+   "label_b": "sesi utama mulai >= 17:00",
+   "n_a": 6,
+   "n_b": 17,
+   "median_a": 3.61125,
+   "median_b": 3.783333333333333,
+   "selisih_b_kurang_a": 0.17,
+   "spearman_indikator": -0.09,
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "n kelompok 6/17 ada yang < 8",
+    "selisih median di bawah ambang praktis",
+    "pemeriksaan peringkat indikator lemah/berlawanan (rho -0.08956221510397983)"
+   ]
+  },
+  {
+   "hipotesis": "W04b olahraga pagi vs sore/malam -> skor tidur malam sesudahnya",
+   "label_a": "sesi utama mulai < 12:00",
+   "label_b": "sesi utama mulai >= 17:00",
+   "n_a": 6,
+   "n_b": 17,
+   "median_a": 37.0,
+   "median_b": 39,
+   "selisih_b_kurang_a": 2.0,
+   "spearman_indikator": 0.0,
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "n kelompok 6/17 ada yang < 8",
+    "selisih median di bawah ambang praktis",
+    "pemeriksaan peringkat indikator lemah/berlawanan (rho 0.0)"
+   ]
+  },
+  {
+   "hipotesis": "W15 durasi olahraga: sesudah hari istirahat vs sesudah hari latihan",
+   "label_a": "kemarin istirahat",
+   "label_b": "kemarin latihan",
+   "n_a": 20,
+   "n_b": 8,
+   "median_a": 101.46748860677084,
+   "median_b": 90.84523111979166,
+   "selisih_b_kurang_a": -10.62,
+   "spearman_indikator": -0.13,
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "selisih median di bawah ambang praktis",
+    "pemeriksaan peringkat indikator lemah/berlawanan (rho -0.1272310475615191)"
+   ]
+  },
+  {
+   "hipotesis": "W15b detak rata-rata olahraga: sesudah hari istirahat vs sesudah hari latihan",
+   "label_a": "kemarin istirahat",
+   "label_b": "kemarin latihan",
+   "n_a": 20,
+   "n_b": 8,
+   "median_a": 132.0,
+   "median_b": 124.5,
+   "selisih_b_kurang_a": -7.5,
+   "spearman_indikator": -0.22,
+   "status": "TERBIT",
+   "alasan_ditahan": []
+  }
+ ],
+ "median_per_hari_pekan": {
+  "0": {
+   "n": 9,
+   "tidur_jam": 3.7333333333333334,
+   "langkah": 2779,
+   "stres": 28
+  },
+  "1": {
+   "n": 9,
+   "tidur_jam": 4.699999999999999,
+   "langkah": 9286,
+   "stres": 30
+  },
+  "2": {
+   "n": 8,
+   "tidur_jam": 2.966666666666667,
+   "langkah": 2556.5,
+   "stres": 30.5
+  },
+  "3": {
+   "n": 9,
+   "tidur_jam": 5.214305555555555,
+   "langkah": 2269,
+   "stres": 23
+  },
+  "4": {
+   "n": 9,
+   "tidur_jam": 5.0575,
+   "langkah": 3569,
+   "stres": 26
+  },
+  "5": {
+   "n": 9,
+   "tidur_jam": 4.8,
+   "langkah": 1961,
+   "stres": 26
+  },
+  "6": {
+   "n": 9,
+   "tidur_jam": 4.7,
+   "langkah": 9091,
+   "stres": 30
+  }
+ },
+ "bulanan_median": {
+  "2026-10": {
+   "n": 31,
+   "sleep_score": 45,
+   "respirasi_tidur": 16.0,
+   "respirasi_bangun": 15.0,
+   "stress_max": 93,
+   "bb_min": 5,
+   "deep_pct": 17.391304347826086,
+   "rem_pct": 12.54237288135593,
+   "hrv_weekly_avg": 77.0,
+   "sleep_avg_spo2": 96.0,
+   "tidur_jam": 4.306388888888889,
+   "steps": 3569,
+   "resting_hr": 52,
+   "hrv_last_night": 81.0,
+   "stress_avg": 28,
+   "bb_max": 65
+  },
+  "2026-11": {
+   "n": 30,
+   "sleep_score": 51.5,
+   "respirasi_tidur": 16.0,
+   "respirasi_bangun": 15.0,
+   "stress_max": 93.0,
+   "bb_min": 10.0,
+   "deep_pct": 16.27511015461898,
+   "rem_pct": 13.403516740740251,
+   "hrv_weekly_avg": 77.5,
+   "sleep_avg_spo2": 96.0,
+   "tidur_jam": 4.666666666666667,
+   "steps": 2922.0,
+   "resting_hr": 51.0,
+   "hrv_last_night": 84.5,
+   "stress_avg": 25.5,
+   "bb_max": 75.0
+  }
+ },
+ "tren_waktu": [
+  {
+   "hipotesis": "W17 tren waktu hrv_last_night",
+   "n": 60,
+   "spearman": 0.29,
+   "belah_dua": {
+    "titik_belah": 31.5,
+    "n_bawah": 30,
+    "n_atas": 30,
+    "median_bawah": 81.0,
+    "median_atas": 86.0,
+    "selisih_atas_kurang_bawah": 5.0
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| 0.2867007501790801 < 0.30"
+   ],
+   "catatan": ""
+  },
+  {
+   "hipotesis": "W17 tren waktu resting_hr",
+   "n": 62,
+   "spearman": -0.31,
+   "belah_dua": {
+    "titik_belah": 30.5,
+    "n_bawah": 31,
+    "n_atas": 31,
+    "median_bawah": 52,
+    "median_atas": 51,
+    "selisih_atas_kurang_bawah": -1
+   },
+   "status": "TERBIT",
+   "alasan_ditahan": [],
+   "catatan": ""
+  },
+  {
+   "hipotesis": "W17 tren waktu tidur_jam",
+   "n": 60,
+   "spearman": 0.15,
+   "belah_dua": {
+    "titik_belah": 31.5,
+    "n_bawah": 30,
+    "n_atas": 30,
+    "median_bawah": 4.48,
+    "median_atas": 4.62,
+    "selisih_atas_kurang_bawah": 0.14
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| 0.1453540071156473 < 0.30",
+    "selisih median belah-dua di bawah ambang praktis"
+   ],
+   "catatan": ""
+  },
+  {
+   "hipotesis": "W17 tren waktu steps",
+   "n": 62,
+   "spearman": -0.07,
+   "belah_dua": {
+    "titik_belah": 30.5,
+    "n_bawah": 31,
+    "n_atas": 31,
+    "median_bawah": 3569,
+    "median_atas": 2938,
+    "selisih_atas_kurang_bawah": -631
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| -0.06726096043917303 < 0.30"
+   ],
+   "catatan": ""
+  },
+  {
+   "hipotesis": "W17 tren waktu stress_avg",
+   "n": 62,
+   "spearman": -0.26,
+   "belah_dua": {
+    "titik_belah": 30.5,
+    "n_bawah": 31,
+    "n_atas": 31,
+    "median_bawah": 28,
+    "median_atas": 26,
+    "selisih_atas_kurang_bawah": -2
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| -0.2622128745923487 < 0.30"
+   ],
+   "catatan": ""
+  },
+  {
+   "hipotesis": "W17 tren waktu respirasi_tidur",
+   "n": 60,
+   "spearman": -0.09,
+   "belah_dua": {
+    "titik_belah": 31.5,
+    "n_bawah": 30,
+    "n_atas": 30,
+    "median_bawah": 16.0,
+    "median_atas": 15.5,
+    "selisih_atas_kurang_bawah": -0.5
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| -0.09086409730162151 < 0.30"
+   ],
+   "catatan": ""
+  },
+  {
+   "hipotesis": "W17 tren waktu sleep_score",
+   "n": 60,
+   "spearman": 0.23,
+   "belah_dua": {
+    "titik_belah": 31.5,
+    "n_bawah": 30,
+    "n_atas": 30,
+    "median_bawah": 46.0,
+    "median_atas": 51.5,
+    "selisih_atas_kurang_bawah": 5.5
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| 0.226167527550555 < 0.30"
+   ],
+   "catatan": ""
+  }
+ ],
+ "hubungan_baru": [
+  {
+   "hipotesis": "W05a respirasi tidur -> detak istirahat pagi yang sama",
+   "n": 60,
+   "spearman": 0.67,
+   "belah_dua": {
+    "titik_belah": 16.0,
+    "n_bawah": 25,
+    "n_atas": 35,
+    "median_bawah": 50,
+    "median_atas": 53,
+    "selisih_atas_kurang_bawah": 3
+   },
+   "status": "TERBIT",
+   "alasan_ditahan": [],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-10-28",
+     "prediktor": 18.0,
+     "hasil": 60
+    },
+    {
+     "tanggal": "2026-11-02",
+     "prediktor": 19.0,
+     "hasil": 60
+    },
+    {
+     "tanggal": "2026-10-14",
+     "prediktor": 16.0,
+     "hasil": 58
+    }
+   ]
+  },
+  {
+   "hipotesis": "W05b respirasi tidur -> HRV malam yang sama",
+   "n": 60,
+   "spearman": -0.8,
+   "belah_dua": {
+    "titik_belah": 16.0,
+    "n_bawah": 25,
+    "n_atas": 35,
+    "median_bawah": 89.0,
+    "median_atas": 74.0,
+    "selisih_atas_kurang_bawah": -15.0
+   },
+   "status": "TERBIT",
+   "alasan_ditahan": [],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-25",
+     "prediktor": 17.0,
+     "hasil": 44.0
+    },
+    {
+     "tanggal": "2026-10-14",
+     "prediktor": 16.0,
+     "hasil": 50.0
+    },
+    {
+     "tanggal": "2026-11-04",
+     "prediktor": 17.0,
+     "hasil": 50.0
+    }
+   ]
+  },
+  {
+   "hipotesis": "W06a proporsi tidur dalam -> skor tidur malam yang sama",
+   "n": 60,
+   "spearman": -0.23,
+   "belah_dua": {
+    "titik_belah": 16.94,
+    "n_bawah": 30,
+    "n_atas": 30,
+    "median_bawah": 51.0,
+    "median_atas": 48.5,
+    "selisih_atas_kurang_bawah": -2.5
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| -0.23466527747370394 < 0.30",
+    "selisih median belah-dua di bawah ambang praktis"
+   ],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-26",
+     "prediktor": 14.68,
+     "hasil": 88
+    },
+    {
+     "tanggal": "2026-10-22",
+     "prediktor": 21.11,
+     "hasil": 74
+    },
+    {
+     "tanggal": "2026-11-05",
+     "prediktor": 14.63,
+     "hasil": 67
+    }
+   ]
+  },
+  {
+   "hipotesis": "W06b proporsi tidur dalam -> HRV malam yang sama",
+   "n": 60,
+   "spearman": 0.12,
+   "belah_dua": {
+    "titik_belah": 16.94,
+    "n_bawah": 30,
+    "n_atas": 30,
+    "median_bawah": 82.0,
+    "median_atas": 83.0,
+    "selisih_atas_kurang_bawah": 1.0
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| 0.11592323214171182 < 0.30",
+    "selisih median belah-dua di bawah ambang praktis"
+   ],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-30",
+     "prediktor": 21.43,
+     "hasil": 97.0
+    },
+    {
+     "tanggal": "2026-11-22",
+     "prediktor": 15.9,
+     "hasil": 96.0
+    },
+    {
+     "tanggal": "2026-12-01",
+     "prediktor": 28.09,
+     "hasil": 95.0
+    }
+   ]
+  },
+  {
+   "hipotesis": "W07a menit terjaga saat tidur -> stres hari itu",
+   "n": 60,
+   "spearman": 0.07,
+   "belah_dua": {
+    "titik_belah": 47.0,
+    "n_bawah": 29,
+    "n_atas": 31,
+    "median_bawah": 26,
+    "median_atas": 28,
+    "selisih_atas_kurang_bawah": 2
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| 0.0734600224286765 < 0.30"
+   ],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-10-12",
+     "prediktor": 61.0,
+     "hasil": 59
+    },
+    {
+     "tanggal": "2026-11-02",
+     "prediktor": 26.0,
+     "hasil": 55
+    },
+    {
+     "tanggal": "2026-11-03",
+     "prediktor": 31.0,
+     "hasil": 39
+    }
+   ]
+  },
+  {
+   "hipotesis": "W07b menit terjaga saat tidur -> skor tidur",
+   "n": 60,
+   "spearman": -0.34,
+   "belah_dua": {
+    "titik_belah": 47.0,
+    "n_bawah": 29,
+    "n_atas": 31,
+    "median_bawah": 56,
+    "median_atas": 45,
+    "selisih_atas_kurang_bawah": -11
+   },
+   "status": "TERBIT",
+   "alasan_ditahan": [],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-10-28",
+     "prediktor": 126.0,
+     "hasil": 21
+    },
+    {
+     "tanggal": "2026-10-14",
+     "prediktor": 100.0,
+     "hasil": 23
+    },
+    {
+     "tanggal": "2026-11-25",
+     "prediktor": 63.0,
+     "hasil": 26
+    }
+   ]
+  },
+  {
+   "hipotesis": "W08 stres puncak hari ini -> durasi tidur malam sesudahnya",
+   "n": 60,
+   "spearman": -0.3,
+   "belah_dua": {
+    "titik_belah": 93.0,
+    "n_bawah": 27,
+    "n_atas": 33,
+    "median_bawah": 4.8,
+    "median_atas": 4.42,
+    "selisih_atas_kurang_bawah": -0.38
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| -0.2972773043394329 < 0.30"
+   ],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-10",
+     "prediktor": 96,
+     "hasil": 1.39
+    },
+    {
+     "tanggal": "2026-11-01",
+     "prediktor": 91,
+     "hasil": 1.88
+    },
+    {
+     "tanggal": "2026-10-27",
+     "prediktor": 95,
+     "hasil": 1.97
+    }
+   ]
+  },
+  {
+   "hipotesis": "W09 langkah hari ini -> durasi tidur malam sesudahnya",
+   "n": 60,
+   "spearman": -0.42,
+   "belah_dua": {
+    "titik_belah": 3208.0,
+    "n_bawah": 30,
+    "n_atas": 30,
+    "median_bawah": 4.9,
+    "median_atas": 4.18,
+    "selisih_atas_kurang_bawah": -0.72
+   },
+   "status": "TERBIT",
+   "alasan_ditahan": [],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-25",
+     "prediktor": 2365,
+     "hasil": 7.95
+    },
+    {
+     "tanggal": "2026-10-15",
+     "prediktor": 2269,
+     "hasil": 7.38
+    },
+    {
+     "tanggal": "2026-11-04",
+     "prediktor": 2289,
+     "hasil": 7.18
+    }
+   ]
+  },
+  {
+   "hipotesis": "W10 menit intensitas -> Body Battery terkuras hari yang sama",
+   "n": 62,
+   "spearman": 0.57,
+   "belah_dua": {
+    "titik_belah": 0.0,
+    "n_bawah": 33,
+    "n_atas": 29,
+    "median_bawah": 45,
+    "median_atas": 67,
+    "selisih_atas_kurang_bawah": 22
+   },
+   "status": "TERBIT",
+   "alasan_ditahan": [],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-12-01",
+     "prediktor": 231,
+     "hasil": 89
+    },
+    {
+     "tanggal": "2026-11-24",
+     "prediktor": 155,
+     "hasil": 87
+    },
+    {
+     "tanggal": "2026-11-27",
+     "prediktor": 53,
+     "hasil": 83
+    }
+   ]
+  },
+  {
+   "hipotesis": "W11 skor tidur -> stres hari itu",
+   "n": 60,
+   "spearman": -0.46,
+   "belah_dua": {
+    "titik_belah": 49.5,
+    "n_bawah": 30,
+    "n_atas": 30,
+    "median_bawah": 29.5,
+    "median_atas": 24.5,
+    "selisih_atas_kurang_bawah": -5.0
+   },
+   "status": "TERBIT",
+   "alasan_ditahan": [],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-15",
+     "prediktor": 57,
+     "hasil": 15
+    },
+    {
+     "tanggal": "2026-11-22",
+     "prediktor": 54,
+     "hasil": 15
+    },
+    {
+     "tanggal": "2026-11-26",
+     "prediktor": 88,
+     "hasil": 18
+    }
+   ]
+  },
+  {
+   "hipotesis": "W12 durasi tidur -> langkah keesokan harinya (varian lag P1c)",
+   "n": 59,
+   "spearman": 0.02,
+   "belah_dua": {
+    "titik_belah": 4.63,
+    "n_bawah": 29,
+    "n_atas": 30,
+    "median_bawah": 3384,
+    "median_atas": 4287.5,
+    "selisih_atas_kurang_bawah": 903.5
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| 0.016657899379672506 < 0.30"
+   ],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-14",
+     "prediktor": 5.17,
+     "hasil": 13154
+    },
+    {
+     "tanggal": "2026-11-09",
+     "prediktor": 2.82,
+     "hasil": 12036
+    },
+    {
+     "tanggal": "2026-10-17",
+     "prediktor": 4.65,
+     "hasil": 11346
+    }
+   ]
+  },
+  {
+   "hipotesis": "W13 detak rata-rata hari berolahraga -> HRV malam sesudahnya",
+   "n": 27,
+   "spearman": -0.02,
+   "belah_dua": {
+    "titik_belah": 126.0,
+    "n_bawah": 13,
+    "n_atas": 14,
+    "median_bawah": 71.0,
+    "median_atas": 71.5,
+    "selisih_atas_kurang_bawah": 0.5
+   },
+   "status": "DITAHAN",
+   "alasan_ditahan": [
+    "|Spearman| -0.019283790821500044 < 0.30",
+    "selisih median belah-dua di bawah ambang praktis"
+   ],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-24",
+     "prediktor": 121.0,
+     "hasil": 44.0
+    },
+    {
+     "tanggal": "2026-10-13",
+     "prediktor": 126.0,
+     "hasil": 50.0
+    },
+    {
+     "tanggal": "2026-11-03",
+     "prediktor": 118.0,
+     "hasil": 50.0
+    }
+   ]
+  },
+  {
+   "hipotesis": "W14 beban olahraga 2 hari bertumpuk -> HRV malam sesudahnya",
+   "n": 60,
+   "spearman": -0.36,
+   "belah_dua": {
+    "titik_belah": 70.12,
+    "n_bawah": 30,
+    "n_atas": 30,
+    "median_bawah": 86.5,
+    "median_atas": 75.0,
+    "selisih_atas_kurang_bawah": -11.5
+   },
+   "status": "TERBIT",
+   "alasan_ditahan": [],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-24",
+     "prediktor": 208.0,
+     "hasil": 44.0
+    },
+    {
+     "tanggal": "2026-10-13",
+     "prediktor": 118.73,
+     "hasil": 50.0
+    },
+    {
+     "tanggal": "2026-11-03",
+     "prediktor": 195.5,
+     "hasil": 50.0
+    }
+   ]
+  },
+  {
+   "hipotesis": "W18 oksigen darah saat tidur -> HRV malam yang sama",
+   "n": 59,
+   "spearman": 0.38,
+   "belah_dua": {
+    "titik_belah": 96.0,
+    "n_bawah": 9,
+    "n_atas": 50,
+    "median_bawah": 65.0,
+    "median_atas": 84.5,
+    "selisih_atas_kurang_bawah": 19.5
+   },
+   "status": "TERBIT",
+   "alasan_ditahan": [],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-25",
+     "prediktor": 96.0,
+     "hasil": 44.0
+    },
+    {
+     "tanggal": "2026-10-14",
+     "prediktor": 96.0,
+     "hasil": 50.0
+    },
+    {
+     "tanggal": "2026-11-04",
+     "prediktor": 96.0,
+     "hasil": 50.0
+    }
+   ]
+  },
+  {
+   "hipotesis": "W21 durasi tidur -> Body Battery terendah hari itu (varian P6)",
+   "n": 60,
+   "spearman": 0.46,
+   "belah_dua": {
+    "titik_belah": 4.62,
+    "n_bawah": 30,
+    "n_atas": 30,
+    "median_bawah": 5.0,
+    "median_atas": 10.0,
+    "selisih_atas_kurang_bawah": 5.0
+   },
+   "status": "TERBIT",
+   "alasan_ditahan": [],
+   "catatan": "",
+   "contoh": [
+    {
+     "tanggal": "2026-11-23",
+     "prediktor": 4.42,
+     "hasil": 28
+    },
+    {
+     "tanggal": "2026-11-05",
+     "prediktor": 7.18,
+     "hasil": 25
+    },
+    {
+     "tanggal": "2026-11-26",
+     "prediktor": 7.95,
+     "hasil": 24
+    }
+   ]
+  }
+ ],
+ "deviasi_ganda": {
+  "n_pasangan": 60,
+  "median_rhr": 51.5,
+  "median_hrv": 82.0,
+  "jumlah_hari_ganda": 21,
+  "harapan_bila_bebas": 14.0,
+  "tanggal_ganda": [
+   "2026-10-09",
+   "2026-10-12",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-17",
+   "2026-10-18",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-28",
+   "2026-11-01",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-08",
+   "2026-11-09",
+   "2026-11-11",
+   "2026-11-14",
+   "2026-11-16",
+   "2026-11-19",
+   "2026-11-28"
+  ],
+  "ganda_sesudah_hari_berat(>=90 mnt kemarin)": 9,
+  "laju_dasar_hari_sesudah_berat": 0.23
+ },
+ "skor_menurut_pita_tidur": {
+  "<4 jam": {
+   "n": 17,
+   "median_skor": 33
+  },
+  "4-<5 jam": {
+   "n": 25,
+   "median_skor": 51
+  },
+  "5-<6 jam": {
+   "n": 12,
+   "median_skor": 62.5
+  },
+  ">=6 jam": {
+   "n": 6,
+   "median_skor": 63.0
+  }
+ },
+ "rekor_harian": {
+  "langkah_terbanyak": {
+   "nilai": 13154,
+   "tanggal": "2026-11-15"
+  },
+  "langkah_paling_sedikit": {
+   "nilai": 248,
+   "tanggal": "2026-10-01"
+  },
+  "tidur_terpanjang": {
+   "nilai": 7.95,
+   "tanggal": "2026-11-26",
+   "skor_malam_itu": 88
+  },
+  "tidur_terpendek": {
+   "nilai": 1.39,
+   "tanggal": "2026-11-11"
+  },
+  "skor_tidur_tertinggi": {
+   "nilai": 88,
+   "tanggal": "2026-11-26",
+   "durasi_malam_itu_jam": 7.95
+  },
+  "skor_tidur_terendah": {
+   "nilai": 21,
+   "tanggal": "2026-10-28"
+  },
+  "detak_istirahat_terendah": {
+   "nilai": 45,
+   "tanggal": "2026-11-27"
+  },
+  "detak_istirahat_tertinggi": {
+   "nilai": 60,
+   "tanggal": "2026-11-02"
+  },
+  "hrv_tertinggi": {
+   "nilai": 97.0,
+   "tanggal": "2026-11-30"
+  },
+  "hrv_terendah": {
+   "nilai": 44.0,
+   "tanggal": "2026-11-25"
+  },
+  "stres_rata_tertinggi": {
+   "nilai": 59,
+   "tanggal": "2026-10-12"
+  },
+  "stres_puncak_tertinggi": {
+   "nilai": 100,
+   "tanggal": "2026-11-13"
+  },
+  "bb_tertinggi_terendah": {
+   "nilai": 5,
+   "tanggal": "2026-10-07"
+  },
+  "bb_terisi_terbanyak": {
+   "nilai": 92,
+   "tanggal": "2026-10-24"
+  },
+  "respirasi_tidur_tertinggi": {
+   "nilai": 19.0,
+   "tanggal": "2026-11-02"
+  },
+  "proporsi_tidur_dalam_tertinggi": {
+   "nilai": 38.65030674846626,
+   "tanggal": "2026-10-05"
+  }
+ },
+ "rekor_aktivitas": {
+  "sesi_terlama": {
+   "nama": "Banyumas Cycling",
+   "jenis": "cycling",
+   "tanggal": "2026-10-25",
+   "menit": 318.9,
+   "kalori": 2053.0
+  },
+  "kalori_terbesar": {
+   "nama": "Banyumas Cycling",
+   "jenis": "cycling",
+   "tanggal": "2026-10-25",
+   "kalori": 2053.0,
+   "menit": 318.9
+  },
+  "lari_tercepat_min3km": {
+   "nama": "Banyumas - Base",
+   "tanggal": "2026-10-16",
+   "pace_menit_per_km": 6.99,
+   "km": 5.05
+  },
+  "jarak_terjauh": {
+   "nama": "Banyumas Cycling",
+   "jenis": "cycling",
+   "tanggal": "2026-10-25",
+   "km": 102.5
+  },
+  "total_menit_semua": 3178.4,
+  "total_menit_tenis": 2001.4,
+  "hari_multi_sesi": {
+   "2026-10-04": 2,
+   "2026-10-05": 2,
+   "2026-10-06": 2
+  }
+ },
+ "pola_tenis": {
+  "jumlah_sesi": 14,
+  "per_hari_pekan": {
+   "0": 2,
+   "1": 9,
+   "5": 2,
+   "2": 1
+  },
+  "jam_mulai": [
+   15,
+   15,
+   17,
+   17,
+   17,
+   18,
+   18,
+   18,
+   19,
+   19,
+   19,
+   19,
+   19,
+   21
+  ],
+  "median_menit": 165.5536376953125,
+  "sesi_selasa": [
+   {
+    "tanggal": "2026-10-06",
+    "mulai": "18:45",
+    "selesai_perkiraan": "21:39",
+    "menit": 174.9
+   },
+   {
+    "tanggal": "2026-10-06",
+    "mulai": "21:41",
+    "selesai_perkiraan": "21:41",
+    "menit": 0.1
+   },
+   {
+    "tanggal": "2026-10-13",
+    "mulai": "19:39",
+    "selesai_perkiraan": "21:36",
+    "menit": 117.3
+   },
+   {
+    "tanggal": "2026-10-20",
+    "mulai": "18:53",
+    "selesai_perkiraan": "21:35",
+    "menit": 162.2
+   },
+   {
+    "tanggal": "2026-10-27",
+    "mulai": "18:49",
+    "selesai_perkiraan": "22:56",
+    "menit": 247.8
+   },
+   {
+    "tanggal": "2026-11-03",
+    "mulai": "19:03",
+    "selesai_perkiraan": "22:18",
+    "menit": 195.5
+   },
+   {
+    "tanggal": "2026-11-10",
+    "mulai": "19:09",
+    "selesai_perkiraan": "23:10",
+    "menit": 242.0
+   },
+   {
+    "tanggal": "2026-11-17",
+    "mulai": "17:24",
+    "selesai_perkiraan": "19:36",
+    "menit": 132.7
+   },
+   {
+    "tanggal": "2026-11-24",
+    "mulai": "19:34",
+    "selesai_perkiraan": "23:01",
+    "menit": 208.0
+   }
+  ],
+  "selasa_dan_tidur_sesudahnya": [
+   {
+    "selasa": "2026-10-06",
+    "ada_tenis": true,
+    "menit_tenis": 175.0,
+    "tidur_malam_itu_jam": 3.78
+   },
+   {
+    "selasa": "2026-10-13",
+    "ada_tenis": true,
+    "menit_tenis": 117.3,
+    "tidur_malam_itu_jam": 2.05
+   },
+   {
+    "selasa": "2026-10-20",
+    "ada_tenis": true,
+    "menit_tenis": 162.2,
+    "tidur_malam_itu_jam": 3.85
+   },
+   {
+    "selasa": "2026-10-27",
+    "ada_tenis": true,
+    "menit_tenis": 247.8,
+    "tidur_malam_itu_jam": 1.97
+   },
+   {
+    "selasa": "2026-11-03",
+    "ada_tenis": true,
+    "menit_tenis": 195.5,
+    "tidur_malam_itu_jam": 4.63
+   },
+   {
+    "selasa": "2026-11-10",
+    "ada_tenis": true,
+    "menit_tenis": 242.0,
+    "tidur_malam_itu_jam": 1.39
+   },
+   {
+    "selasa": "2026-11-17",
+    "ada_tenis": true,
+    "menit_tenis": 132.7,
+    "tidur_malam_itu_jam": 4.57
+   },
+   {
+    "selasa": "2026-11-24",
+    "ada_tenis": true,
+    "menit_tenis": 208.0,
+    "tidur_malam_itu_jam": 2.15
+   },
+   {
+    "selasa": "2026-12-01",
+    "ada_tenis": false,
+    "menit_tenis": 0.0,
+    "tidur_malam_itu_jam": null
+   }
+  ]
+ },
+ "rentetan": {
+  "tidur_di_bawah_5_jam_beruntun": {
+   "panjang": 6,
+   "mulai": "2026-10-02"
+  },
+  "hari_beraktivitas_beruntun": {
+   "panjang": 3,
+   "mulai": "2026-10-04"
+  },
+  "hari_tanpa_aktivitas_beruntun": {
+   "panjang": 4,
+   "mulai": "2026-11-28"
+  },
+  "hari_memenuhi_target_langkah": 25,
+  "malam_tidur_di_bawah_5_jam": 42,
+  "malam_tidur_total_tercatat": 60,
+  "malam_tidur_7_jam_atau_lebih": 3
+ },
+ "catatan_hari_tepi": {
+  "2026-10-01": {
+   "langkah": 248,
+   "tidur_jam": null
+  },
+  "2026-12-01": {
+   "langkah": 11202,
+   "tidur_jam": 4.45
+  }
+ }
+}

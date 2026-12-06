@@ -1,0 +1,1469 @@
+{
+ "versi": 1,
+ "mode": "bayangan",
+ "tampilKeUser": false,
+ "usulan": "SI-32 tahap bayangan (D150-G)",
+ "rentangData": {
+  "dari": "2026-10-01",
+  "sampai": "2026-12-03",
+  "jumlahHari": 64
+ },
+ "aturan": "Mode bayangan SI-32: ESS dihitung per pola dengan rumus lag-1 transparan n-efektif = n x (1-rho)/(1+rho) (rho = korelasi-diri lag-1 terbesar dari seri prediktor dan seri hasil, dibatasi [0; 0,95]) dan diperiksa silang dengan selang bootstrap blok. Hasil ini TIDAK mengubah vonis gerbang atau terbit pola apa pun; penerapan ESS ke gerbang resmi adalah keputusan user terpisah.",
+ "metode": {
+  "rumusEss": "nEfektif = n x (1-rhoPakai)/(1+rhoPakai)",
+  "rhoPakai": "maks(korelasi-diri lag-1 seri prediktor, seri hasil), dibatasi [0; 0,95]",
+  "selangEss": "Fisher-z atas rho gerbang dengan galat baku 1/sqrt(nEfektif-3) — pendekatan terbuka, bukan selang pingouin gerbang",
+  "bootstrap": "blok bergerak, panjang blok maks(2, bulat(n^(1/3))), 1000 ulangan, benih 20261203",
+  "bootstrapTersedia": true,
+  "alasanBootstrapTidakTersedia": null
+ },
+ "ringkasan": {
+  "jumlahPola": 46,
+  "jumlahLolosGerbang": 22,
+  "jumlahTerbitKini": 21,
+  "jumlahBerubahVonis": 2,
+  "jumlahEssSelangTakTerbentuk": 15,
+  "idBerubahVonis": [
+   "penghubungKejadian:P3f",
+   "wawasanPertama:W14"
+  ],
+  "idTerbitBerubahVonis": [
+   "penghubungKejadian:P3f",
+   "wawasanPertama:W14"
+  ],
+  "rasioEssTerkecil": [
+   {
+    "id": "wawasanPertama:W01:steps",
+    "rasioEss": 0.0256,
+    "n": 64,
+    "nEfektif": 1.6
+   },
+   {
+    "id": "wawasanPertama:W01:stress_avg",
+    "rasioEss": 0.0256,
+    "n": 64,
+    "nEfektif": 1.6
+   },
+   {
+    "id": "wawasanPertama:W01:tidur_jam",
+    "rasioEss": 0.0256,
+    "n": 62,
+    "nEfektif": 1.6
+   },
+   {
+    "id": "wawasanPertama:W17:hrv_last_night",
+    "rasioEss": 0.0256,
+    "n": 62,
+    "nEfektif": 1.6
+   },
+   {
+    "id": "wawasanPertama:W17:respirasi_tidur",
+    "rasioEss": 0.0256,
+    "n": 62,
+    "nEfektif": 1.6
+   },
+   {
+    "id": "wawasanPertama:W17:resting_hr",
+    "rasioEss": 0.0256,
+    "n": 64,
+    "nEfektif": 1.6
+   },
+   {
+    "id": "wawasanPertama:W17:sleep_score",
+    "rasioEss": 0.0256,
+    "n": 62,
+    "nEfektif": 1.6
+   },
+   {
+    "id": "wawasanPertama:W17:steps",
+    "rasioEss": 0.0256,
+    "n": 64,
+    "nEfektif": 1.6
+   }
+  ]
+ },
+ "perPola": [
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P1a",
+   "n": 62,
+   "rho": -0.17,
+   "sk95Gerbang": [
+    -0.4,
+    0.08
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": -0.0914,
+   "rhoLag1Hasil": 0.307,
+   "rhoPakai": 0.307,
+   "nEfektif": 32.9,
+   "rasioEss": 0.5302,
+   "sk95Ess": [
+    -0.49,
+    0.18
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.41,
+    0.08
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P1b",
+   "n": 62,
+   "rho": -0.46,
+   "sk95Gerbang": [
+    -0.64,
+    -0.24
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.0914,
+   "rhoLag1Hasil": 0.1168,
+   "rhoPakai": 0.1168,
+   "nEfektif": 49.0,
+   "rasioEss": 0.7909,
+   "sk95Ess": [
+    -0.66,
+    -0.21
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.61,
+    -0.29
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P1c",
+   "n": 62,
+   "rho": 0.05,
+   "sk95Gerbang": [
+    -0.2,
+    0.3
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": -0.0914,
+   "rhoLag1Hasil": -0.3648,
+   "rhoPakai": 0.0,
+   "nEfektif": 62.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    -0.2,
+    0.3
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.15,
+    0.24
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P1d",
+   "n": 61,
+   "rho": 0.24,
+   "sk95Gerbang": [
+    -0.01,
+    0.46
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": -0.0683,
+   "rhoLag1Hasil": 0.297,
+   "rhoPakai": 0.297,
+   "nEfektif": 33.1,
+   "rasioEss": 0.542,
+   "sk95Ess": [
+    -0.11,
+    0.54
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.01,
+    0.49
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P2a",
+   "n": 62,
+   "rho": 0.41,
+   "sk95Gerbang": [
+    0.18,
+    0.6
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.0914,
+   "rhoLag1Hasil": -0.0704,
+   "rhoPakai": 0.0,
+   "nEfektif": 62.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    0.18,
+    0.6
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    0.2,
+    0.61
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P2b",
+   "n": 60,
+   "rho": -0.28,
+   "sk95Gerbang": [
+    -0.5,
+    -0.03
+   ],
+   "lolosGerbang": true,
+   "terbitKini": false,
+   "rhoLag1Prediktor": -0.0917,
+   "rhoLag1Hasil": -0.1307,
+   "rhoPakai": 0.0,
+   "nEfektif": 60.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    -0.5,
+    -0.03
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.5,
+    -0.03
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P3a",
+   "n": 62,
+   "rho": -0.73,
+   "sk95Gerbang": [
+    -0.83,
+    -0.58
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.3255,
+   "rhoLag1Hasil": -0.0704,
+   "rhoPakai": 0.0,
+   "nEfektif": 62.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    -0.83,
+    -0.59
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.82,
+    -0.6
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P3b",
+   "n": 62,
+   "rho": -0.6,
+   "sk95Gerbang": [
+    -0.74,
+    -0.42
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.3255,
+   "rhoLag1Hasil": -0.0914,
+   "rhoPakai": 0.0,
+   "nEfektif": 62.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    -0.74,
+    -0.41
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.76,
+    -0.38
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P3c",
+   "n": 63,
+   "rho": 0.38,
+   "sk95Gerbang": [
+    0.15,
+    0.57
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.3293,
+   "rhoLag1Hasil": 0.3175,
+   "rhoPakai": 0.3175,
+   "nEfektif": 32.6,
+   "rasioEss": 0.5181,
+   "sk95Ess": [
+    0.04,
+    0.64
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    0.16,
+    0.6
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P3d",
+   "n": 47,
+   "rho": -0.7,
+   "sk95Gerbang": [
+    -0.82,
+    -0.52
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.2551,
+   "rhoLag1Hasil": -0.0947,
+   "rhoPakai": 0.0,
+   "nEfektif": 47.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    -0.82,
+    -0.52
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.8,
+    -0.56
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P3e",
+   "n": 47,
+   "rho": -0.59,
+   "sk95Gerbang": [
+    -0.75,
+    -0.37
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.2551,
+   "rhoLag1Hasil": -0.0898,
+   "rhoPakai": 0.0,
+   "nEfektif": 47.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    -0.75,
+    -0.36
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.75,
+    -0.35
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P3f",
+   "n": 47,
+   "rho": 0.35,
+   "sk95Gerbang": [
+    0.07,
+    0.58
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.2551,
+   "rhoLag1Hasil": 0.2437,
+   "rhoPakai": 0.2437,
+   "nEfektif": 28.6,
+   "rasioEss": 0.6081,
+   "sk95Ess": [
+    -0.02,
+    0.64
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    0.07,
+    0.59
+   ],
+   "vonisBayangan": "GAGAL BAYANGAN",
+   "berubahVonis": true,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P4a",
+   "n": 14,
+   "rho": -0.1,
+   "sk95Gerbang": [
+    -0.6,
+    0.46
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.0726,
+   "rhoLag1Hasil": -0.4097,
+   "rhoPakai": 0.0726,
+   "nEfektif": 12.1,
+   "rasioEss": 0.8647,
+   "sk95Ess": [
+    -0.64,
+    0.5
+   ],
+   "panjangBlokBootstrap": 2,
+   "sk95Bootstrap": [
+    -0.88,
+    0.5
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P4b",
+   "n": 14,
+   "rho": 0.06,
+   "sk95Gerbang": [
+    -0.48,
+    0.57
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.0726,
+   "rhoLag1Hasil": -0.058,
+   "rhoPakai": 0.0726,
+   "nEfektif": 12.1,
+   "rasioEss": 0.8647,
+   "sk95Ess": [
+    -0.53,
+    0.61
+   ],
+   "panjangBlokBootstrap": 2,
+   "sk95Bootstrap": [
+    -0.57,
+    0.62
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P6a",
+   "n": 62,
+   "rho": 0.65,
+   "sk95Gerbang": [
+    0.48,
+    0.78
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.0914,
+   "rhoLag1Hasil": -0.1055,
+   "rhoPakai": 0.0,
+   "nEfektif": 62.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    0.48,
+    0.77
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    0.5,
+    0.78
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "penghubungKejadian",
+   "id": "P6b",
+   "n": 62,
+   "rho": 0.51,
+   "sk95Gerbang": [
+    0.3,
+    0.68
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.0914,
+   "rhoLag1Hasil": -0.094,
+   "rhoPakai": 0.0,
+   "nEfektif": 62.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    0.3,
+    0.67
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    0.31,
+    0.7
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W01:steps",
+   "n": 64,
+   "rho": -0.03,
+   "sk95Gerbang": [
+    -0.27,
+    0.22
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.9612,
+   "rhoLag1Hasil": -0.4221,
+   "rhoPakai": 0.95,
+   "nEfektif": 1.6,
+   "rasioEss": 0.0256,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.19,
+    0.12
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "uji kelompok — prediktor indikator 0/1; korelasi-diri lag-1 seri indikator struktural, koreksi ESS pendekatan kasar"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W01:stress_avg",
+   "n": 64,
+   "rho": -0.06,
+   "sk95Gerbang": [
+    -0.3,
+    0.19
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.9612,
+   "rhoLag1Hasil": 0.3107,
+   "rhoPakai": 0.95,
+   "nEfektif": 1.6,
+   "rasioEss": 0.0256,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.3,
+    0.21
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "uji kelompok — prediktor indikator 0/1; korelasi-diri lag-1 seri indikator struktural, koreksi ESS pendekatan kasar"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W01:tidur_jam",
+   "n": 62,
+   "rho": 0.1,
+   "sk95Gerbang": [
+    -0.15,
+    0.34
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.9607,
+   "rhoLag1Hasil": -0.0418,
+   "rhoPakai": 0.95,
+   "nEfektif": 1.6,
+   "rasioEss": 0.0256,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.11,
+    0.32
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "uji kelompok — prediktor indikator 0/1; korelasi-diri lag-1 seri indikator struktural, koreksi ESS pendekatan kasar"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W03",
+   "n": 62,
+   "rho": -0.44,
+   "sk95Gerbang": [
+    -0.62,
+    -0.21
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": 0.9339,
+   "rhoLag1Hasil": 0.1707,
+   "rhoPakai": 0.9339,
+   "nEfektif": 2.1,
+   "rasioEss": 0.0342,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.6,
+    -0.22
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": "selang ESS tak terbentuk (n efektif <= 3) — vonis bayangan bertumpu pada bootstrap blok saja",
+   "catatanKhusus": "uji kelompok — prediktor indikator 0/1; korelasi-diri lag-1 seri indikator struktural, koreksi ESS pendekatan kasar"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W04",
+   "n": 24,
+   "rho": -0.13,
+   "sk95Gerbang": [
+    -0.5,
+    0.29
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.8872,
+   "rhoLag1Hasil": -0.1717,
+   "rhoPakai": 0.8872,
+   "nEfektif": 1.4,
+   "rasioEss": 0.0598,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 3,
+   "sk95Bootstrap": [
+    -0.44,
+    0.12
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "uji kelompok — prediktor indikator 0/1; korelasi-diri lag-1 seri indikator struktural, koreksi ESS pendekatan kasar"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W04b",
+   "n": 24,
+   "rho": -0.04,
+   "sk95Gerbang": [
+    -0.44,
+    0.37
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.8872,
+   "rhoLag1Hasil": -0.2055,
+   "rhoPakai": 0.8872,
+   "nEfektif": 1.4,
+   "rasioEss": 0.0598,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 3,
+   "sk95Bootstrap": [
+    -0.43,
+    0.26
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "uji kelompok — prediktor indikator 0/1; korelasi-diri lag-1 seri indikator struktural, koreksi ESS pendekatan kasar"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W05a",
+   "n": 62,
+   "rho": 0.67,
+   "sk95Gerbang": [
+    0.5,
+    0.79
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.0442,
+   "rhoLag1Hasil": 0.307,
+   "rhoPakai": 0.307,
+   "nEfektif": 32.9,
+   "rasioEss": 0.5302,
+   "sk95Ess": [
+    0.42,
+    0.82
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    0.5,
+    0.79
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W05b",
+   "n": 62,
+   "rho": -0.81,
+   "sk95Gerbang": [
+    -0.88,
+    -0.7
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.0442,
+   "rhoLag1Hasil": -0.0704,
+   "rhoPakai": 0.0,
+   "nEfektif": 62.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    -0.88,
+    -0.7
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.87,
+    -0.71
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W06a",
+   "n": 62,
+   "rho": -0.26,
+   "sk95Gerbang": [
+    -0.48,
+    -0.01
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.03,
+   "rhoLag1Hasil": -0.1535,
+   "rhoPakai": 0.03,
+   "nEfektif": 58.4,
+   "rasioEss": 0.9417,
+   "sk95Ess": [
+    -0.48,
+    -0.0
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.48,
+    -0.0
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W06b",
+   "n": 62,
+   "rho": 0.07,
+   "sk95Gerbang": [
+    -0.18,
+    0.31
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.03,
+   "rhoLag1Hasil": -0.0704,
+   "rhoPakai": 0.03,
+   "nEfektif": 58.4,
+   "rasioEss": 0.9417,
+   "sk95Ess": [
+    -0.19,
+    0.32
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.19,
+    0.31
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W07a",
+   "n": 62,
+   "rho": 0.1,
+   "sk95Gerbang": [
+    -0.15,
+    0.34
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.0251,
+   "rhoLag1Hasil": 0.1168,
+   "rhoPakai": 0.1168,
+   "nEfektif": 49.0,
+   "rasioEss": 0.7909,
+   "sk95Ess": [
+    -0.19,
+    0.37
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.14,
+    0.38
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W07b",
+   "n": 62,
+   "rho": -0.37,
+   "sk95Gerbang": [
+    -0.56,
+    -0.13
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": 0.0251,
+   "rhoLag1Hasil": -0.1535,
+   "rhoPakai": 0.0251,
+   "nEfektif": 59.0,
+   "rasioEss": 0.951,
+   "sk95Ess": [
+    -0.57,
+    -0.13
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.64,
+    -0.08
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W08",
+   "n": 62,
+   "rho": -0.34,
+   "sk95Gerbang": [
+    -0.54,
+    -0.1
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.0205,
+   "rhoLag1Hasil": -0.0914,
+   "rhoPakai": 0.0,
+   "nEfektif": 62.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    -0.54,
+    -0.1
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.52,
+    -0.12
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W09",
+   "n": 62,
+   "rho": -0.45,
+   "sk95Gerbang": [
+    -0.63,
+    -0.23
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.3809,
+   "rhoLag1Hasil": -0.0914,
+   "rhoPakai": 0.0,
+   "nEfektif": 62.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    -0.63,
+    -0.23
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.65,
+    -0.23
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W10",
+   "n": 64,
+   "rho": 0.57,
+   "sk95Gerbang": [
+    0.38,
+    0.72
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.4067,
+   "rhoLag1Hasil": -0.2289,
+   "rhoPakai": 0.0,
+   "nEfektif": 64.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    0.38,
+    0.72
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    0.4,
+    0.74
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W11",
+   "n": 62,
+   "rho": -0.5,
+   "sk95Gerbang": [
+    -0.66,
+    -0.28
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.1535,
+   "rhoLag1Hasil": 0.1168,
+   "rhoPakai": 0.1168,
+   "nEfektif": 49.0,
+   "rasioEss": 0.7909,
+   "sk95Ess": [
+    -0.68,
+    -0.25
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.64,
+    -0.33
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W12",
+   "n": 61,
+   "rho": 0.06,
+   "sk95Gerbang": [
+    -0.2,
+    0.31
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": -0.0683,
+   "rhoLag1Hasil": -0.3531,
+   "rhoPakai": 0.0,
+   "nEfektif": 61.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    -0.19,
+    0.31
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.15,
+    0.26
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W13",
+   "n": 28,
+   "rho": -0.02,
+   "sk95Gerbang": [
+    -0.39,
+    0.36
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.1512,
+   "rhoLag1Hasil": -0.171,
+   "rhoPakai": 0.1512,
+   "nEfektif": 20.6,
+   "rasioEss": 0.7374,
+   "sk95Ess": [
+    -0.45,
+    0.42
+   ],
+   "panjangBlokBootstrap": 3,
+   "sk95Bootstrap": [
+    -0.51,
+    0.53
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W14",
+   "n": 62,
+   "rho": -0.35,
+   "sk95Gerbang": [
+    -0.55,
+    -0.11
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": 0.325,
+   "rhoLag1Hasil": -0.0704,
+   "rhoPakai": 0.325,
+   "nEfektif": 31.6,
+   "rasioEss": 0.5095,
+   "sk95Ess": [
+    -0.62,
+    0.0
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.54,
+    -0.13
+   ],
+   "vonisBayangan": "GAGAL BAYANGAN",
+   "berubahVonis": true,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W15",
+   "n": 29,
+   "rho": -0.16,
+   "sk95Gerbang": [
+    -0.49,
+    0.22
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.9129,
+   "rhoLag1Hasil": -0.2246,
+   "rhoPakai": 0.9129,
+   "nEfektif": 1.3,
+   "rasioEss": 0.0455,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 3,
+   "sk95Bootstrap": [
+    -0.44,
+    0.2
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "uji kelompok — prediktor indikator 0/1; korelasi-diri lag-1 seri indikator struktural, koreksi ESS pendekatan kasar"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W15b",
+   "n": 29,
+   "rho": -0.22,
+   "sk95Gerbang": [
+    -0.54,
+    0.16
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 0.9129,
+   "rhoLag1Hasil": 0.0744,
+   "rhoPakai": 0.9129,
+   "nEfektif": 1.3,
+   "rasioEss": 0.0455,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 3,
+   "sk95Bootstrap": [
+    -0.52,
+    0.11
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "uji kelompok — prediktor indikator 0/1; korelasi-diri lag-1 seri indikator struktural, koreksi ESS pendekatan kasar"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W17:hrv_last_night",
+   "n": 62,
+   "rho": 0.24,
+   "sk95Gerbang": [
+    -0.01,
+    0.46
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 1.0,
+   "rhoLag1Hasil": -0.0704,
+   "rhoPakai": 0.95,
+   "nEfektif": 1.6,
+   "rasioEss": 0.0256,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.03,
+    0.46
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "prediktor indeks waktu (tren) — korelasi-diri lag-1 prediktor struktural; koreksi ESS kasar untuk kelas uji ini"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W17:respirasi_tidur",
+   "n": 62,
+   "rho": -0.07,
+   "sk95Gerbang": [
+    -0.32,
+    0.18
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 1.0,
+   "rhoLag1Hasil": -0.0442,
+   "rhoPakai": 0.95,
+   "nEfektif": 1.6,
+   "rasioEss": 0.0256,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.33,
+    0.25
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "prediktor indeks waktu (tren) — korelasi-diri lag-1 prediktor struktural; koreksi ESS kasar untuk kelas uji ini"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W17:resting_hr",
+   "n": 64,
+   "rho": -0.28,
+   "sk95Gerbang": [
+    -0.5,
+    -0.04
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 1.0,
+   "rhoLag1Hasil": 0.2764,
+   "rhoPakai": 0.95,
+   "nEfektif": 1.6,
+   "rasioEss": 0.0256,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.56,
+    0.1
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "prediktor indeks waktu (tren) — korelasi-diri lag-1 prediktor struktural; koreksi ESS kasar untuk kelas uji ini"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W17:sleep_score",
+   "n": 62,
+   "rho": 0.2,
+   "sk95Gerbang": [
+    -0.05,
+    0.43
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 1.0,
+   "rhoLag1Hasil": -0.1535,
+   "rhoPakai": 0.95,
+   "nEfektif": 1.6,
+   "rasioEss": 0.0256,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.04,
+    0.44
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "prediktor indeks waktu (tren) — korelasi-diri lag-1 prediktor struktural; koreksi ESS kasar untuk kelas uji ini"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W17:steps",
+   "n": 64,
+   "rho": -0.13,
+   "sk95Gerbang": [
+    -0.37,
+    0.12
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 1.0,
+   "rhoLag1Hasil": -0.3091,
+   "rhoPakai": 0.95,
+   "nEfektif": 1.6,
+   "rasioEss": 0.0256,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.3,
+    0.05
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "prediktor indeks waktu (tren) — korelasi-diri lag-1 prediktor struktural; koreksi ESS kasar untuk kelas uji ini"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W17:stress_avg",
+   "n": 64,
+   "rho": -0.23,
+   "sk95Gerbang": [
+    -0.45,
+    0.02
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 1.0,
+   "rhoLag1Hasil": 0.2427,
+   "rhoPakai": 0.95,
+   "nEfektif": 1.6,
+   "rasioEss": 0.0256,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.47,
+    0.07
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "prediktor indeks waktu (tren) — korelasi-diri lag-1 prediktor struktural; koreksi ESS kasar untuk kelas uji ini"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W17:tidur_jam",
+   "n": 62,
+   "rho": 0.11,
+   "sk95Gerbang": [
+    -0.14,
+    0.35
+   ],
+   "lolosGerbang": false,
+   "terbitKini": false,
+   "rhoLag1Prediktor": 1.0,
+   "rhoLag1Hasil": -0.0914,
+   "rhoPakai": 0.95,
+   "nEfektif": 1.6,
+   "rasioEss": 0.0256,
+   "sk95Ess": null,
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    -0.16,
+    0.37
+   ],
+   "vonisBayangan": "SUDAH GAGAL GERBANG",
+   "berubahVonis": false,
+   "essSelangTerhitung": false,
+   "pijakanVonis": null,
+   "catatanKhusus": "prediktor indeks waktu (tren) — korelasi-diri lag-1 prediktor struktural; koreksi ESS kasar untuk kelas uji ini"
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W18",
+   "n": 61,
+   "rho": 0.33,
+   "sk95Gerbang": [
+    0.08,
+    0.54
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.147,
+   "rhoLag1Hasil": -0.0653,
+   "rhoPakai": 0.0,
+   "nEfektif": 61.0,
+   "rasioEss": 1.0,
+   "sk95Ess": [
+    0.09,
+    0.54
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    0.1,
+    0.57
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  },
+  {
+   "keluarga": "wawasanPertama",
+   "id": "W21",
+   "n": 62,
+   "rho": 0.48,
+   "sk95Gerbang": [
+    0.26,
+    0.65
+   ],
+   "lolosGerbang": true,
+   "terbitKini": true,
+   "rhoLag1Prediktor": -0.0914,
+   "rhoLag1Hasil": 0.0732,
+   "rhoPakai": 0.0732,
+   "nEfektif": 53.5,
+   "rasioEss": 0.8636,
+   "sk95Ess": [
+    0.24,
+    0.66
+   ],
+   "panjangBlokBootstrap": 4,
+   "sk95Bootstrap": [
+    0.29,
+    0.66
+   ],
+   "vonisBayangan": "TETAP LOLOS",
+   "berubahVonis": false,
+   "essSelangTerhitung": true,
+   "pijakanVonis": null,
+   "catatanKhusus": null
+  }
+ ],
+ "catatan": "Mode bayangan: hasil ini bahan penilaian siklus berikutnya. Tidak ada vonis gerbang/terbit yang berubah; penerapan ESS ke gerbang resmi = keputusan user terpisah (SI-32 tahap penerapan)."
+}

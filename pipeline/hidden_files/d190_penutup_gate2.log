@@ -1,0 +1,74 @@
+[gate] suite pipeline penuh: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/tests_pipeline.py --payload-out /home/hatch/workspace/garmin_base_graph/.gate_tests_payload.json (cwd=/tmp)
+OK REGISTRY MD: 36 entri
+payload tes tertulis di /home/hatch/workspace/garmin_base_graph/.gate_tests_payload.json | {'PASS': 163}
+
+[gate] suite hermetik: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/tests_hermetik.py --json-out /home/hatch/workspace/garmin_base_graph/.gate_hermetik_payload.json (cwd=/tmp)
+inis + jendela wearable hitung tangan
+H62 PASS — FP-07 SYNTHETIC_FIXTURE: >= 2 pemeriksaan -> tabel delta longitudinal biomarker vs wearable hitung tangan
+H63 PASS — FP-07 SYNTHETIC_FIXTURE: median SRI memakai ulang fungsi FP-01 persis
+H64 PASS — FP-07 SYNTHETIC_FIXTURE: kontrak FeaturePlugin penuh di registri (7 plugin)
+H65 PASS — FP-07 SYNTHETIC_FIXTURE: batas jendela 30/90 hari SEBELUM tanggal lab ditegakkan
+H66 PASS — FP-07 SYNTHETIC_FIXTURE: parameter nilai teks (tekanan darah) tampil jujur, tidak ikut delta angka
+H67 PASS — FP-07 SYNTHETIC_FIXTURE: gerbang jujur tanpa sumber data + kontrak syarat minimum
+H68 PASS — WP-9 SYNTHETIC_FIXTURE: pemilih kata kunci chat membuka blok plugin terkait (jetlag -> FP-01), tanpa kata kunci tidak
+H69 PASS — WP-9 SYNTHETIC_FIXTURE: uji mutasi cek-angka v4 — angka plugin (SRI FP-01, jeda pendinginan FP-02) terdaftar lolos, angka karangan tertahan
+H70 PASS — WP-9 SYNTHETIC_FIXTURE: baris status 7 plugin di konteks chat < 180 token & total tetap < 8000
+H71 PASS — D189-G Bagian 3a: peta_panas_detak fixture deterministik + kontrak skema v10
+H72 PASS — D190-G SYNTHETIC_FIXTURE: pola_wawasan atas basis data rekaan beku — daftar ID terbit (W05a, W05b) + jumlah 30 diuji / 2 terbit / 28 ditahan dipatok di lapisan hermetik, deterministik dua jalan
+LAPISAN HERMETIK: 92 PASS / 0 FAIL dari 92 tes (fixture beku fixture_hermetik_v1.json, jendela 2026-11-16..2026-11-29)
+hasil tertulis: /home/hatch/workspace/garmin_base_graph/.gate_hermetik_payload.json
+
+[gate] suite laporan PDF: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/tests_report.py (cwd=/tmp)
+enda tidur tanpa ◆, kalimat legenda tetap ada
+[PASS] R24 tanda ≥ tetap tampil (Bulanan, peta tebing tidur)
+[PASS] R24 label grafik rentang vital lengkap + satuan poin
+[PASS] R24 baris perangkat: ID 3474922726 di ketiga PDF
+[PASS] R24 cabang perangkat D188-G: profil terisi -> nama + firmware '(dicatat pengguna)' di ketiga PDF, profil kosong -> 'menunggu sinkron perangkat' tanpa 'Forerunner'; tanpa hardcode 'jam Garmin (Forerunner)' — profil: Garmin Forerunner 965 / 29.52
+[PASS] R24 kata ganti klinis: '80% hari berada' + 'pada data ini', tanpa harimu/di datamu/milikmu — harimu: False; datamu: False; milikmu: False
+[PASS] R24 Bulanan: 'atas data jam milikmu sendiri'
+[PASS] R24 keepWithNext=True pada 5 gaya judul/subjudul — ditemukan 5
+[PASS] R24 tabel 'Penanda hari terakhir pekan' dalam KeepTogether
+[PASS] R24 halaman bangun-uji dalam rentang struktural (Mingguan 4-6, Bulanan 5-7, Dokter 3-4) — mingguan 5; bulanan 6; klinis 3
+[PASS] R24 PDF terbit cocok persis byte+SHA-256 penunjuk laporan_terbaru.json + halaman dalam rentang — mingguan 5 hlm, angka penunjuk cocok: True; bulanan 6 hlm, angka penunjuk cocok: True; klinis 3 hlm, angka penunjuk cocok: True
+[PASS] R24 seluruh judul seksi wajib hadir 100% di ketiga PDF bangun-uji — 0 hilang
+[PASS] R26 Peta tidur sebulan: sel aktif memuat satuan 'j' — pola 'X,X j' 30, hari tidur 30 (2026-11-07..2026-12-06)
+[PASS] R26 label bulan sel pertama + tiap tanggal 1; kalimat penjelas baru hadir — awal '7 Nov'; tanggal 1: ['1 Des']
+
+39/39 PASS
+
+[gate] harness seri W: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/harness/run_w_tests.py (cwd=/tmp)
+ pagi; ketiadaan tidur dinilai TIDAK_DIPAKAI'}, alasan tidur 28 Nov=TIDAK_DIPAKAI
+PASS F12: followupDecision={'perlu': False, 'berhenti': True, 'ditahan': False, 'alasan': 'batas percobaan susulan tercapai (4/4) untuk hari ini', 'percobaanHariIni': 4, 'untukTanggal': '2026-11-28', 'dihitungPada': '2026-11-28T08:00:00+07:00'}, keputusan={'perlu': False, 'berhenti': True, 'ditahan': False, 'alasan': 'batas percobaan susulan tercapai (4/4) untuk hari ini'}
+PASS F13: followupDecision={'perlu': False, 'berhenti': False, 'ditahan': True, 'alasan': 'ditahan: gerbang blokir persisten aktif (S01 sejak 2026-11-28T07:00:13.715495+07:00) — sinkron susulan ditahan sesuai D22', 'percobaanHariIni': 0, 'untukTanggal': '2026-11-28', 'dihitungPada': '2026-11-28T07:00:00+07:00'}, keputusan={'perlu': False, 'berhenti': False, 'ditahan': True, 'alasan': 'ditahan: gerbang blokir persisten aktif (S01 sejak 2026-11-28T07:00:13.715495+07:00) — sinkron susulan ditahan sesuai D22'}
+PASS A6B: alasan ketiadaan 25 Nov: {'bb': 'BELUM_TERSINKRON', 'hrv': 'BELUM_TERSINKRON', 'respirasi': 'BELUM_TERSINKRON', 'tidur': 'BELUM_TERSINKRON'}
+PASS NF1: newlyFinal panggilan 1=['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25'], panggilan 2=['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25']
+
+HARNESS W: 33/33 PASS
+
+[gate] harness mutasi: /usr/bin/python3 /home/hatch/workspace/garmin_base_graph/harness/run_mutation.py (cwd=/tmp)
+PASS MUT-S01: tanggal masa depan -> s01_checks tidak lolos; kontrol bersih lolos
+PASS MUT-K01: JWT/Bearer tertanam -> terdeteksi; teks bersih -> tidak ada temuan
+PASS MUT-G01: jumlah turun -> 2 kegagalan; sama -> lolos
+PASS MUT-G02: snapshot basi (kemarin) -> gagal; segar -> lolos
+PASS MUT-G03: digest beda 1 field -> gagal; sama -> lolos
+PASS MUT-G04: jendela 13 hari -> gagal; 14 hari pas -> lolos
+PASS MUT-C01: 1 tanggal tanpa status -> C01 FAIL; lengkap -> PASS
+PASS MUT-F08: compute_missing_records dibutakan -> F08 FAIL; kontrol -> PASS
+PASS MUT-E01: helper selalu exit 0 pada 401 -> E01 FAIL; kontrol -> PASS
+PASS MUT-E02: gerbang buta blokir -> E02 FAIL; kontrol -> PASS
+PASS MUT-S05: gerbang buta blokir -> S05 FAIL; kontrol -> PASS
+PASS MUT-L01: acquire_lock tanpa flock -> L01 FAIL; kontrol -> PASS
+PASS MUT-S06: S01 kembali hitungan persis -> S06 FAIL; kontrol -> PASS
+
+HARNESS MUTASI: 13/13 PASS
+
+[gate] LOLOS
+  [OK] sync.lock diambil + deploy_state.json ditulis
+  [OK] pindai penanda pemotongan bersih
+  [OK] suite pipeline: 163 tes, 0 FAIL
+  [OK] suite hermetik: 92 tes, 0 FAIL
+  [OK] tes mekanisme E01/E02/S05/F08/L01/S06 PASS
+  [OK] suite laporan PDF: 39/39 PASS
+  [OK] harness seri W lulus dari cwd asing
+  [OK] harness mutasi: semua tes FAIL pada input FAIL-nya
+  [OK] code_manifest.json ditulis

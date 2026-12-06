@@ -1,0 +1,111 @@
+{
+ "si": "SI-47",
+ "mode": "bayangan",
+ "tampilKeUser": false,
+ "dibuatPada": "2026-12-03T17:09:25+00:00",
+ "kriteriaDinyatakanSebelumJalan": {
+  "batasWaktuTotalDetik": 900,
+  "ambangSpearmanRataRata": 0.5,
+  "model": "AutonLab/MOMENT-1-small",
+  "panjangSeri": 512
+ },
+ "jumlahHari": 64,
+ "jumlahTitikMentah": 33744,
+ "metode": "Embedding MOMENT-1-small atas seri detak per hari (512 titik) di venv terisolasi; kemiripan kosinus; pembanding jarak Euclidean atas fitur agregat harian ter-z-score; kesepakatan diukur dengan korelasi peringkat Spearman antar peringkat tetangga + tumpang tindih 5 tetangga teratas.",
+ "hasil": {
+  "waktuTotalDetik": 20.38,
+  "waktuMuatModelDetik": 13.84,
+  "waktuEmbeddingDetik": 5.07,
+  "dimensiEmbedding": 512,
+  "spearmanRataRata": 0.4968,
+  "spearmanMinimum": -0.558,
+  "tumpangTindihTop5RataRata": 0.3094
+ },
+ "lulusWaktu": true,
+ "lulusKesepakatan": false,
+ "vonis": "gugur",
+ "alasanGugur": "Spearman rata-rata 0.4968 < ambang 0.5",
+ "contohTetangga": {
+  "2026-11-29": {
+   "moment": [
+    "2026-10-13",
+    "2026-11-11",
+    "2026-10-31",
+    "2026-11-08",
+    "2026-11-24"
+   ],
+   "pembanding": [
+    "2026-11-23",
+    "2026-10-29",
+    "2026-10-03",
+    "2026-11-16",
+    "2026-10-05"
+   ]
+  },
+  "2026-11-30": {
+   "moment": [
+    "2026-10-26",
+    "2026-10-10",
+    "2026-10-29",
+    "2026-11-09",
+    "2026-10-15"
+   ],
+   "pembanding": [
+    "2026-11-26",
+    "2026-12-03",
+    "2026-11-21",
+    "2026-10-02",
+    "2026-10-29"
+   ]
+  },
+  "2026-12-01": {
+   "moment": [
+    "2026-11-10",
+    "2026-11-08",
+    "2026-10-20",
+    "2026-10-27",
+    "2026-11-18"
+   ],
+   "pembanding": [
+    "2026-11-10",
+    "2026-11-24",
+    "2026-10-06",
+    "2026-10-27",
+    "2026-11-18"
+   ]
+  },
+  "2026-12-02": {
+   "moment": [
+    "2026-10-07",
+    "2026-11-23",
+    "2026-10-05",
+    "2026-10-19",
+    "2026-11-26"
+   ],
+   "pembanding": [
+    "2026-10-07",
+    "2026-11-11",
+    "2026-10-28",
+    "2026-11-04",
+    "2026-11-25"
+   ]
+  },
+  "2026-12-03": {
+   "moment": [
+    "2026-10-15",
+    "2026-11-09",
+    "2026-10-19",
+    "2026-11-28",
+    "2026-10-17"
+   ],
+   "pembanding": [
+    "2026-10-02",
+    "2026-11-26",
+    "2026-11-30",
+    "2026-11-05",
+    "2026-10-10"
+   ]
+  }
+ },
+ "status": "terhitung"
+}

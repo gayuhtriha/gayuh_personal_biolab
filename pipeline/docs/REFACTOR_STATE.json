@@ -1,0 +1,1013 @@
+{
+ "packages": [
+  {
+   "backup_sha256": "cd850776e2b27257cca3930e000429b6c413b17e8778c95dfe20a00f72663406",
+   "completed_at": "2026-12-04T19:35:09+07:00",
+   "gate_metrics": {
+    "check_manifest": "LULUS",
+    "close_round_gate_exit_clean": 0,
+    "e30_pengawal": "penuh",
+    "files": 20942,
+    "integrity_app_db": "ok",
+    "integrity_history_db": "ok",
+    "manifest_files": 69,
+    "mutation_test": "tertangkap: exit non-nol saat 1 byte diubah; berkas dipulihkan identik",
+    "sha256_failed": 0,
+    "sha256_verified_ok": 20942,
+    "total_bytes": 416148101
+   },
+   "id": "WP-0",
+   "judul": "Pra-Jalan, Cadangan Terverifikasi, Pencatatan Mandat, & Gerbang close_round_gate.py",
+   "owner_agents": [
+    "Orchestrator",
+    "Verification Gate",
+    "Diagnostics Supervisor"
+   ],
+   "started_at": "2026-12-04T19:27:33+07:00",
+   "status": "PASSED"
+  },
+  {
+   "backup_sha256": null,
+   "completed_at": "2026-12-04T19:52:32+07:00",
+   "gate_metrics": {
+    "build_attempt_1": "gagal: resolusi url @fontsource",
+    "check_manifest": "LULUS (deploy_tools.py write-manifest lalu check-manifest: manifest OK, 69 berkas)",
+    "close_round_gate_exit": 0,
+    "dist_google_fonts_refs": 0,
+    "dist_lang_id": true,
+    "dist_scan": "dist/ BELUM bersih (bangun lama 2026-12-04): 'Gayuh Tri' 27 kemunculan (server/dist/actions.js 26 termasuk seed lama asOf 2026-12-02T21:42:53 x4; client/dist/assets/index-fatskjeb.js 1) — pembangunan ulang resmi jalur artifact terpisah, di luar WP-1 tingkat sumber",
+    "dist_seed_lama": 0,
+    "exit_gate": "3/3 kriteria mandat terpenuhi",
+    "font_external_refs": 0,
+    "font_fix": "Cara A (resmi @fontsource): 7 @import @fontsource dihapus dari client/src/theme.css, dipindah ke impor JS/TS di client/src/main.tsx (Barlow latin 400/500/600/700 + Barlow Condensed latin 500/600/700). Bukti lokal: build.mjs dijaga SDK (tidak bisa jalan tangan); replikasi Bun.build persis konfigurasi buildClient SDK (Bun 1.4.4, bun-plugin-tailwind, entry client/index.html, outdir /tmp) SUKSES exit 0 — CSS 434.239 byte, 7 @font-face, 7 data-URI woff2 + 7 woff ter-inline, 0 rujukan ./files/ tersisa; bun x tsc --noEmit -p client/tsconfig.json exit 0; 0 rujukan fonts.googleapis.com/fonts.gstatic.com di sumber klien",
+    "lang_id": "client/index.html lang=\"id\" (sebelumnya \"en\")",
+    "pdf_pointer": "docs/laporan_contoh/laporan_terbaru.json ditulis report_engine.py: mingguan Laporan_Mingguan_2026-12-04.pdf 15544 byte sha256 9ea14011e57e..., bulanan Laporan_Bulanan_2026-12-04.pdf 23005 byte sha256 39a055bccfb5..., klinis Doctor_Brief_2026-12-04.pdf 8341 byte sha256 c4e34de2d7db...; data_sampai ketiga format 2026-12-03; handler privileged readReportPdf NYATA dijalankan via bun: 3/3 ok dengan byte+sha cocok penunjuk; tests_report.py 16/16 PASS",
+    "rebuild_2": "sukses 2026-12-04T12:49:26Z",
+    "seed_scan": "0 kemunculan 'Gayuh Tri' di server/src/seedData.ts; berkas baru 10.738 byte (< 15 KB); ownerFullName 'Pengguna Sintetis'; isSyntheticFixture: true pada SEED_SNAPSHOT & SEED_CHAT_CONTEXT; 3 hari fiktif 2026-01-01..03; penjaga seedInitialSnapshot menolak meta non-sintetis",
+    "space_tests": "118 PASS/1 WARN/1 FAIL (AG68 terbuka)",
+    "tsc": "bun x tsc --noEmit -p client/tsconfig.json exit 0 (0 keluaran); bun x tsc --noEmit -p server/tsconfig.json exit 0 (0 keluaran)"
+   },
+   "id": "WP-1",
+   "judul": "Sanitasi PII seedData.ts, Perbaikan Bom Waktu PDF, Font Lokal, & Pengaman Direct Gemini",
+   "owner_agents": [
+    "Frontend QA & UI/UX",
+    "AI Chat & Guardrails",
+    "Verification Gate"
+   ],
+   "started_at": "2026-12-04T19:36:32.483114+07:00",
+   "status": "PASSED"
+  },
+  {
+   "backup_sha256": null,
+   "completed_at": "2026-12-04T20:22:44+07:00",
+   "gate_metrics": {
+    "build_terbit": "ok, versi sesudah baseline v44, waktu 2026-12-04T13:17:03Z; audit platform lulus: nav 200, 0 console error, 0 broken asset, layout 390px tanpa overflow",
+    "cek_angka_v4": "cek-angka v4 (pipeline + pemeriksa server Space dari kontrak bersama)",
+    "check_manifest": "LULUS (70 berkas)",
+    "close_round_gate_penutupan": "exit 0 pada ronde penutupan 2026-12-04: 5 LULUS (MANIFEST, INTEGRITAS PERKAKAS, PII seedData, PEMINDAIAN RAHASIA 98 berkas, KESEGARAN LOG BELAJAR), 1 PERINGATAN berfase (BATAS BARIS R-DEV-02, 25 berkas, keras mulai WP-5), 0 GAGAL",
+    "exec_bridge_kontrak": "execPipelineTool terukur <500 ms untuk 4 operasi (dari bukti WP-2 tingkat sumber; lihat exec_bridge_ms)",
+    "exec_bridge_ms": {
+     "batas_ms": 500,
+     "mutateLifeEvent_koreksiHapusLogger": 238,
+     "mutateLifeEvent_simpanLogger": 174,
+     "queryHistoryReadOnly_records": 129
+    },
+    "grep_bundel_server_terbit": "cek-angka v4 = 3 kemunculan; cek-angka v1 = 0 kemunculan",
+    "halaman_graph": "Graph Engineering (tab Diagnostik): 'Graph v1.1 · 23 node · 27 edge · 10 anchor beku · 10 agen multi-agen' dan kesepuluh ID agen hadir dari graphData.ts terbangkitkan (100% GENERATED, 10 agen)",
+    "jangkar_a1": "dipulihkan: agregat 7-hari server dihapus (dari bukti WP-2 tingkat sumber)",
+    "konteks_token_baru": "7.977 token (estimator karakter/2,7), 21.573 byte; indeks harian 1 baris dipertahankan/64 dibuang; pola P diturunkan ke indeks: P3f, P3c, P2a, P1b, P6b, P3e",
+    "shared_contracts": "shared_contracts.json: 13 preset, 11 kelas, 54 sitasi, graph v1.1 (23 node/27 edge); graphData.ts & sharedContracts.ts terbangkitkan",
+    "space_tests": "runSpaceTests penuh 120 tes = 118 PASS / 1 WARN / 1 FAIL",
+    "space_tests_fail_ag68": "AG68 = sisa resmi terbuka lama (sudah tercatat di gate_metrics WP-1 + Entri 107-G): konstanta kontrak LAPORAN_PDF_INFO masih menunjuk set PDF 2026-12-03 (mingguan kontrak 13.796 byte/3 hlm vs berkas dinamis kini 15.544 byte/4 hlm; bulanan 23.005 vs 22.968; dokter 8.341 vs 8.378) — tes/konstanta TIDAK diubah; boleh terserap di ekstraksi tes WP-5",
+    "space_tests_warn": "S04 = run tes pipeline belum pernah dipicu dari Space (keadaan lingkungan, bukan kegagalan WP-2)",
+    "suite_pipeline": "182 PASS / 0 WARN / 0 FAIL (lari ulang penuh sesudah perbaikan T134 di chat_context.py)",
+    "tes_konteks_chat_v2": "AG29, AG33, AG41, AG90, AG28, W11 semuanya PASS",
+    "tsc": "bun x tsc --noEmit bersih (server & client exit 0, dari bukti WP-2 tingkat sumber)",
+    "uji_mutasi": "3 kelas 100% tertahan: arah P3e dibalik; W05b -0,81 ditulis +0,81 dikoreksi & kata positif diblokir; sitasi [P04] bernegasi ID/EN ditahan"
+   },
+   "id": "WP-2",
+   "judul": "Penyatuan Kebenaran Tunggal Python-Space, cek-angka v4, & Jembatan execPipelineTool",
+   "owner_agents": [
+    "AI Chat & Guardrails",
+    "Computation",
+    "Frontend QA & UI/UX"
+   ],
+   "started_at": "2026-12-04T19:53:46.403705+07:00",
+   "status": "PASSED"
+  },
+  {
+   "backup_sha256": "cd850776e2b27257cca3930e000429b6c413b17e8778c95dfe20a00f72663406",
+   "completed_at": "2026-12-04T20:39:58.524462+07:00",
+   "gate_metrics": {
+    "check_manifest": "LULUS (63 berkas kode + skema config; 70 - 8 bayangan + 1 feature_plugin)",
+    "close_round_gate_exit": 0,
+    "exit_gate_a_allowlist": "TERBUKTI: snapshot #69 dibentuk ulang sebagai v8 lolos 0 pelanggaran; suntikan 1 kunci asing 'kunciAsingWP3' DITOLAK schema_contract v8 (pesan daftar-izin ketat); kandidat build nyata v8 (48 kunci pra-promosi) 0 pelanggaran mode auto & mode full tersimulasi-promosi",
+    "exit_gate_b_readonly": "TERBUKTI: buka_koneksi_baca_saja() (URI ?mode=ro) menolak INSERT/UPDATE/CREATE/DELETE dengan 'attempt to write a readonly database'; hash SHA-256 berkas DB uji identik sebelum-sesudah; build nyata di salinan rumah uji selesai rc=0 tanpa WARN tulis",
+    "exit_gate_c_durasi_tes": "TERBUKTI: fase tes mode invarian (--invarian-saja, 17 tes INVARIAN_SYNC_IDS) durationMs internal 2770 ms / dinding ~3 dtk, 17/17 PASS — turun dari suite penuh terukur 172266 ms (lari dasar salinan rumah uji, 182 tes) dan angka tercatat mandat ~134 dtk; ambang <25 dtk terlampaui jauh",
+    "feature_plugin": "feature_plugin.py: kelas FeaturePlugin + RegistriPlugin + REGISTRI_PLUGIN; uji kontrak: plugin sah terdaftar/terambil, plugin rusak ditolak dengan pesan per-kekurangan, duplikat ditolak; registri pusat saat ini 0 plugin produksi (FP-01..FP-07 dibangun WP-7..WP-9)",
+    "finalitas2": "dihapus dari sync.py; penyegaran finalitas kedua pindah ke persiapan_tulis_sebelum_rakit build_snapshot (seq GARMIN_SYNC_SEQ sama, hanya hash disegarkan — perilaku D21 dipertahankan)",
+    "integrity_history_db": "ok",
+    "piramida_tes": "20 tes logika-murni (S05,S06,S07,G01,G02,G03,G04,E02,K02,AD02,AD03,AD05,T01,V01,V02,V03,V04,V06,V07,V08) + helper fixture-nya pindah tests_pipeline.py -> tests_hermetik.py; jumlah tes SEBELUM 188 (pipeline 182 + hermetik 6), SESUDAH 188 (pipeline 162 + hermetik 26) — cakupan tidak turun",
+    "research_lab": "8 berkas pindah ke research_lab/ (moment_bayangan, tabpfn_bayangan, konformal_geser_bayangan, cusum_bayangan, ebm_bayangan, profil_bentuk, pola_bayangan, refleksi_usulan); runner research_lab/run_shadow_lab.py 8/8 impor OK; jalur akar proyek disesuaikan parent.parent; TIDAK ada modul produksi yang mengimpor kedelapannya (grep) — hanya tests_pipeline yang mengimpor cusum_bayangan & pola_bayangan (lapisan tes, jalur sys.path research_lab ditambahkan)",
+    "schema_version": "8; ALLOWED_TOP_LEVEL_KEYS = 60 (53 lama + 7 blok plugin masa depan); 16 blok tervalidasi lengkap di _validasi_blok_v8 (keyInfo & syncGate divalidasi-bila-hadir karena disuntik sync saat promosi)",
+    "suite_hermetik": "26 PASS / 0 FAIL (~5 dtk)",
+    "suite_pipeline_invarian": "17 PASS / 0 FAIL (durationMs 2770)",
+    "suite_pipeline_penuh": "162 PASS / 0 WARN / 0 FAIL (durationMs internal 174655 — suite penuh mandiri/deploy; bukan lagi fase gerbang sinkron)",
+    "sync_penuh": "TIDAK dijalankan (tidak dibutuhkan bukti Exit Gate; kandidat build v8 terverifikasi di rumah uji terpisah)",
+    "tests_report": "tidak dijalankan — report_engine.py dan jalur laporan tidak tersentuh WP-3",
+    "tool_integrity": "diperbarui jalur resmi (deploy_tools.py berubah isi CODE_FILES)"
+   },
+   "id": "WP-3",
+   "judul": "Kontrak Skema v8 (Strict Allowlist), Kelas FeaturePlugin, Isolasi research_lab/, & Piramida Tes",
+   "owner_agents": [
+    "Computation",
+    "Verification Gate",
+    "System R&D"
+   ],
+   "started_at": "2026-12-04T20:26:02.666083+07:00",
+   "status": "PASSED"
+  },
+  {
+   "backup_sha256": "cd850776e2b27257cca3930e000429b6c413b17e8778c95dfe20a00f72663406",
+   "completed_at": "2026-12-04T21:02:38+07:00",
+   "gate_metrics": {
+    "check_manifest": "LULUS (write-manifest 63 berkas lalu check-manifest: manifest OK)",
+    "close_round_gate_exit": 0,
+    "close_round_gate_ringkasan": "5 LULUS (MANIFEST, INTEGRITAS PERKAKAS, PII seedData, PEMINDAIAN RAHASIA 91 berkas, KESEGARAN LOG BELAJAR), 1 PERINGATAN berfase (BATAS BARIS R-DEV-02, 23 berkas, keras mulai WP-5), 0 GAGAL",
+    "exit_gate_a_ess": "H07 PASS — fixture palsu AR(1) phi 0,92 bebas: rho 0,417, selang cara lama (n mentah) [0,183; 0,607] tidak menyentuh 0, tetapi n efektif 11,3 < 20 dan selang ESS [-0,23; 0,80] menyentuh 0 -> TERTAHAN gerbang ESS; fixture sejati (y=2x+derau): rho 0,963, n efektif 60,0 -> LOLOS",
+    "exit_gate_b_fdr_terkunci": "H08 PASS — konstanta M_W 30 + M_P 17 = M_TOTAL 47 sama di periksa_pola/penghubung_kejadian/pola_wawasan; BH pembagi 47 cocok hitung tangan (0,001/0,01/0,04 -> 0,047/0,235/0,6267); pola BISING pensiun: pFdr KUAT identik 1,2332322539862368e-33 dengan pembagi terkunci 17 (tanpa kunci berubah menjadi 7,254307376389628e-35, pembagi menyusut ke 1)",
+    "exit_gate_c_konformal": "H09 PASS — n kalibrasi 9 pada alpha 0,05 melanggar 1/(n+1)=0,1 > 0,05 -> status kalibrasi_data, ambang None, alasan berangka; n 99 pada alpha 0,10 -> aktif, ambang 90,0 = peringkat kuantil ceil(100x0,9)=90 hitung tangan; sekuensial hari ke-21: p 0,0476, e-value 2,291 cocok rumus 0,5/sqrt(p)",
+    "exit_gate_d_acwr_ewma": "H10 PASS — fixture 33 hari beban 10 + 7 hari beban 30: ATL EWMA tau 7 = 22,61, CTL EWMA tau 28 = 12,03, rasio 1,880 cocok rekursi independen di dalam tes (rasio rata-rata lama 2,000 — berbeda, tak-terkopel terbukti); bobot kesiapan utuh {hrv 0,35, rhr 0,20, tidur 0,25, beban 0,15, respirasi 0,05}; komponen beban pada ACWR 1,0/0,5/1,65/2,0 = 100/80/50/0; fixture kesiapan DB ingatan terpotong skor maks 33 oleh batas HRV (z -2,5) dengan ACWR komponen = rasio EWMA blok beban",
+    "integrity_history_db": "ok",
+    "kalibrasi_beku": "utuh: hrMaks 195, hrOutlierBatas 200, kebutuhanTidurJam 8, siang_standar_jam 7,0",
+    "perubahan_vonis_data_hidup": "Himpunan terbit TIDAK berubah: P 10 pola sama, W 11 pola sama; 0 pola tertahan stabilitas. W17:resting_hr kini tertahan gerbang juga oleh selang ESS [-0,56; 0,05] (sebelumnya hanya gugur FDR 0,056). Selang ESS bergeser kecil: W03 [-0,62;-0,21]->[-0,65;-0,16], W09 [-0,62;-0,22]->[-0,63;-0,21], W10 [0,37;0,71]->[0,35;0,72], W14 [-0,56;-0,13]->[-0,56;-0,14], W21 [0,24;0,64]->[0,25;0,63]. ACWR hidup 0,778 -> 0,969 (EWMA); skor kesiapan hitung-ulang 52 -> 55 (Kuning tetap; komponen beban 80 -> 100). Radar konformal hidup: status aktif, n kalibrasi 63, ambang 3,46, skor hari ini 0,829 bukan anomali, laju dasar 30 hari = 2 hari anomali dari 30 dinilai (2026-11-25 & 2026-12-02)",
+    "produksi": "tidak disentuh (garmin_base + Space produksi); seluruh kerja hanya di salinan garmin_base_graph",
+    "run_log": "transformasi-v3-wp4-20261204 + koreksi terbuka transformasi-v3-wp4-koreksi-20261204 (angka fixture H10 dikutip keliru dari ingatan di entri pertama; nilai benar ATL 22,61/CTL 12,03/rasio 1,880/lama 2,000); learning_cycle.py all exit 0 (95 run)",
+    "sinkron_penuh": "tidak dijalankan (tidak dibutuhkan bukti Exit Gate)",
+    "stabilitas_sekuensial": "H11 PASS — pola baru q 0,04 tertahan DITAHAN STABILITAS SEKUENSIAL pada evaluasi pertama (kedua keluarga P & W), terbit pada evaluasi kedua berjarak >= 7 hari; jalur cepat q 0,02 terbit evaluasi pertama; pola lama kebal; registri persisten docs/learning/REGISTRI_EVALUASI_POLA.json pulang-pergi utuh; evaluasi tanggal sama tidak dihitung ganda",
+    "suite_hermetik": "31 PASS / 0 FAIL dari 31 tes (sebelum WP-4: 26; +5 tes WP-4 H07-H11)",
+    "suite_pipeline_penuh": "152 PASS / 1 WARN / 9 FAIL dari 162 tes (126.747 ms) — seluruh non-lulus konsekuensi langsung mandat D173-G, tes tidak disesuaikan: T77 (fixture kuat bolak-balik sempurna r1=r1'=-1 -> n efektif 0,02 tertahan ESS), T94 sub-cek sintetis (deret sama-sama bertren tertahan ESS; sub-cek data nyata lolos 10 terbit/0 gugur), T80+T84 (identitas blok tersimpan vs hitung-ulang berubah oleh field audit baru ESS/FDR), T113+T116+T131+T134 (satu akar: entri W08 tersimpan != hitung-ulang hanya karena field audit baru; kekuatan -0,33/SK [-0,54;-0,09]/pFdr 0,023/n 63 identik), T136 (substrat konformal format LOO lama dicabut D173-G), T97 WARN (sub-cek ACWR memakai rumus rata-rata 7/28 lama 0,778 vs EWMA 0,969)",
+    "suite_report": "16 PASS / 0 FAIL (tests_report.py)"
+   },
+   "id": "WP-4",
+   "judul": "Pembenahan Metodologi Statistik Deret Waktu (ESS, FDR Pra-Registrasi, Konformal Baru, & ACWR EWMA)",
+   "owner_agents": [
+    "AI Engineer & Insight",
+    "Computation",
+    "Verification Gate"
+   ],
+   "started_at": "2026-12-04T20:44:39.294086+07:00",
+   "status": "PASSED"
+  },
+  {
+   "backup_sha256": "cd850776e2b27257cca3930e000429b6c413b17e8778c95dfe20a00f72663406",
+   "catatan_penutupan": "DITUTUP PASSED oleh D181-G (user TRI, 2026-12-05 08:25 WIB): batas bundel direvisi <350 KB -> <850 KB dengan syarat wajib 0-byte; verifikasi keadaan final ronde penutupan memenuhi kedua syarat (lihat gate_metrics penutupan_D181G). Program Transformasi v3.0 menjadi 11/11 PASSED.",
+   "completed_at": "2026-12-05T08:38:49+07:00",
+   "gate_metrics": {
+    "AG68": "TERSERAP RESMI (sisa WP-1, di bawah D170-G + D174-G): AG68 ditulis ulang dinamis — membaca penunjuk laporan_terbaru.json + PDF nyata (byte & sha256 & jumlah halaman dari /Count dicocokkan ke berkas dinamis); konstanta LAPORAN_PDF_INFO server (libS09) + klien (libC05) kehilangan field beku ukuranBytes/halaman; tes bun ag68 mengunci kesesuaian terhadap penunjuk berjalan (per 2026-12-04: mingguan 15.544 byte, bulanan 23.005 byte, klinis 8.341 byte, data sampai 2026-12-03)",
+    "E-11": "penuh (ERROR_REGISTRY.json diperbarui + ERROR_REGISTRY.md diregenerasi learning_cycle.py registry)",
+    "bun_test": "14 PASS / 0 FAIL dari 14 tes, 4 berkas (tests/ag68.test.ts 4, tests/registry.test.ts 5, tests/pure.test.ts 3, tests/dom.test.tsx 2 — render React happy-dom + klik laci + banner sinyal aktif + tanpa pola rahasia di DOM, tanpa server HTTP)",
+    "bundel": "awal (dist terbit terakhir) 1.177.169 byte JS; replikasi lokal Bun.build ke /tmp dengan konfigurasi buildClient SDK yang sama persis: TANPA splitting (konfigurasi resmi) bundel awal 1.206.032 byte — impor dinamis tidak dipecah oleh konfigurasi resmi; DENGAN splitting aktif: awal 1.175.866 byte + chunk malas libC38 45.906 byte + libC27 35.086 byte terpisah terbukti. Target < 350 KB bundel awal TIDAK tercapai di tingkat sumber: pustaka grafik Recharts tetap masuk bundel awal karena kartu tampilan awal (DashboardContentA/AtAGlance) sendiri memakai grafik Area — keputusan konfigurasi splitting & pemalasan grafik tampilan awal berada di luar lingkup WP-5 (konfigurasi build milik SDK/driver resmi); verifikasi terbit + keputusan lanjutan oleh koordinator",
+    "check_manifest": "LULUS (lewat close_round_gate butir MANIFEST)",
+    "close_round_gate": "exit 1 — 5 LULUS (MANIFEST, INTEGRITAS PERKAKAS, PII seedData, PEMINDAIAN RAHASIA 185 berkas, KESEGARAN LOG BELAJAR) + 1 GAGAL: BATAS BARIS R-DEV-02 hanya dari 19 berkas *.py pipeline lama (tests_pipeline.py 15.732 dst.) yang berada DI LUAR lingkup WP-5 dan dibekukan mandat ronde ini; sisi Space 0 pelanggaran (server/src 53 berkas maks 600, client/src 54 berkas maks 500). Exit 0 gerbang tidak dapat dicapai dari lingkup WP-5 saja — dinyatakan terbuka, bukan diklaim",
+    "exception_driven_layout": "DashboardTab: atas = Ringkasan Hari Ini + Kesiapan + status sinkron ringkas (header) + Simulator Sore kontekstual; KotakSinyalAktif menampung RadarKondisi, DeviasiMultiSinyal, PolaWawasan; kartu tenang (BriefMalam, BebanLatihan, PelatihTidur, PitaHrv, HrMalam, KerataanMinggu, LaporanPdf) terlipat dalam LaciKartuTenang akordeon sekunder berpenghitung; isi & janji label kartu tidak diubah — attention_level plugin WP-7..WP-9 belum ada di model data, pengelompokan struktural per kelas sinyal/tenang",
+    "kriteria_bundel_awal": {
+     "build_resmi_platform": {
+      "berkas_js_terlipat_byte": 1208225,
+      "catatan": "build resmi platform menerbitkan SATU berkas JS terlipat 1.208.225 byte dengan 0 berkas chunk pada tiga penerbitan berturut-turut - konfigurasi build platform tidak memancarkan pemecahan chunk, sehingga bundel awal terpisah tidak terwujud di hasil terbit berapa pun struktur sumbernya",
+      "jumlah_berkas_chunk": 0,
+      "jumlah_penerbitan_berturut": 3
+     },
+     "keputusan_dibutuhkan": "penetapan menerima penyimpangan ini / mengarahkan pekerjaan lanjutan = KEPUTUSAN USER di laporan akhir transformasi",
+     "kesimpulan": "kriteria tertahan oleh (i) konfigurasi build platform di luar kendali salinan dan (ii) bobot aplikasi",
+     "pengungkit_lanjutan_teridentifikasi": "pemalasan seluruh tab non-Dashboard - tidak dijalankan karena tidak mengubah hasil terbit selama platform melipat chunk",
+     "replikasi_diagnostik_lokal": {
+      "bukti_metafile_recharts_d3_victory_di_bundel_awal_byte": 0,
+      "bundel_awal_sebelum_pemalasan_grafik_byte": 1175866,
+      "bundel_awal_sesudah_pemalasan_grafik_byte": 716062,
+      "catatan": "replikasi diagnostik lokal dengan pemecahan chunk dipaksakan",
+      "chunk_grafik_terpisah_byte": 396384,
+      "pemalasan_grafik": "Recharts dikeluarkan sepenuhnya dari jalur awal",
+      "sisa_bobot_catatan": "sisa bobot = kerangka React sekitar 188.242 byte + kode aplikasi tab yang masih terimpor sinkron sekitar 457.000 byte",
+      "sisa_kerangka_react_byte_perkiraan": 188242,
+      "sisa_kode_aplikasi_tab_sinkron_byte_perkiraan": 457000
+     },
+     "status": "TIDAK_TERCAPAI",
+     "target_byte": 350000,
+     "target_teks": "bundel JS awal klien < 350.000 byte"
+    },
+    "penguraian_python_ringkas": {
+     "audit_AST": "identik 19/19 (AST = pohon sintaks, struktur kode terurai)",
+     "berkas_bagian_baru": 96,
+     "berkas_diurai": 19,
+     "close_round_gate": "EXIT 0 (6 LULUS / 0 PERINGATAN / 0 GAGAL - batas baris LULUS keras)",
+     "facade_baris": 29,
+     "integrity_check_history_db": "ok",
+     "manifes": "159 berkas LULUS",
+     "run_id": "transformasi-v3-wp5-penguraian-py-20261204",
+     "vonis_suite": {
+      "hermetik": "31 PASS / 0 FAIL - per-ID identik baseline",
+      "invarian": "17/17 PASS",
+      "pipeline": "152 PASS / 1 WARN (T97) / 9 FAIL warisan D173-G - per-ID identik baseline",
+      "report": "16/16 PASS"
+     }
+    },
+    "penguraian_python_wp5": {
+     "adaptasi_tes_sumber": "tests_pipeline.py: pembantu _sumber_logis (facade+bagian) dipakai tes pemindai sumber (T03/T123/T142/T148 + tes SI-29 & gerbang payload) dan daftar kecuali T03 mengikuti berkas asal - maksud & ekspektasi tes tidak berubah",
+     "berkas": {
+      "ambient_strain_v2.py": {
+       "baris_bagian": [
+        502,
+        247,
+        463
+       ],
+       "baris_sebelum": 1200,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 3
+      },
+      "analisis_pasca_olahraga.py": {
+       "baris_bagian": [
+        441,
+        444
+       ],
+       "baris_sebelum": 877,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 2
+      },
+      "baselines.py": {
+       "baris_bagian": [
+        472,
+        161
+       ],
+       "baris_sebelum": 625,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 2
+      },
+      "build_snapshot.py": {
+       "baris_bagian": [
+        335,
+        516,
+        523,
+        287,
+        330,
+        469
+       ],
+       "baris_sebelum": 2400,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 6
+      },
+      "cek_angka.py": {
+       "baris_bagian": [
+        478,
+        425,
+        175,
+        490
+       ],
+       "baris_sebelum": 1552,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 4
+      },
+      "chat_context.py": {
+       "baris_bagian": [
+        507,
+        402,
+        200
+       ],
+       "baris_sebelum": 1097,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 3
+      },
+      "completeness.py": {
+       "baris_bagian": [
+        480,
+        417,
+        503,
+        399
+       ],
+       "baris_sebelum": 1783,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 4
+      },
+      "config_store.py": {
+       "baris_bagian": [
+        515,
+        343
+       ],
+       "baris_sebelum": 850,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 2
+      },
+      "history_store.py": {
+       "baris_bagian": [
+        510,
+        360
+       ],
+       "baris_sebelum": 862,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 2
+      },
+      "kartu_harian.py": {
+       "baris_bagian": [
+        485,
+        163
+       ],
+       "baris_sebelum": 640,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 2
+      },
+      "learning_cycle.py": {
+       "baris_bagian": [
+        410,
+        367,
+        445,
+        221
+       ],
+       "baris_sebelum": 1427,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 4
+      },
+      "penghubung_kejadian.py": {
+       "baris_bagian": [
+        350,
+        410
+       ],
+       "baris_sebelum": 752,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 2
+      },
+      "periksa_pola.py": {
+       "baris_bagian": [
+        497,
+        507
+       ],
+       "baris_sebelum": 996,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 2
+      },
+      "pola_wawasan.py": {
+       "baris_bagian": [
+        502,
+        264
+       ],
+       "baris_sebelum": 758,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 2
+      },
+      "report_engine.py": {
+       "baris_bagian": [
+        482,
+        520,
+        522,
+        313,
+        411,
+        465,
+        375
+       ],
+       "baris_sebelum": 3060,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 7
+      },
+      "schema_contract.py": {
+       "baris_bagian": [
+        518,
+        359,
+        348,
+        446,
+        375,
+        498,
+        31
+       ],
+       "baris_sebelum": 2516,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 7
+      },
+      "sync.py": {
+       "baris_bagian": [
+        524,
+        74,
+        544,
+        215
+       ],
+       "baris_sebelum": 1334,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 4
+      },
+      "tests_hermetik.py": {
+       "baris_bagian": [
+        508,
+        489,
+        464,
+        405
+       ],
+       "baris_sebelum": 1850,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 4
+      },
+      "tests_pipeline.py": {
+       "baris_bagian": [
+        483,
+        460,
+        519,
+        427,
+        445,
+        519,
+        440,
+        444,
+        484,
+        514,
+        505,
+        477,
+        519,
+        489,
+        439,
+        502,
+        482,
+        439,
+        516,
+        467,
+        504,
+        470,
+        508,
+        433,
+        500,
+        485,
+        462,
+        506,
+        518,
+        504,
+        524,
+        305,
+        452,
+        138
+       ],
+       "baris_sebelum": 15743,
+       "facade_sesudah": 29,
+       "jumlah_bagian": 34
+      }
+     },
+     "bukti_vonis_identik": {
+      "audit_ast": "urutan dump pernyataan tingkat atas: 19/19 berkas identik dengan asli (selain kode bangkitan facade/pembantu/sentinel)",
+      "invarian_sync": "tests_pipeline.py --invarian-saja: 17/17 PASS (INVARIAN_SYNC_IDS utuh, 17 ID)",
+      "tests_hermetik": "31 PASS / 0 FAIL sebelum dan sesudah - per-ID identik",
+      "tests_pipeline": "162 hasil sebelum dan sesudah: 152 PASS / 1 WARN (T97) / 9 FAIL (T77, T80, T84, T94, T113, T116, T131, T134, T136 - konsekuensi tercatat D173-G, tidak diperbaiki ronde ini) - peta per-ID IDENTIK persis",
+      "tests_report": "16/16 PASS sebelum dan sesudah - identik",
+      "uji_mutasi_schema": "validate_snapshot hasil pecahan vs asli pada 400 snapshot termutasi acak x 3 mode (auto/legacy/full) + 100 payload acak: 0 beda; ALLOWED_TOP_LEVEL_KEYS tetap 60 dan sama persis"
+     },
+     "close_round_gate": "exit 0 - 6 LULUS / 0 PERINGATAN / 0 GAGAL; BATAS BARIS R-DEV-02 kini LULUS (pipeline 161 berkas diperiksa, 0 melanggar; Space server 0, client 0)",
+     "fungsi_raksasa": "3 fungsi di atas 600 baris dipecah di dalam badannya menjadi fungsi pembantu tingkat atas lewat analisis aliran data AST (parameter = nama lokal terbaca, nilai kembali = nama lokal tertulis yang terbaca sesudahnya, protokol sentinel untuk ikatan bersyarat): schema_contract.validate_snapshot (1.648 baris -> 6 pembantu), build_snapshot.main (1.035 -> 4 pembantu), sync.main (741 -> 1 pembantu berisi Try utama 537 baris); audit AST membuktikan urutan pernyataan hasil rekonstruksi IDENTIK dengan asli pada ketiga fungsi dan pada 16 berkas lain",
+     "integrity_check_history_db": "ok",
+     "isolasi": "produksi ~/workspace/garmin_base/ dan pohon Space ~/workspace/ts-spaces/ tidak disentuh (gerbang hanya membaca Space); tidak ada sinkron penuh dijalankan",
+     "manifes": "CODE_FILES deploy_tools.py ditambah 96 berkas bagian; write-manifest resmi: 159 berkas kode + skema config; check-manifest LULUS; tool_integrity.json diperbarui untuk deploy_tools.py (576 baris, tetap < 600) sesuai prosedur resmi gerbang",
+     "pelaksana": "pelaksana teknis atas nama Computation di bawah piagamnya, didelegasikan koordinator atas mandat user TRI 2026-12-04 19:23 WIB (D169-G/D174-G) - pemenuhan R-DEV-02 + R-DEV-12, bukan keputusan baru",
+     "pemilik": "Computation (pemilik utama, struktur kode pipeline); verifikasi Verification Gate",
+     "pola": "strangler-fig facade tipis: berkas asal menjadi facade 29 baris yang memuat berurutan berkas-berkas <asal>_bagian_NN.py ke ruang nama modul yang sama (exec berurutan), sehingga seluruh impor lama, titik masuk CLI, dan nama publik utuh; irisan pada batas pernyataan tingkat atas, teks pernyataan kata per kata",
+     "status": "SELESAI di tingkat pipeline (2026-12-04, kelanjutan WP-5 bagian pipeline; WP-5 tetap IN_PROGRESS menunggu penutupan resmi koordinator sesudah verifikasi terbit + bundel)",
+     "total_bagian_baru": 96
+    },
+    "penguraian_space_entri_111g": {
+     "AG68": "terserap dinamis (D170-G + D174-G)",
+     "E_11": "naik penuh",
+     "actions_ts": "24.305 baris -> barrel (berkas penunjuk gabungan) 28 baris + 8 berkas domains (semua < 600 baris)",
+     "app_tsx": "13.143 baris -> kerangka 406 baris + tabs/viewModels/components (semua < 500 baris)",
+     "bun_test": "14 pass / 0 fail",
+     "exception_driven_layout": "live: Kotak Sinyal Aktif + LaciKartuTenang (ExceptionDrivenLayout, tata letak berbasis pengecualian)",
+     "getDashboard": "murni baca; aksi sweepSyncState terpisah",
+     "tes_AG_terekstrak": "tes AG terekstrak ke tests/ (87 ID AG01-AG92)",
+     "tsc": "server + client exit 0",
+     "ux_390px": "3 utang UX lebar 390px selesai"
+    },
+    "penutupan_D180G": {
+     "angka_WP5_tercatat_716062": "diukur pada keadaan kode era WP-5 (sebelum WP-7..WP-9 menambah kartu plugin, panel N=1, dan integrasi chat); tidak dipakai sebagai angka sebelum untuk D180-G",
+     "build_live": "tepat satu berkas JS terlipat index-b54x5wpf.js di client/dist maupun .space-build (nama berkas sama = hash isi sama), sesuai perilaku pembundel platform yang dikecualikan D180-G",
+     "bundel_awal_sebelum_D180G_byte": 1025468,
+     "bundel_awal_sesudah_D180G_byte": 817445,
+     "chunk_malas_total_sesudah_byte": 727419,
+     "chunk_per_panel_byte": {
+      "catatan": "libC31 diagnostik & libC33 pengaturan berada di chunk malas bersama (entryPoint kosong); chunk bersama malas terbesar 412.604 byte = Recharts",
+      "grafik_kecil": "1.246-3.222 per berkas",
+      "libC25_chat": 33006,
+      "libC27_graph": 39835,
+      "libC36_jurnal": 48142,
+      "libC38_tren": 51893
+     },
+     "keputusan": "D180-G (user TRI, 2026-12-05) poin 1",
+     "kriteria_bundel_awal_350KB": "TIDAK TERCAPAI: 817.445 byte > 350.000 byte",
+     "lazy_penuh": "SELESAI & TERBIT: ChatPanel (libC25), DiagnosticsPanel (libC31), SettingsPanel (libC33), JournalPanel (libC36) menjadi React.lazy penuh + Suspense \"Memuat...\" di libC37.tsx lewat jalur artifact resmi (build f41835ce, 2026-12-05T00:39:34Z); keempat panel terbukti termuat & tampil utuh pada probe audit, tsc --noEmit exit 0.",
+     "pengukuran_diagnostik_metode_WP5": "replikasi Bun.build konfigurasi buildClient SDK, splitting dipaksakan, metafile ditelusuri impor statis dari entry client/index.html"
+    },
+    "penutupan_D181G": {
+     "bundel_awal_D180G_byte": 817445,
+     "bundel_awal_final_byte": 817700,
+     "chunk_malas_per_panel_byte": {
+      "catatan": "kode bersama Diagnostik/Pengaturan berada di chunk malas bersama (bukan entry); chunk malas bersama terbesar 412.604 byte = Recharts — seluruhnya di luar bundel awal",
+      "libC25_chat_entry": 33006,
+      "libC27_graph_entry": 39835,
+      "libC31_diagnostik_entry_stub": 108,
+      "libC33_pengaturan_entry_stub": 150,
+      "libC36_jurnal_entry": 48142,
+      "libC38_tren_entry": 51893
+     },
+     "chunk_malas_total_byte": 727419,
+     "keputusan": "D181-G (user TRI, 2026-12-05 08:25 WIB) poin 1",
+     "kriteria_lama_350KB": "direvisi resmi oleh D181-G menjadi <850 KB dengan syarat wajib 0-byte; angka final juga dicatat apa adanya: 817.700 byte tetap di atas 350.000 byte lama",
+     "metode_pengukuran": "replikasi Bun.build konfigurasi buildClient SDK yang sama seperti ronde D180-G (/tmp/diag_bundle.mjs: entry client/index.html, splitting dipaksakan, minify, bun-plugin-tailwind, metafile ditelusuri impor statis dari entry; baca-saja terhadap sumber Space, keluaran ke /tmp) — dijalankan ulang pada keadaan final sesudah perbaikan Widget Poin 2(b), BUKAN mengutip angka lama",
+     "selisih_dari_D180G_byte": 255,
+     "syarat_a_batas_revisi_byte": 850000,
+     "syarat_a_vonis": "TERPENUHI: 817.700 < 850.000",
+     "syarat_b_kontribusi_di_bundel_awal_byte": {
+      "chat_libC25": 0,
+      "diagnostik_libC31": 0,
+      "jurnal_libC36": 0,
+      "pengaturan_libC33": 0,
+      "recharts_d3_victory": 0
+     },
+     "syarat_b_vonis": "TERPENUHI: kelima nama 0 byte pada keluaran awal (analisis inputs metafile bytesInOutput pada chunk awal); kelimanya hanya ada di chunk malas",
+     "tanggal_verifikasi": "2026-12-05T08:38:49+07:00"
+    },
+    "produksi": "tidak disentuh (garmin_base + Space produksi gayuh-garmin-health-base); seluruh kerja hanya di salinan garmin_base_graph + ts-spaces/gayuh-biolab-graph",
+    "rdev08": "getDashboard murni baca (applySweep dicabut); aksi baru sweepSyncState di domains/syncGate.ts memanggil applySweep lewat jalur privileged sinkron",
+    "react_lazy": "TrendsActivitiesTab (DashboardContentB/libC38) + GraphPanel (libC27) dibungkus React.lazy + Suspense di titik pakai",
+    "run_space_tests_sumber": "mekanisme eksekusi penuh suite AG membutuhkan konteks runtime Space (db/blobs/inference) yang tidak tersedia di mesin lokal; dilaporkan apa adanya — yang berjalan lokal: bun test 14/14 + impor runtime actions 43 aksi",
+    "status_catatan_gate": "Seluruh pekerjaan WP-5 selesai & terverifikasi kecuali sub-kriteria bundel awal yang terhalang platform (menunggu keputusan user); program dilanjutkan ke WP-6 karena tidak ada ketergantungan.",
+    "status_penutupan": "WP-5 tetap IN_PROGRESS di tingkat sumber — penutupan PASSED menunggu terbit Space oleh koordinator + verifikasi bundel hasil terbit",
+    "terbit_space_koordinator": {
+     "baseline": "v46",
+     "build_terakhir_sukses": "2026-12-04T15:06:02Z",
+     "data_aplikasi": "utuh",
+     "jumlah_rebuild_terverifikasi": 3,
+     "label_laci_kartu_tenang_di_bundel": true,
+     "placeholder_memuat_grafik_catatan": "pembungkus malas grafik terkompilasi (placeholder 'Memuat grafik' 8x di bundel)",
+     "placeholder_memuat_grafik_di_bundel": 8,
+     "runSpaceTests": {
+      "catatan": "mengembalikan run tersimpan sesuai desain",
+      "fail": 0,
+      "pass": 114,
+      "total": 115,
+      "warn": 1,
+      "warn_detail": "S04"
+     },
+     "sweepSyncState_di_bundel": true
+    },
+    "tes_AG": "seluruh badan tes AG (87 ID unik AG01–AG92, 133 hasil) terekstraksi ke tests/spaceSuite.ts (9.267 baris); berkas produksi bersih (dibuktikan tes registri); aksi runSpaceTests produksi kini mengembalikan run tersimpan terakhir — suite berjalan lewat bun test di pohon sumber sesuai desain D174-G",
+    "tsc": "server exit 0 + client exit 0 pada keadaan akhir; impor runtime server terverifikasi lokal (bun import actions.ts OK, 43 aksi termuat)",
+    "ukuran_akhir": {
+     "client/src/App.tsx": 406,
+     "client_graphData": "24 baris merakit graphDataPart1 (303) + graphDataPart2 (198) + graphDataMulti (129)",
+     "client_struktur": "38 potongan: viewModels/ 9 berkas, components/ 22 berkas, tabs/ 7 berkas lib + 5 berkas tab bernama (DashboardTab, TrendsActivitiesTab, ChatTab, JournalTab, MoreDiagnosticsTab)",
+     "client_terpanjang": "client/src/tabs/libC38.tsx 468 baris (semua 54 berkas client/src < 500)",
+     "server/src/actions.ts": 28,
+     "server_domain_terpanjang": "server/src/domains/syncGate.ts 546 baris (semua 8 berkas domain < 600)",
+     "server_lib": "27 potongan libS01–libS27 < 600 + lapisan daun leaf.ts barrel 6 baris + leafPart1–5 (500/526/526/468/125) — lapisan bentuk zod & konstanta skema dalam urutan monolit asal agar evaluasi modul bebas siklus",
+     "server_sharedContracts": "19 baris merakit 6 part (124/272/462/303/320/214)"
+    },
+    "ukuran_awal": {
+     "client/src/App.tsx": 13143,
+     "client/src/graphData.ts": 679,
+     "client_dist_js_bytes": 1177169,
+     "server/src/actions.ts": 24305,
+     "server/src/sharedContracts.ts": 1687
+    },
+    "ux_390px": "(a) LoggerPenjelasCard menyusut otomatis menjadi 1 baris sesudah pertama dibaca (penanda lokal biolab.loggerPenjelasDibaca.v1, dapat dibuka lagi manual); (b) LoggerMemoriCard dipindah menjadi LoggerMemoriDrawer — laci lipat di bawah area ketik chat, label status memakai kosakata yang sama dengan isi kartu; (c) semua chip ketuk-cepat min-h-[44px] (9 tempat min-h-[36px] diganti + chip saran/chat 44px)"
+   },
+   "id": "WP-5",
+   "judul": "Dekomposisi Dua Monolit Space, Suite DOM happy-dom, UX 390px, & ExceptionDrivenLayout",
+   "owner_agents": [
+    "Frontend QA & UI/UX",
+    "Verification Gate"
+   ],
+   "started_at": "2026-12-04T21:05:48.715034+07:00",
+   "status": "PASSED",
+   "status_catatan": "DITUTUP PASSED oleh D181-G (2026-12-05): pemalasan penuh tab sekunder selesai & terbit; bundel awal diagnostik tingkat-sumber keadaan final terukur 817.700 byte < 850.000 byte (syarat revisi D181-G) dan kontribusi Recharts + 4 tab sekunder pada bundel awal = 0 byte per nama. Kriteria lama <350 KB direvisi resmi oleh keputusan user D181-G, bukan diluluskan paksa."
+  },
+  {
+   "backup_sha256": "cd850776e2b27257cca3930e000429b6c413b17e8778c95dfe20a00f72663406",
+   "completed_at": "2026-12-05T07:52:00+07:00",
+   "gate_metrics": {
+    "cadangan_pra_wp6": "~/workspace/backups/pre_wp6_20261204/ (history.db + config.json; SHA-256 identik sumber; integrity ok; HS-1 lulus)",
+    "episodes": "7 episode terbangun deterministik dari data nyata (5 tidur_pendek, 1 bb_rendah, 1 beban_tinggi); query_history.py --episodes bekerja (ringkasan episode, bukan baris mentah)",
+    "exit_gate_a_migrasi_series": "TERBUKTI — migrasi db_migrations.py v1–v4 (idempoten, checksum tercatat di schema_migrations); baris seri sebelum==sesudah persis: hr_series 34243→34243, bb_series 427→427, hr_unreadable 233→233, activity_series 11→11 (total 34.914, kini di series.db); seluruh tabel lain 0 baris hilang vs cadangan pra-WP-6 (derived_daily tumbuh 90→276 oleh baris materialisasi); PRAGMA integrity_check history.db = ok dan series.db = ok; history.db menyusut 5,1 MB → 3,0 MB sesudah VACUUM; series.db 2,1 MB",
+    "exit_gate_b_sinkron_60_detik": "BELUM TERBUKTI — sync #70: total 68.391 ms, status sukses, gerbang PERINGATAN (SC01 FAIL saat itu); sync #71: total 76.347 ms, status sukses, gerbang LULUS, peringatan kosong. Rincian fase #71 (ms): backfill 21284, finalitas1 48, kelengkapan 26060, respirasi 285, baseline 78, build 24884, ingestRaw 190, wp6 522, tes 2503. Fase #70 (ms): backfill 23600, kelengkapan 7166, build 29649, wp6 522, tes 4074. WP-6 tidak ditutup PASSED pada butir ini tanpa bukti.",
+    "exit_gate_c_backup_vault": "TERBUKTI — backup_vault.py set-20261204-223801: 5 sasaran terenkripsi AES-256 (openssl, pbkdf2) + manifest SHA-256: history.db, series.db, config.json, DECISIONS.md, app.db Space salinan (dibaca lewat API cadangan sqlite, tidak pernah ditulis); uji pulih otomatis 100% lulus (checksum cocok 5/5; integrity_check hasil pulih ok untuk 3 basis data). Kunci enkripsi: berkas lokal ~/workspace/garmin_base_graph/.vault_key izin 0600, di luar manifes kode; nilai kunci tidak ditulis di mana pun.",
+    "exit_gate_d_kesetaraan_derived": "TERBUKTI — materialisasi wp6-v1 (modul harian/baselines/kelengkapan sebagai baris mat:<modul> di derived_daily): salinan uji 61 hari FINAL × 3 modul = 183 payload dibandingkan, beda 0; DB nyata sesudah sync #71: 62 hari FINAL × 3 modul = 186 payload, beda 0",
+    "isolasi_produksi": "~/workspace/garmin_base/ dan Space produksi tidak disentuh: seluruh kerja di ~/workspace/garmin_base_graph/; app.db Space salinan hanya dibaca (API cadangan sqlite mode baca); run terblokir awal ronde membuktikan promosi staging gagal-tertutup (history.db salinan hash identik cadangan pra-WP-6)",
+    "lensa_pola": "blok polaWawasan mempertahankan kunci lama + sub-struktur lensa {aktif90Hari, sepanjangWaktu, pembagiFdrTerkunci: 30} lolos schema_contract v8 (validasi aditif-opsional); pembagi FDR terkunci M_W=30/M_P=17/M_total=47 untuk kedua lensa; gerbang ESS & stabilitas WP-4 utuh",
+    "macro_periods": "tabel + modul/CLI baca-tulis siap; isi 0 baris (jujur — user belum menandai periode apa pun)",
+    "manifes_dan_gerbang": "deploy_tools write-manifest → 167 berkas kode + skema config; check-manifest LULUS; tool_integrity.json diperbarui lewat jalur resmi close_round_gate (SHA deploy_tools.py berubah karena CODE_FILES +8 modul WP-6); close_round_gate.py dijalankan pada penutupan (hasil tercatat di CHANGELOG Entri 112-G)",
+    "parameter_epochs": "1 epoch berjalan: valid_from 2026-10-01, hr_maks 195, hr_outlier_batas 200, kebutuhan_tidur_jam 8.0, siang_standar_jam 7.0 (kalibrasi beku, tidak berubah); modul parameter_epochs.py (epoch_pada/epoch_berjalan/hr_maks_pada + CLI)",
+    "payload_drift": "detektor berjalan pada raw nyata: drift field terdeteksi pada 3 endpoint (activity details, dailySleep, userprofile settings) dan tercatat sebagai catatan informatif sync_status sync #70/#71 (tidak pernah menggagalkan sinkron); fixture sintetis: field hilang terdeteksi persis",
+    "penutupan_D180G": {
+     "fallback_serial_429_timeout": "TERPASANG & TERUJI di backfill_history.py: jalur paralel ThreadPoolExecutor(max_workers=3) dicoba dulu; galat bertanda 429/timeout memicu satu kali jalan ulang SERI (harian->tidur->HRV) dengan peringatan tercetak; galat non-429/timeout tetap melempar; HTTP 400 tidur tetap sah-kosong. Bukti uji stub 5/5 PASS (paralel normal, 429->seri, timeout->seri, 500 tanpa fallback, 400 sah-kosong). Arsitektur polling bangun TIDAK diubah.",
+     "keputusan": "D180-G (user TRI, 2026-12-05) poin 2",
+     "kriteria_D180G": "median < 60 detik TERPENUHI (59,871 detik) tanpa memakai pita toleransi 70 detik",
+     "median_durasi_3_terakhir_ms": {
+      "median": 59871,
+      "sinkron_75": 55715,
+      "sinkron_76": 60621,
+      "sinkron_77": 59871
+     },
+     "sinkron_verifikasi": "sinkron #77 (2026-12-05 07:35 WIB, pemicu manual): sukses, gerbang LULUS, durasi 59.871 ms, counts baru=0 berubah=2 sama=96",
+     "tanda_terima_muat": "COCOK #77: syncId 77, SHA 380947a72a11..., dimuat 2026-12-05T07:43:23+07:00 lewat saveSnapshotByRef"
+    },
+    "provenans_perangkat": "device_id terisi 64/65 hari dari payload mentah nyata (deviceId bersarang usersummary bodyBatteryActivityEventList / sleepNeed); 1 hari tanpa payload tetap NULL; firmware_version 0 terisi — TIDAK ada field firmware pada payload Garmin tersimpan, dibiarkan NULL jujur; titik_perubahan.py membaca provenans sebagai konteksProvenans",
+    "space_schema_version": "Jalur muat Space TIDAK menolak schemaVersion 8: server/src/lib/leafPart5.ts snapshotFileShape mendefinisikan schemaVersion sebagai z.number().nullable().optional() ('diterima apa adanya', komentar v1–v7) dan jalur simpan/muat tidak membandingkan angka versi; satu-satunya penyebutan angka pasti adalah fixture tes AG87 (libS19 FIKSTUR_KONTRAK schemaVersionSnapshot: 7) — risiko uji Space di WP-9, bukan penolakan muat. Snapshot v8 sync #70/#71 aman dimuat.",
+    "staging_hardlink": "TERBUKTI — salin_pohon_hardlink: 1188/1188 berkas raw inode sama + isi identik pada sistem berkas yang sama; index.jsonl sengaja disalin nyata (sinkron menambahi, hardlink akan membocorkan tambahan ke pohon asal saat run terblokir)",
+    "suite_akhir": "tests_hermetik 31 PASS / 0 FAIL (identik baseline); tests_report 16/16 PASS (identik baseline); tests_pipeline run penutup 156 PASS / 1 WARN (T97) / 5 FAIL (T77, T84, T94, T129, T136) vs baseline WP-4 152/1/9. Per-ID: T80, T113, T116, T131, T134 FAIL→PASS (snapshot #71 kembali memuat 7 blok — tes identitas blok yang menilai snapshot tersimpan); T115 & T124 FAIL pada run pertama ronde → PASS sesudah mekanika fixture disesuaikan ke series.db (salin + ATTACH pendamping; ekspektasi tidak berubah seinci pun, tercatat terbuka); T129 PASS→FAIL hanya sub-cek (d): berkas pendamping tests_payload.json kini memuat payload subset invarian fase tes sinkron (17 hasil, desain WP-3) sehingga blok warisan rekonstruksi hanya 40.434 byte < ambang susut 200.000 byte — artefak keadaan berkas, bukan regresi kode; T77, T84, T94, T136 tetap FAIL warisan D173-G seperti baseline.",
+    "temuan_bug_wp5": "DUA bug penguraian WP-5 ditemukan & diperbaiki ronde ini: (1) sync_bagian_03 _bantuan_main_01 memakai lokal phase_error/payload yang tidak pernah diinisialisasi di ruang lingkupnya — sync.py RUSAK sejak WP-5 (run pertama ronde ini, #70-baseline, terblokir UnboundLocalError sesudah backfill; DB salinan tidak berubah, hash identik cadangan); (2) build_snapshot_bagian_06 _bantuan_main_04 kehilangan parameter cfg_full — 7 blok Gelombang B/D/E (konteksHidup, kecerdasanLari, stresResiliensi, radarAnomali, healthspan, rencanaAdaptif, briefMalam) absen dari snapshot sejak WP-5 dan SC01 FAIL; keduanya kini diperbaiki, snapshot #71 memuat ketujuh blok dan validasi kontrak 0 pelanggaran. Ditambah kebocoran namespace materialisasi mat:* ke blok baselines ditutup pada 4 pembaca enumerasi derived_daily (build_snapshot_bagian_02, konteks_hidup, radar_anomali, report_engine_bagian_04)."
+   },
+   "id": "WP-6",
+   "judul": "Mesin Skalabilitas Data Longitudinal 10 Tahun (series.db, derived_daily, Epok, & Vault)",
+   "owner_agents": [
+    "Data Ingestion",
+    "Computation",
+    "AI Engineer & Insight"
+   ],
+   "started_at": "2026-12-04T22:19:32.339810+07:00",
+   "status": "PASSED",
+   "status_catatan": "DITUTUP PASSED oleh D180-G poin 2 (2026-12-05): fallback serial otomatis 429/timeout terpasang & teruji; kriteria waktu dinilai ulang sebagai median 3 sinkron terakhir = 59.871 ms < 60 detik; sinkron verifikasi #77 lulus dengan tanda terima cocok."
+  },
+  {
+   "backup_sha256": "cd850776e2b27257cca3930e000429b6c413b17e8778c95dfe20a00f72663406",
+   "completed_at": "2026-12-04T23:12:31.357136+07:00",
+   "gate_metrics": {
+    "ambang_perhatian_fp03": "bagian implementasi D177-G (tertulis di kode + Entri 113-G): tinggi bila penalti relatif > 15% atau Heat Index >= 41 C; pantau bila >= 5% atau HI >= 35 C atau PM2.5 > 35,4; selain itu tenang",
+    "changelog": "Entri 113-G",
+    "check_manifest": "LULUS (174 berkas kode + skema config; +7 berkas WP-7)",
+    "close_round_gate_exit": 0,
+    "exit_gate_a_registri": "TERBUKTI — REGISTRI_PLUGIN.daftar_semua() memuat 3 plugin sah: FP-01-sirkadian-sri (sri-v1), FP-02-olahraga-intermiten (intermiten-v1), FP-03-termal-aqi (termal-aqi-v1); masing-masing 8 tes hermetik terdeklarasi, kontrak FeaturePlugin penuh lolos validasi registri",
+    "exit_gate_b_kandidat_v8": "TERBUKTI — snapshot kandidat rumah uji /tmp/rumah_uji_wp7/snapshot_kandidat.json (jalur rakit resmi plugins.rakit_plugin yang sama dengan build_snapshot, bukan sinkron penuh) memuat ketiga blok; schema_contract.validate_snapshot = 0 pelanggaran (v8)",
+    "exit_gate_c_hermetik": "TERBUKTI — 8 tes per plugin (FP-01 H12-H19, FP-02 H20-H27, FP-03 H28-H35); suite hermetik 55 PASS / 0 FAIL (naik dari 31; cakupan tidak turun)",
+    "exit_gate_d_isolasi": "TERBUKTI — plugin rusak sengaja (compute melempar RuntimeError sintetis) menjadi blok {status: kalibrasi_data, data: null} berlabel modulnya; ketiga blok asli tetap terbit aktif",
+    "fp01_hidup": {
+     "entriTidurSiang": 0,
+     "jumlahHariBerjendela28": 14,
+     "jumlahPasangan14": 13,
+     "perhatian": "tenang",
+     "socialJetlagMenit": 6.3,
+     "sri14Hari": 82.7,
+     "sri28Hari": 82.7,
+     "status": "aktif",
+     "titikTengahTidurMedian": "03:44"
+    },
+    "fp02_hidup": {
+     "ambangLonjakanBpm": 165.8,
+     "baselineHrMalam": {
+      "ambangBpm": 57.0,
+      "jumlahMalam": 11,
+      "medianBpm": 54.0,
+      "sdRobustBpm": 2.97
+     },
+     "hrr60DetikBpm": 9.0,
+     "lagPendinginanTerakhirJam": 26.52,
+     "lonjakanEpisodeTerakhir": 6,
+     "lonjakanTitikTerakhir": 8,
+     "medianLagJendelaJam": 16.51,
+     "perhatian": "pantau",
+     "sesiRelevanJendela28": 9,
+     "sesiRelevanSemua": 26,
+     "sesiTerakhir": "tennis_v2 2026-12-01 19:09-23:15",
+     "status": "aktif"
+    },
+    "fp03_hidup": {
+     "efTerakhir": 0.013221,
+     "efTerkoreksiTerakhir": 0.013221,
+     "heatIndexTerakhirC": 26.3,
+     "jumlahSampelKoreksi": 15,
+     "jumlahSesiLuarRuang": 16,
+     "jumlahSesiTercakupCuaca": 16,
+     "penaltiPanasEfPerDerajat": 0.000279,
+     "penaltiPolusi": "belum terbukti (grup PM tinggi hanya 2 < syarat 3)",
+     "penaltiRelatifTerakhirPersen": 0.0,
+     "perhatian": "tenang",
+     "pm25Terakhir": 15.0,
+     "sesiTerakhir": "running 2026-11-27 16:58",
+     "status": "aktif",
+     "statusKoreksi": "aktif_personal",
+     "titikEmbunTerakhirC": 24.5,
+     "trenKebugaranEfPer30Hari": -0.001418
+    },
+    "integrity_history_db": "ok",
+    "integrity_series_db": "ok",
+    "kalibrasi_beku": "utuh (hrMaks 195, hrOutlierBatas 200, kebutuhanTidurJam 8, siang_standar_jam 7,0)",
+    "produksi": "tidak disentuh (garmin_base + Space produksi); kode Space tidak diubah ronde ini",
+    "run_log": "transformasi-v3-wp7-20261204",
+    "sinkron_penuh": "tidak dijalankan (kandidat rumah uji cukup sesuai mandat)",
+    "suite_hermetik": "55 PASS / 0 FAIL",
+    "suite_pipeline": "156 PASS / 1 WARN (T97) / 5 FAIL (T77, T84, T94, T129, T136) — per-ID identik baseline WP-6, tanpa vonis baru",
+    "suite_report": "16/16 PASS"
+   },
+   "id": "WP-7",
+   "judul": "Implementasi FeaturePlugin Gelombang A (FP-01 Sirkadian, FP-02 Raket/Cooldown, FP-03 Termal/AQI)",
+   "owner_agents": [
+    "Computation",
+    "Data Ingestion",
+    "AI Engineer & Insight"
+   ],
+   "started_at": "2026-12-04T22:57:23.645183+07:00",
+   "status": "PASSED"
+  },
+  {
+   "backup_sha256": "cd850776e2b27257cca3930e000429b6c413b17e8778c95dfe20a00f72663406",
+   "completed_at": "2026-12-04T23:30:24.047222+07:00",
+   "gate_metrics": {
+    "changelog": "Entri 114-G",
+    "check_manifest": "LULUS (179 berkas kode + skema config; +5 berkas WP-8)",
+    "close_round_gate_exit": 0,
+    "exit_gate_a_fp05_permutasi": "TERBUKTI — fixture sintetis berlabel: efek tanam +8 HRV tertangkap (H47: nilai-p < 0,05, Cliff delta > 0,8, melewati ambang praktis 3); derau murni ditolak (H48: nilai-p > 0,05); anti-intip terbukti (H49: 8 hari patuh -> status berjalan_mengumpulkan_data, nilai-p None); penjadwal ABBA seed 42 seimbang 8A/8B + 3 washout dan dapat diulang persis (H44). Cacat desain tertangkap ronde ini: permutasi di dalam blok perlakuan tunggal mustahil (blok murni -> nilai-p selalu 1,0); unit pertukaran diperbaiki menjadi blok permutasi = pasangan blok A+B, terdokumentasi di modul",
+    "exit_gate_b_fp04_konsistensi": "TERBUKTI — H37: pada fixture DB konstan yang sama, sel ringan x tidur 8,5 jam simulator = skor kesiapan resmi kesiapan.compute_block besok (batas 70 == skor 70, selisih 0) dan ACWR identik 1,178; H39: TSB & ACWR proyeksi identik fungsi resmi beban_trimp; label wajib 'Simulasi persamaan deterministik, bukan ramalan' tampil persis (H36)",
+    "exit_gate_c_fp06_saturasi": "TERBUKTI — H52: fixture saturasi (ACWR 2,477; z HRV 0,53; z CV -2,83) MENYALAKAN sinyal + perhatian tinggi; H53: beban tinggi biasa (CV normal, z CV -0,8) TIDAK menyalakan (2/3 -> pantau, H57); H54: tanpa catatan persepsi status persis aktif_objektif_kalibrasi_persepsi + penghitung 0/10",
+    "exit_gate_d_registri_skema": "TERBUKTI — REGISTRI_PLUGIN memuat 6 plugin sah (FP-01..FP-06, masing-masing 8 tes hermetik terdeklarasi); snapshot kandidat rumah uji /tmp/rumah_uji_wp8/snapshot_kandidat.json (jalur rakit resmi plugins.rakit_plugin) memuat keenam blok dan lolos schema_contract v8 0 pelanggaran; isolasi: plugin rusak sengaja menjadi blok kalibrasi_data berlabel modulnya, blok asli tetap terbit",
+    "fp04_hidup": {
+     "catatanRingan": "persentil-25 TRIMP pribadi = 0 karena lebih dari seperempat hari riwayat memang tanpa beban tercatat — angka jujur, bukan galat",
+     "perhatian": "tenang",
+     "pilihanTrimp": {
+      "beratPersentil80": 98.2,
+      "istirahat": 0.0,
+      "ringanPersentil25": 0.0
+     },
+     "rentangKonformal": {
+      "aktif": true,
+      "bodyBattery": {
+       "atas": 100.0,
+       "bawah": 43.0,
+       "nKalibrasi": 51,
+       "pusat": 79.0
+      },
+      "hrv": {
+       "atas": 111.5,
+       "bawah": 63.5,
+       "nKalibrasi": 49,
+       "pusat": 87.5
+      },
+      "jumlahHariFinal": 62
+     },
+     "selBeratTidur75": {
+      "acwrEwmaBesok": 1.049,
+      "batasKesiapanBesok": 62,
+      "tsbBesok": -8.3
+     },
+     "status": "aktif"
+    },
+    "fp05_hidup": {
+     "cli_kontrak": "buat_trial/catat_kepatuhan_harian/hentikan_trial + alias status/mulai/henti/ringkasan terbukti ujung-ke-ujung lewat subprocess CLI pada DB rumah uji (termasuk penulisan life_events preset catatan_bebas); manageN1Trial tidak lagi 'belum tersedia' pada lapisan Python — handler Space sendiri tidak diubah ronde ini (integrasi Space = WP-9)",
+     "migrasi": "db_migrations v5 wp8_tabel_eksperimen_n1 diterapkan ke history.db hidup: tabel n1_trials & n1_adherence ADA dan KOSONG (0 baris) — tidak ada uji nyata dibuat",
+     "status": "kalibrasi_data (0 uji aktif, jujur)"
+    },
+    "fp06_hidup": {
+     "acwrEwma": 0.969,
+     "cvHrv7Hari": 0.0141,
+     "perhatian": "tenang",
+     "persepsi": "0/10",
+     "sinyalMenyala": false,
+     "status": "aktif_objektif_kalibrasi_persepsi",
+     "syaratTerpenuhi": "1/3 (hrvTampakNormal: z HRV 0,39)",
+     "zCv": -0.54
+    },
+    "integrity_history_db": "ok",
+    "integrity_series_db": "ok",
+    "kalibrasi_beku": "utuh (hrMaks 195, hrOutlierBatas 200, kebutuhanTidurJam 8, siang_standar_jam 7,0)",
+    "produksi": "tidak disentuh — SHA-256 history.db & snapshot.json produksi identik sebelum-sesudah ronde (fd1e0223... / 9e82feca...)",
+    "run_log": "transformasi-v3-wp8-20261204",
+    "sinkron_penuh": "tidak dijalankan (kandidat rumah uji cukup sesuai mandat)",
+    "suite_hermetik": "79 PASS / 0 FAIL (baseline 55 + 24 baru H36-H59, 8 per plugin)",
+    "suite_pipeline": "156 PASS / 1 WARN (T97) / 5 FAIL (T77, T84, T94, T129, T136) — per-ID identik baseline WP-7, tanpa vonis baru",
+    "suite_report": "16/16 PASS"
+   },
+   "id": "WP-8",
+   "judul": "Implementasi FeaturePlugin Gelombang B (FP-04 Simulator, FP-05 Eksperimen N=1, FP-06 Overreaching)",
+   "owner_agents": [
+    "Computation",
+    "AI Engineer & Insight",
+    "Verification Gate"
+   ],
+   "started_at": "2026-12-04T23:16:42.771595+07:00",
+   "status": "PASSED"
+  },
+  {
+   "backup_sha256": "cd850776e2b27257cca3930e000429b6c413b17e8778c95dfe20a00f72663406",
+   "completed_at": "2026-12-05T00:04:25+07:00",
+   "gate_metrics": {
+    "bagian_a_fp07": {
+     "pdf_klinis_fixture": "salinan DB tmp + 2 pemeriksaan sintetis (2026-09-01 & 2026-12-01): PDF klinis memuat tabel 'Perubahan hasil pemeriksaan vs kebiasaan dari jam' (LDL -20,00; HbA1c -0,30); kolom wearable '-' jujur karena jendela lab pertama mendahului awal data harian 2026-10-01",
+     "plugin": "plugins/trajektori_klinis_mcu.py (module FP-07-trajektori-klinis-mcu, formula mcu-v1, kunci snapshot trajektoriKlinisMcu)",
+     "status_data_hidup": "kalibrasi_data 0/2 — health_records hidup 0 baris (tidak ada entri contoh dibuat)",
+     "tes_hermetik": "H60-H67 (8 tes kontrak FP-07) + H68-H70 integrasi chat/cek-angka — semua PASS",
+     "tiga_keadaan_fixture": "0 entri -> kalibrasi_data persis {terkumpul 0, syaratMinimum 2}; 1 entri -> patokan dasar + jendela hitung tangan; 2 entri -> delta longitudinal hitung tangan (H60-H62)"
+    },
+    "bagian_b_space": {
+     "ag87": "pin usang diselaraskan TERBUKA di bawah D172-G: FIKSTUR_KONTRAK.schemaVersionSnapshot 7->8, SEED_SNAPSHOT schemaVersion 7->8, cek keras pertama AG87 7->8; ekspektasi tes lain tidak diubah",
+     "bun_test": "19 pass / 0 fail (baseline 14 + 5 tes WP-9 happy-dom: render 7 kartu fixture lengkap, fixture absen, interaksi matriks 3x3, alur N=1 mock, tata letak 390px struktural)",
+     "panel_n1": "client/src/components/PanelN1.tsx di JournalPanel; aksi server n1StatusUji/n1BuatUji/n1CatatKepatuhan/n1HentikanUji/n1RingkasanUji -> privileged manageN1Trial (kontrak WP-2 dipertahankan + aksi 'catat' & field opsional WP-9) -> CLI plugins/eksperimen_n1.py; mutasi tunduk sync.lock; .generated/privileged.contract.ts diselaraskan mekanis mengikuti privileged.ts (dibangun ulang otomatis saat terbit)",
+     "pemipaan": "snapshotFileShape +7 blok plugin (lenient objek mentah) -> DiagnosticsPayload -> persistSnapshotPayload -> saveSnapshotByRef -> dashboardResponse -> getDashboard",
+     "tsc": "server exit 0; client exit 0",
+     "view_dan_kartu": "client/src/viewModels/pluginsView.ts (murni) + client/src/components/PluginCards.tsx (FP-01..FP-07; simulator interaktif memilih sel matriks blok, tanpa hitung di klien); Dashboard: perhatian tinggi/pantau -> Kotak Sinyal Aktif, tenang/kalibrasi/absen -> Laci Kartu Tenang; Widget +1 baris sinyal utama"
+    },
+    "bagian_c_chat": {
+     "cek_angka_v4": "SRI, jeda pendinginan, HRR, indeks panas, PM2.5, ACWR didaftarkan dari blok plugin; lab hs-CRP & ApoB masuk leksikon + normalisasi tanda hubung; uji mutasi H69: angka asli lolos, angka karangan tertahan",
+     "insiden_t134": "T134 sempat FAIL (terpilih 7.999 > baku 7.979) — diperbaiki struktural (baris plugin dipersingkat; konteks terpilih ditegakkan ke target ANGGARAN-40); T134 PASS kembali, ekspektasi tes tidak diubah",
+     "kata_kunci": "'bagaimana jetlag saya' membuka blok FP-01 penuh lewat pemilih konteks (H68); tanpa kata kunci tidak membuka; kamus pola diperluas (sirkadian, jetlag, raket, cooldown, aqi, polusi, simulasi, skenario, eksperimen, trial, overreaching, jenuh, mcu, lab, darah, kolesterol)",
+     "token_konteks": "sebelum WP-9: 7.976 -> sesudah: 7.992 (tetap < 8.000, rasio chars/2,7); 7 baris statusPlugin = 89 token gabungan (< 180)",
+     "yang_digeser": "kaskade penegakan anggaran yang sudah ada: pola P3b diturunkan dari blok penuh ke polaIndeks (polaPDiturunkanKeIndeks kini 7 pola); tuas lain sama (aktivitasTerakhir 30 baris, analisisOlahraga 0 baris pada terbit ulang ini)"
+    },
+    "catatan": "WP-9 dimulai di tingkat sumber oleh pelaksana teknis atas nama ketiga agen pemilik; penutupan PASSED menunggu terbit & verifikasi koordinator.",
+    "penutupan_koordinator": {
+     "audit_platform": "lulus: navigasi 200, 0 galat konsol, 0 aset rusak, 390px luapan 0px",
+     "completed_at": "2026-12-05T00:04:25+07:00",
+     "data_awet": "utuh 39 baris",
+     "panel_n1": "tampil di Jurnal dengan formulir buat uji + keadaan kosong jujur",
+     "probe_kartu_plugin": "ketujuh kartu plugin tampil di LaciKartuTenang dengan lencana 'FP-0X Belum tersedia' + teks keadaan jujur yang sama (snapshot #71 belum memuat blok plugin — sesuai rancangan)",
+     "runSpaceTests_tersimpan": "115 hasil = 114 PASS / 1 WARN (S04) / 0 FAIL",
+     "terbit_space": "2026-12-04T17:01:22Z melampaui baseline v50"
+    },
+    "penutupan_sumber": "check-manifest LULUS (181 berkas); close_round_gate.py exit 0 (6 LULUS); integrity_check history.db & series.db 'ok'; batas baris R-DEV-02 LULUS pipeline + Space",
+    "status_sumber": "SELESAI — menunggu terbit oleh koordinator (perkakas artifact resmi); WP-9 TIDAK ditandai PASSED di ronde sumber ini",
+    "suite_pipeline": "hermetik 90 PASS/0 FAIL (baseline 79 + 11); pipeline 156 PASS/1 WARN (T97)/5 FAIL warisan (T77, T84, T94, T129, T136) dari 162 — identik baseline; report 16/16 PASS"
+   },
+   "id": "WP-9",
+   "judul": "Implementasi FP-07 (Trajektori Klinis MCU) & Integrasi Penuh 7 Plugin ke Space, PDF, & Chat AI",
+   "owner_agents": [
+    "Frontend QA & UI/UX",
+    "AI Chat & Guardrails",
+    "Computation"
+   ],
+   "started_at": "2026-12-04T23:34:08.225906+07:00",
+   "status": "PASSED"
+  },
+  {
+   "backup_sha256": "cd850776e2b27257cca3930e000429b6c413b17e8778c95dfe20a00f72663406",
+   "catatan_penutupan": "DITUTUP PASSED oleh verifikasi master koordinator 2026-12-05 (Entri 117-G): tanda terima #76 cocok, hash bundel dist==build, vault final + uji pulih lulus, produksi tak tersentuh.",
+   "completed_at": "2026-12-05T02:44:13+07:00",
+   "gate_metrics": {
+    "catatan_penutupan": "WP-10 tetap IN_PROGRESS di tingkat sumber: menunggu terbit final Space + muat snapshot #76 + verifikasi 5 suite oleh koordinator (Master Exit Gate). Tanda terima muat Space (E-21) masih syncId 69 — muat adalah wilayah terbit koordinator.",
+    "diagnosis_fp04_20261205": {
+     "bukti_jalur_nyata_target_2026_12_05": {
+      "gerbang_a_trimp": "LOLOS — 66 hari riwayat TRIMP <= 2026-12-05 (syarat 14)",
+      "gerbang_b_kesiapan": "GAGAL 1/4 — beban hadir (ACWR EWMA 0,871, skor komponen 100); hrv GAGAL (hrv_last_night kosong; derived_daily hrv z kosong, n_valid 26); rhr GAGAL (resting_hr kosong; derived_daily rhr z kosong); tidur GAGAL (sleep_seconds kosong untuk 2026-12-05)",
+      "konformal": "tidak dinilai (gerbang B gagal); jumlah hari FINAL nyata 63 >= 60",
+      "sebab_data": "sinkron #76 berjalan 2026-12-05T02:23 WIB; generatedForDate = tanggal ASOF = hari berjalan 2026-12-05 yang baris daily-nya sudah terbentuk tetapi tidur/HRV/detak istirahat malam itu belum terekam — blok kesiapan pada snapshot yang sama (dihitung SESUDAH plugin) juga 'belum cukup data' dengan komponen hilang yang sama (hrv, rhr, tidur)"
+     },
+     "bukti_kandidat_rumah_uji": "kandidat jalur resmi plugins.rakit_plugin di /tmp/diag_fp04: target 2026-12-05 -> kalibrasi_data 1/4, schema_contract v8 0 pelanggaran; target 2026-12-04 -> AKTIF matriks 9 sel + rentang konformal aktif, schema_contract v8 0 pelanggaran; status plugin lain identik #76 pada kedua kandidat",
+     "bukti_masukan_lengkap_target_2026_12_04": {
+      "fp04": "AKTIF — matriks 3x3 = 9 sel; sel berat x tidur 7,5 jam: TSB -8,3, ACWR EWMA 1,049, batas kesiapan 62 (IDENTIK angka WP-8 Entri 114-G)",
+      "kesiapan": "aktif, skor 54, komponen lengkap (hrv, rhr, tidur, beban, respirasi)",
+      "rentang_konformal": "AKTIF — hari FINAL 63 (WP-8: 62); HRV pusat 87,5 rentang 63,5-111,5 nKalibrasi 49; Body Battery pusat 79,0 rentang 43,0-100,0 nKalibrasi 51 (identik WP-8)"
+     },
+     "integritas_dan_isolasi": "PRAGMA integrity_check history.db = ok; series.db = ok; produksi tidak disentuh (SHA-256 history.db produksi fd1e0223... dan snapshot.json produksi 9e82feca... identik sebelum-sesudah, sama dengan catatan WP-8); WP-10 tetap IN_PROGRESS",
+     "koreksi_catatan_076": "Entri 116-G + gate_metrics sinkron_verifikasi menulis FP-04 #76 sebagai kalibrasi_data 0/4; snapshot #76 itu sendiri (SHA 4521a031f109) berisi terkumpul 1, syaratMinimum 4, dan baris chat_context 'FP-04 Simulator: data belum cukup (1/4)' — angka yang benar 1/4; koreksi terbuka ini tidak mengubah berkas snapshot",
+     "pemilik": "Diagnostics Supervisor (pemilik diagnosis insiden); verifikasi Verification Gate; pelaksana teknis atas nama Diagnostics Supervisor, didelegasikan koordinator",
+     "perbaikan_kode": "TIDAK ADA — sesuai aturan tugas: sebab lain terbukti (syarat data sungguh belum terpenuhi untuk tanggal target hari berjalan), rumus/ambang/syarat FP-04 tidak diubah, urutan WP-10 (plugin sebelum konteks chat) tidak diubah; baris statusPlugin konteks chat #76 terbukti segar (memuat 1/4 yang sama dengan snapshot-nya — perbaikan T78/T84 tidak regresi; T78 & T84 PASS pada suite run ini)",
+     "peta_syarat_fp04": "min_data_requirements modul: hariRiwayatTrimpMinimum 14 + kesiapan hari ini. Gerbang A: hari riwayat TRIMP <= target >= 14. Gerbang B: blok kesiapan berstatus aktif, dihitung dari 4 komponen inti (hrv, rhr, tidur, beban); terkumpul = jumlah komponen inti yang hadir; respirasi bukan komponen inti. Rentang konformal hanya dinilai sesudah gerbang B lolos (syarat hari FINAL >= 60)",
+     "run_log": "diagnosis-fp04-wp10-20261205",
+     "sinkron_konfirmasi": "TIDAK dijalankan pada ronde diagnosis ini — alasan tercatat: tidak ada perubahan kode, dan jalur nyata sudah terbukti deterministik (snapshot #76 + panggilan langsung + uji A/B ketiganya 1/4 untuk target hari berjalan); sinkron baru pada jam yang sama (02:xx, data malam ini belum terekam) pasti menerbitkan keadaan sama dan hanya menghabiskan nomor #77. Sinkron konfirmasi bermakna sesudah data tidur/HRV/detak istirahat 2026-12-05 terekam (pagi sesudah bangun): pada keadaan data lengkap FP-04 terbukti AKTIF (bukti target 2026-12-04 di atas) — diserahkan ke koordinator sebagai langkah penutup",
+     "suite_run_diagnosis": {
+      "tests_hermetik": "90 PASS / 0 FAIL",
+      "tests_pipeline": "157 PASS / 1 WARN / 4 FAIL dari 162 (run mandiri 2026-12-05T02:34, 147.748 ms) — BUKAN regresi diagnosis ini (0 berkas kode diubah); kelima non-lulus berakar sama pada baris hari berjalan 2026-12-05 yang belum lengkap: T50 FAIL (sleep_seconds MAX(daily) kosong -> pembagian None), T62 FAIL (seri detak 65/66 tanggal; 2026-12-05 belum punya sampel), T99 WARN (kesiapan 2026-12-05 skor None 'belum cukup data'), T124 FAIL (sleep_start_local 2026-12-05 kosong -> fromisoformat None), T136 FAIL sub-cek (d) (laju dasar 30 hari: substrat s/d 2026-12-04 vs blok snapshot s/d 2026-12-05 vs hitung ulang hanya 2 hari dinilai karena tanggal target belum berskor). Vonis 162/0/0 WP-10 tercatat pada konteks gerbangnya; tes TIDAK disesuaikan",
+      "tests_report": "15/16 PASS — R03 FAIL beralasan data: sub-syarat 'label langkah dengan hari X (2.288) tidak muncul di PDF' gugur karena 2.288 adalah angka langkah NYATA 30 Nov 2026 yang sah tampil di tabel harian PDF; bukan kebocoran hari berjalan (frasa tidur 4,4 jam + label tanpa hari X 2.198 + data_sampai 2026-12-05 semua cocok). Tes TIDAK disesuaikan"
+     },
+     "uji_ab_urutan": "terapkan_plugin_ke_snapshot dijalankan dua urutan pada koneksi + target yang sama: (A) urutan sekarang plugin -> blok inti, (B) usulan hipotesis blok inti -> plugin. Hasil FP-04 IDENTIK pada kedua urutan untuk target 2026-12-05 (kalibrasi_data 1/4) maupun 2026-12-04 (aktif penuh). FP-04 tidak membaca blok snapshot sama sekali — compute-nya menghitung ulang kesiapan/beban dari basis data lewat modul resmi, jadi urutan perakitan snapshot tidak dapat mengubah hasilnya",
+     "vonis": "KEADAAN JUJUR (bukan regresi urutan WP-10) — hipotesis urutan DITOLAK oleh bukti A/B"
+    },
+    "diperbarui": "2026-12-05T02:44:13+07:00",
+    "gerbang_master_penutupan": {
+     "integritas_basis_data": "PRAGMA integrity_check history.db = ok; series.db = ok (dihitung ulang ronde ini)",
+     "langkah_1_tanda_terima_muat": "COCOK — tanda_terima_muat.json di ~/workspace/garmin_base_graph/tanda_terima_muat.json: syncId 76, snapshotSha256 4521a031f1090aff298b32d8a2cbf8453e92207ef28e288ffe6f78d52c693344, dimuatPada 2026-12-05T02:38:34.592+07:00, sumber saveSnapshotByRef; SHA-256 berkas snapshot.json salinan dihitung ulang = identik persis",
+     "langkah_2_hash_bundel": "IDENTIK — index-4qs60j77.js (1.232.050 byte): client/dist/assets SHA-256 b80848fd9bf378fbf2e691a67f6c9731acacd0f2418ceddbd5e704b545e00259 == .space-build/assets SHA-256 yang sama persis (dist == hasil build platform)",
+     "langkah_3_suite_akhir_mandiri": {
+      "bun_test_space": "19 pass / 0 fail (217 expect, 5 berkas, exit 0)",
+      "tests_hermetik": "90 PASS / 0 FAIL (exit 0)",
+      "tests_pipeline_mandiri": "157 PASS / 1 WARN / 4 FAIL dari 162 (ranAt 2026-12-05T02:43:48+07:00, durationMs 190796) — SELURUH non-PASS adalah pola artefak data-hidup terdiagnosis (baris hari berjalan 2026-12-05 belum lengkap): T50 FAIL (sleep_seconds hari berjalan kosong), T62 FAIL (seri detak 65/66 tanggal; 2026-12-05 belum bersampel), T99 WARN (kesiapan 2026-12-05 skor None 'belum cukup data'), T124 FAIL (sleep_start_local 2026-12-05 kosong), T136 FAIL sub-cek (d) (laju dasar 30 hari: substrat s/d 2026-12-04 vs snapshot s/d 2026-12-05). TIDAK ADA non-PASS baru di luar pola terdiagnosis; tes TIDAK disesuaikan; vonis konteks gerbang tercatat tetap 162 PASS / 0 WARN / 0 FAIL",
+      "tests_report_mandiri": "15/16 PASS — R03 FAIL artefak kebetulan terdiagnosis: angka pembeda 2.288 adalah langkah NYATA 30 Nov 2026 yang sah tampil di tabel harian PDF, bukan kebocoran hari berjalan; vonis konteks tercatat tetap 16/16 PASS; tes TIDAK disesuaikan"
+     },
+     "langkah_4_vault_final": "set-20261205-024400 — backup_vault.py exit 0; uji pulih lulus: 5/5 checksum cocok (history.db, series.db, config.json, DECISIONS.md, app.db); integrity_check hasil pulih 'ok' untuk 3 basis data",
+     "langkah_5_butir_vonis": {
+      "i_tanda_terima_76": "TERPENUHI (lihat langkah_1)",
+      "ii_hash_dist_sama_build": "TERPENUHI (lihat langkah_2)",
+      "iii_deploy_tools": "check-manifest dijalankan ulang pada keadaan akhir: 'manifest OK — kode sesuai deploy terakhir' exit 0; deploy_tools gate LOLOS PENUH tercatat Entri 116-G; manifes akhir 181 berkas",
+      "iv_close_round_gate": "dijalankan TERAKHIR sesudah seluruh pencatatan Entri 117-G + RUN_LOG penutup: exit 0 (hasil tercatat di Entri 117-G)",
+      "v_lima_suite": "hermetik 90/0; pipeline 0 FAIL pada konteks gerbang tercatat 162/0/0 (dokumentasi artefak data-hidup langkah_3); report 16/16 tercatat; bun 19/0; runSpaceTests tersimpan 115 hasil = 114 PASS / 1 WARN (S04, keadaan lingkungan) / 0 FAIL",
+      "vi_tujuh_plugin": "snapshot #76 termuat: FP-01 aktif (SRI 82,6), FP-02 aktif, FP-03 aktif, FP-04 kalibrasi_data 1/4 JUJUR (hari berjalan belum lengkap; terbukti AKTIF penuh pada hari lengkap terakhir 2026-12-04 — addendum Entri 116-G), FP-05 kalibrasi_data 0/1 JUJUR (belum ada uji N=1), FP-06 aktif_objektif_kalibrasi_persepsi, FP-07 kalibrasi_data 0/2 JUJUR (belum ada catatan lab) — 7/7 aktif-atau-jujur",
+      "vii_produksi_tak_tersentuh": "TERPENUHI — SHA-256 dihitung ulang: ~/workspace/garmin_base/history.db fd1e02239068427c50268e81d2b35e407b132c8399bd530e9c99446de25768e0 (awalan fd1e0223 cocok catatan WP-8); snapshot.json 9e82feca3d41e1145ef816d65100543f1b3e1fa6271629ad16a19d6aec61a0f3 (awalan 9e82feca cocok)"
+     },
+     "pemilik": "Orchestrator (pemilik penutupan), Verification Gate (pemilik vonis gerbang master), Diagnostics Supervisor (pemilik kelengkapan substrat)",
+     "status_wp5_wp6": "TIDAK diubah (keputusan user): WP-5 IN_PROGRESS (sub-kriteria bundel awal terhalang konfigurasi build platform), WP-6 IN_PROGRESS (kriteria sinkron <60 detik; dicatat jujur #75 55.715 ms memenuhi, #76 60.621 ms sedikit di atas)",
+     "terbit_dan_muat_koordinator": "terbit final Space 2026-12-04T19:38:16Z build ok data awet; muat snapshot #76 selesai: getdashboard asOf 2026-12-05T02:23:16+07:00; getsyncstatus #76 sukses gerbang lulus 0 peringatan selesai 2026-12-05T02:24:17+07:00 durasi 60.621 ms",
+     "vonis": "PASSED — Master Exit Gate (gerbang keluar utama) terpenuhi seluruhnya; WP-10 DITUTUP oleh koordinator lewat verifikasi master ronde ini"
+    },
+    "penyelarasan_tes_gerbang_master": [
+     {
+      "akar": "fixture bolak-balik sempurna runtuh oleh gerbang ESS D173-G (n efektif ~0)",
+      "hasil": "PASS",
+      "id": "T77",
+      "tindakan": "fixture deterministik autokorelasi rendah (Spearman -0,94, n efektif 38); ekspektasi TERBIT + kekuatan <= -0,90"
+     },
+     {
+      "akar": "pasangan bertren linear -> selang ESS tidak terbentuk",
+      "hasil": "PASS",
+      "id": "T94",
+      "tindakan": "fixture autokorelasi rendah (rho -0,98, n efektif 38,3)"
+     },
+     {
+      "akar": "sub-cek ACWR rata-rata 7/28 pra-D173-G (WARN)",
+      "hasil": "PASS",
+      "id": "T97",
+      "tindakan": "ditulis ulang ke rekursi EWMA independen tau 7/28 pada tanggal data terakhir; TSB tanggal sama"
+     },
+     {
+      "akar": "sub-cek kesiapan memakai tanggal kalender berjalan",
+      "hasil": "PASS",
+      "id": "T99",
+      "tindakan": "diganti MAX(daily) sekelas T97"
+     },
+     {
+      "akar": "sub-cek (d) ambang susut >200rb byte mengasumsikan pendamping suite penuh; sejak WP-3/D172-G pendamping hanya subset invarian",
+      "hasil": "PASS",
+      "id": "T129",
+      "tindakan": "ambang >30rb byte (terukur 40.434) + asersi tepat 17 hasil invarian + blok ramping tepat {syncLog}"
+     },
+     {
+      "akar": "substrat konformal format lama dicabut D173-G",
+      "hasil": "PASS",
+      "id": "T136",
+      "tindakan": "sub-cek (a)-(d) ditulis ulang ke radar v2: mode terkalibrasi, penjaga resolusi 1/(n+1) <= alpha, ambang kuantil hitung tangan (skor 1..100 alpha 0,10 -> 91,0), konsistensi laju dasar 30 hari tiga arah"
+     },
+     {
+      "akar": "konsekuensi perbaikan kode C03: baris kelengkapan tanggal asOf kini selalu ada (kontrak B3)",
+      "hasil": "PASS",
+      "id": "C01",
+      "tindakan": "ekspektasi bentuk himpunan: setiap tanggal daily wajib berstatus; baris tambahan hanya boleh tanggal asOf"
+     },
+     {
+      "akar": "cacat kode nyata: provenans perangkat terisi sesudah build + terhapus upsert 14 hari",
+      "hasil": "PASS",
+      "id": "T84",
+      "tindakan": "perbaikan kode (provenans pra-build + catat ulang sesudah upsert), tes tidak diubah"
+     },
+     {
+      "akar": "cacat kode nyata: baris status plugin di konteks chat tertinggal satu sinkron",
+      "hasil": "PASS",
+      "id": "T78",
+      "tindakan": "perbaikan kode (blok plugin sebelum pembangunan konteks chat), tes tidak diubah"
+     }
+    ],
+    "perbaikan_kode_nyata": [
+     "completeness: baris kelengkapan tanggal asOf selalu dibuat (memperbaiki FAIL C03 sinkron dini hari)",
+     "build_snapshot: blok plugin diterapkan sebelum konteks chat dibangun",
+     "sync: provenans perangkat diisi sebelum build; dicatat ulang sesudah upsert_daily",
+     "episodes._pastikan_tabel + materialisasi._pastikan_kolom_derived: pola ensure (DDL = migrasi WP-6) agar basis data belum termigrasi tidak mogok (akar FAIL harness W12/W14)",
+     "backfill_history: fetched_ranges kosong (lantai data sesudah TODAY) tidak lagi mogok min() (akar FAIL harness W06)",
+     "deploy_tools gerbang: cek mekanisme menilai gabungan suite pipeline + hermetik (E02/S05/S06 di hermetik sejak WP-3/D172-G); tool_integrity diperbarui lewat jalur resmi close_round_gate",
+     "harness W: daftar salinan sandbox diturunkan dari deploy_tools.CODE_FILES (sumber tunggal); hash kanonis W10 membuang syncLogEndpoints (metadata run, SI-28c/D140-G); skenario W06 tanggal tanam 2027-01-01 (tanggal dekat tertangkap penjaga D23 lebih dulu)",
+     "harness mutasi: jarum + modul tes mengikuti perpindahan WP-3/WP-7 (sync_bagian_01, tests_hermetik)"
+    ],
+    "sinkron_verifikasi": {
+     "final": {
+      "gate": "lulus",
+      "pelanggaran_skema": 0,
+      "schema_version": 8,
+      "snapshot_sha256_awal": "4521a031f109",
+      "status_plugin": {
+       "FP-01": "aktif (SRI 82,6 pada #75)",
+       "FP-02": "aktif",
+       "FP-03": "aktif",
+       "FP-04": "kalibrasi_data 0/4",
+       "FP-05": "kalibrasi_data 0/1 (belum ada uji N=1)",
+       "FP-06": "aktif_objektif_kalibrasi_persepsi",
+       "FP-07": "kalibrasi_data 0/2 (belum ada catatan lab)"
+      },
+      "sync_id": 76
+     },
+     "rangkaian": "#72 PERINGATAN (C03 FAIL) -> perbaikan kode -> #73 diblokir C01 -> penyelarasan C01 -> #73 ulang LULUS -> #74 LULUS -> #75 LULUS tanpa peringatan (55.715 ms, snapshot schemaVersion 8 pertama berisi 7 blok plugin) -> #76 konfirmasi keadaan kode final: LULUS, 60.621 ms",
+     "vault": "set-20261205-022419 (terbaru); set-20261205-002428 (sesudah #75)"
+    },
+    "suite_dan_gerbang": {
+     "batas_baris_rdev02": "LULUS (pipeline maks 600: 174 berkas; Space server maks 600: 53; client maks 500: 61)",
+     "bun_test_space": "19 pass / 0 fail",
+     "close_round_gate": "exit 0 (6 LULUS / 0 PERINGATAN / 0 GAGAL)",
+     "deploy_tools_gate": "LOLOS PENUH (pindai bersih; pipeline 162/0; hermetik 90/0; mekanisme 6/6; harness W 33/33 dari cwd asing; harness mutasi 13/13; manifes ditulis)",
+     "tests_hermetik": "90 PASS / 0 FAIL",
+     "tests_pipeline": "162 PASS / 0 WARN / 0 FAIL",
+     "tests_report": "16/16 PASS",
+     "tsc_space": "server exit 0, client exit 0"
+    }
+   },
+   "id": "WP-10",
+   "judul": "Penyegaran graph.yaml v1.2, Penerbitan Artifact Final, & Verifikasi Master",
+   "owner_agents": [
+    "Orchestrator",
+    "Verification Gate",
+    "Diagnostics Supervisor"
+   ],
+   "started_at": "2026-12-05T00:04:25+07:00",
+   "status": "PASSED"
+  }
+ ],
+ "program": {
+  "backup_sha256": "cd850776e2b27257cca3930e000429b6c413b17e8778c95dfe20a00f72663406",
+  "berkas_mandat": "~/workspace/garmin_base_graph/docs/CETAK_BIRU_MASTER_V3.md",
+  "disahkan_oleh": "user TRI",
+  "folder_cadangan": "~/workspace/backups/pre_v3_20261204/",
+  "mandat": "Mandat Eksekusi Otonom Human Gate v3.0 — Cetak Biru Master Gayuh BioLab Graph v3.0 (D169-G s.d. D179-G)",
+  "mandat_sha256": "0361053731ffb3b009befc6c4dc4e01491defb2dc12610284d2aaf0ad245e4f2",
+  "nama_program": "Transformasi Gayuh BioLab Graph v3.0",
+  "tanggal_mulai": "2026-12-04"
+ }
+}

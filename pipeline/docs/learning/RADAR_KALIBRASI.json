@@ -1,0 +1,824 @@
+{
+ "versi": 1,
+ "mode": "pengukuran",
+ "tampilKeUser": false,
+ "usulan": "SI-38 tahap pengukuran (D150-G)",
+ "rentangData": {
+  "dari": "2026-10-01",
+  "sampai": "2026-12-03",
+  "jumlahHari": 64
+ },
+ "metode": {
+  "status": "dihitung ulang per tanggal dengan fungsi sinyal + ambang status radar sendiri (radar_anomali); >= 2 sinyal tanpa olahraga berat kemarin = waspada; >= 1 sinyal = pantau; 0 = tenang",
+  "jendelaIkutan": "[D, D+2] — kejadian pada hari peringatan atau dua hari sesudahnya",
+  "aktivitasBerat": "total aktivitas >= 90 menit dalam sehari (ambang kelompok beban proyek)",
+  "sumberKejadian": "life_events (jurnal konteks), health_records (lab), activities (aktivitas tercatat)"
+ },
+ "basisKejadian": {
+  "barisLifeEvents": 0,
+  "barisHealthRecords": 0,
+  "hariBeraktivitas": 29,
+  "hariAktivitasBerat": 15
+ },
+ "ringkasan": {
+  "hariTenang": 48,
+  "pantau": {
+   "status": "pantau",
+   "jumlah": 13,
+   "lajuPer30Hari": 6.1,
+   "diikutiAktivitas": 9,
+   "diikutiAktivitasBerat": 4,
+   "diikutiLifeEvent": 0,
+   "diikutiLab": 0,
+   "diikutiKejadianTercatatApaPun": 9
+  },
+  "waspada": {
+   "status": "waspada",
+   "jumlah": 3,
+   "lajuPer30Hari": 1.4,
+   "diikutiAktivitas": 3,
+   "diikutiAktivitasBerat": 2,
+   "diikutiLifeEvent": 0,
+   "diikutiLab": 0,
+   "diikutiKejadianTercatatApaPun": 3
+  },
+  "peringatanGabungan": {
+   "status": "pantau+waspada",
+   "jumlah": 16,
+   "lajuPer30Hari": 7.5,
+   "diikutiAktivitas": 12,
+   "diikutiAktivitasBerat": 6,
+   "diikutiLifeEvent": 0,
+   "diikutiLab": 0,
+   "diikutiKejadianTercatatApaPun": 12
+  }
+ },
+ "perBulan": {
+  "2026-10": {
+   "hari": 31,
+   "pantau": 6,
+   "waspada": 2
+  },
+  "2026-11": {
+   "hari": 30,
+   "pantau": 5,
+   "waspada": 1
+  },
+  "2026-12": {
+   "hari": 3,
+   "pantau": 2,
+   "waspada": 0
+  }
+ },
+ "lajuDasarJendela": {
+  "semuaHariDiikutiAktivitasPersen": 92.2,
+  "hariTenangDiikutiAktivitasPersen": 97.9,
+  "semuaHariDiikutiAktivitasBeratPersen": 62.5,
+  "catatan": "Pada data ini aktivitas tercatat pada hampir separuh hari dan jendela ikutan 3 hari, sehingga 'diikuti aktivitas' terjadi pada hampir semua hari apa pun statusnya — angka ikutan aktivitas TIDAK dapat dibaca sebagai bukti radar memprediksi apa pun."
+ },
+ "perTanggal": [
+  {
+   "tanggal": "2026-10-01",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-02",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-03",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-04",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-05",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-06",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-07",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-08",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-09",
+   "jumlahSinyal": 2,
+   "sinyal": [
+    "detakIstirahatNaik",
+    "hrvTurun"
+   ],
+   "status": "waspada",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-10",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-11",
+   "jumlahSinyal": 1,
+   "sinyal": [
+    "detakIstirahatNaik"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-12",
+   "jumlahSinyal": 2,
+   "sinyal": [
+    "detakIstirahatNaik",
+    "hrvTurun"
+   ],
+   "status": "waspada",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-13",
+   "jumlahSinyal": 1,
+   "sinyal": [
+    "detakIstirahatNaik"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-14",
+   "jumlahSinyal": 2,
+   "sinyal": [
+    "detakIstirahatNaik",
+    "hrvTurun"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-15",
+   "jumlahSinyal": 1,
+   "sinyal": [
+    "hrvTurun"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-16",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-17",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-18",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-19",
+   "jumlahSinyal": 1,
+   "sinyal": [
+    "hrvTurun"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-20",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-21",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-22",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-23",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-24",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-25",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-26",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-27",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-28",
+   "jumlahSinyal": 2,
+   "sinyal": [
+    "detakIstirahatNaik",
+    "hrvTurun"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": false,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-29",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-30",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-10-31",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-01",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-02",
+   "jumlahSinyal": 2,
+   "sinyal": [
+    "detakIstirahatNaik",
+    "hrvTurun"
+   ],
+   "status": "waspada",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-03",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-04",
+   "jumlahSinyal": 1,
+   "sinyal": [
+    "hrvTurun"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-05",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-06",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-07",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-08",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-09",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-10",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-11",
+   "jumlahSinyal": 1,
+   "sinyal": [
+    "hrvTurun"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-12",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-13",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-14",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-15",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-16",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-17",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-18",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-19",
+   "jumlahSinyal": 1,
+   "sinyal": [
+    "hrvTurun"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": false,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-20",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-21",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-22",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-23",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-24",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-25",
+   "jumlahSinyal": 1,
+   "sinyal": [
+    "hrvTurun"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-26",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-27",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-28",
+   "jumlahSinyal": 1,
+   "sinyal": [
+    "nadirBergeserLarut"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": false,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-29",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-11-30",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-12-01",
+   "jumlahSinyal": 1,
+   "sinyal": [
+    "nadirBergeserLarut"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": true,
+   "diikutiAktivitasBerat": true,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-12-02",
+   "jumlahSinyal": 2,
+   "sinyal": [
+    "hrvTurun",
+    "nadirBergeserLarut"
+   ],
+   "status": "pantau",
+   "bebanBeratKemarin": true,
+   "diikutiAktivitas": false,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  },
+  {
+   "tanggal": "2026-12-03",
+   "jumlahSinyal": 0,
+   "sinyal": [],
+   "status": "tenang",
+   "bebanBeratKemarin": false,
+   "diikutiAktivitas": false,
+   "diikutiAktivitasBerat": false,
+   "diikutiLifeEvent": false,
+   "diikutiLab": false
+  }
+ ],
+ "catatan": "Pengukuran laju dasar saja — BUKAN label tampil (tahap label SI-38 = keputusan user) dan BUKAN penilaian medis. life_events dan health_records kosong pada data ini, jadi laju ikutan jurnal/lab = 0 dari basis yang belum terisi."
+}

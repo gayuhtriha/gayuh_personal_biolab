@@ -1,0 +1,7 @@
+=== df sebelum ===
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           512M  2.1M  510M   1% /tmp
+36 entri sandbox /tmp dihapus
+bersihkan exit=0
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           512M  520K  512M   1% /tmp

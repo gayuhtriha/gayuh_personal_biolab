@@ -1,0 +1,328 @@
+{
+ "versi": 1,
+ "usulan": "stabilitas sekuensial WP-4 (D173-G)",
+ "perPola": {
+  "penghubungKejadian:P1a": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "penghubungKejadian:P1b": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "penghubungKejadian:P1c": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "penghubungKejadian:P1d": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "penghubungKejadian:P2a": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "penghubungKejadian:P2b": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "penghubungKejadian:P3a": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "penghubungKejadian:P3b": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "penghubungKejadian:P3c": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "penghubungKejadian:P3d": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "penghubungKejadian:P3e": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "penghubungKejadian:P3f": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "penghubungKejadian:P4a": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "penghubungKejadian:P4b": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "penghubungKejadian:P6a": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "penghubungKejadian:P6b": {
+   "keluarga": "penghubungKejadian",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W01:steps": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W01:stress_avg": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W01:tidur_jam": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W03": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W04": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W04b": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W05a": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W05b": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W06a": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W06b": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W07a": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W07b": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W08": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W09": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W10": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W11": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W12": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W13": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W14": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W15": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W15b": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W17:hrv_last_night": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W17:respirasi_tidur": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W17:resting_hr": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W17:sleep_score": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W17:steps": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W17:stress_avg": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W17:tidur_jam": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": false
+  },
+  "wawasanPertama:W18": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  },
+  "wawasanPertama:W21": {
+   "keluarga": "wawasanPertama",
+   "jumlahEvaluasi": 3,
+   "evaluasiPertama": "2026-12-04",
+   "evaluasiTerakhir": "2026-12-06",
+   "pernahTerbit": true
+  }
+ }
+}

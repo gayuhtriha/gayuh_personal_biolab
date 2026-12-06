@@ -1,0 +1,809 @@
+{
+ "tentang": "Hasil uji cuaca malam vs tidur (Gelombang Cuaca Graph, 2026-12-02) — mengikuti RISET_KAUSALITAS_FAKTOR_LUAR.md Kandidat 1",
+ "dibuatPada": "2026-12-02T09:58:24.693922+07:00",
+ "datasetCuaca": {
+  "berkas": "cuaca_konteks.json",
+  "provenance": {
+   "sumber": "Open-Meteo ERA5 (arsip reanalisis per jam)",
+   "urlDasar": "https://archive-api.open-meteo.com/v1/archive",
+   "koordinat": {
+    "latitude": -7.43,
+    "longitude": 109.24,
+    "label": "Banyumas"
+   },
+   "variabel": [
+    "temperature_2m",
+    "relative_humidity_2m",
+    "precipitation"
+   ],
+   "zonaWaktuPermintaan": "Asia/Jakarta",
+   "rentangTarik": {
+    "dari": "2026-09-30",
+    "sampai": "2026-12-02"
+   },
+   "jendelaMalam": {
+    "mulai": "20:00 tanggal tidur-1",
+    "selesai": "06:00 tanggal tidur (eksklusif)",
+    "keterangan": "10 titik per jam: 20.00-05.00"
+   },
+   "konvensiTanggalTidur": "Tanggal tidur = tanggal baris daily = tanggal bangun (sleep_end_local bertanggal sama dengan baris daily; terverifikasi dari data).",
+   "waktuTarik": "2026-12-02T09:57:26.471633+07:00",
+   "lisensi": "CC BY 4.0 (tingkat gratis non-komersial)",
+   "atribusi": "Cuaca luar: Open-Meteo ERA5 — data cuaca dari Open-Meteo (https://open-meteo.com), lisensi CC BY 4.0.",
+   "catatanProksi": "Suhu/kelembapan adalah suhu LUAR dari grid ERA5, proksi suhu kamar tidur — bukan suhu kamar.",
+   "apiMeta": {
+    "urlDasar": "https://archive-api.open-meteo.com/v1/archive",
+    "latitudeApi": -7.41652,
+    "longitudeApi": 109.23664,
+    "zonaWaktuApi": "Asia/Jakarta",
+    "satuan": {
+     "time": "iso8601",
+     "temperature_2m": "°C",
+     "relative_humidity_2m": "%",
+     "precipitation": "mm"
+    },
+    "hariGagalTarik": [
+     "2026-11-12",
+     "2026-11-27",
+     "2026-11-28"
+    ],
+    "jumlahPotonganBerhasil": 12,
+    "dilengkapiPada": "2026-12-02T09:57:26.471599+07:00"
+   }
+  },
+  "malamTidakLengkap": {
+   "2026-09-30": 6,
+   "2026-11-12": 4,
+   "2026-11-13": 6,
+   "2026-11-27": 4,
+   "2026-11-29": 6,
+   "2026-12-03": 4
+  }
+ },
+ "uji": {
+  "versi": 1,
+  "ambang": {
+   "minPasangan": 20,
+   "minRho": 0.3,
+   "minPerKelompok": 8,
+   "ambangPraktis": {
+    "durasiTidurJam": 0.3,
+    "hrvMalam": 3.0,
+    "skorTidur": 5.0,
+    "rhrPagiBerikut": 1.0
+   }
+  },
+  "jumlahMalamBerdatanCuaca": 58,
+  "malamDikeluarkanTidakLengkap": [
+   {
+    "tanggal": "2026-11-12",
+    "nJam": 4
+   },
+   {
+    "tanggal": "2026-11-13",
+    "nJam": 6
+   },
+   {
+    "tanggal": "2026-11-27",
+    "nJam": 4
+   },
+   {
+    "tanggal": "2026-11-29",
+    "nJam": 6
+   }
+  ],
+  "jumlahMalamTenisSelasa": 9,
+  "tanggalMalamTenisSelasa": [
+   "2026-10-07",
+   "2026-10-14",
+   "2026-10-21",
+   "2026-10-28",
+   "2026-11-04",
+   "2026-11-11",
+   "2026-11-18",
+   "2026-11-25",
+   "2026-12-02"
+  ],
+  "jumlahDiuji": 6,
+  "jumlahTerbit": 0,
+  "hasil": [
+   {
+    "id": "suhuMin-vs-durasiTidur",
+    "label": "Suhu minimum malam (luar) vs durasi tidur malam itu",
+    "prediktor": "suhuMinMalamC",
+    "hasilMetrik": "durasiTidurJam",
+    "geserTanggalHasil": "tanggal D yang sama",
+    "utama": {
+     "n": 56,
+     "rho": 0.04,
+     "kelompokRendah": {
+      "n": 18,
+      "nilaiTengahHasil": 4.41
+     },
+     "kelompokTinggi": {
+      "n": 18,
+      "nilaiTengahHasil": 4.58
+     },
+     "selisihNilaiTengah": 0.17,
+     "ambangPraktis": 0.3,
+     "satuanHasil": "jam",
+     "mannWhitney": {
+      "U": 164.5,
+      "UkelompokLain": 159.5,
+      "z": 0.08,
+      "pDuaSisi": 0.937
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| 0.04 < 0.3",
+      "|selisih median| 0.17 < ambang praktis 0.3 (durasiTidurJam)"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-17",
+      "2026-10-14",
+      "2026-10-02"
+     ]
+    },
+    "cekPerancuTanpaMalamTenisSelasa": {
+     "jumlahMalamDikeluarkan": 9,
+     "tanggalDikeluarkan": [
+      "2026-10-07",
+      "2026-10-14",
+      "2026-10-21",
+      "2026-10-28",
+      "2026-11-04",
+      "2026-11-11",
+      "2026-11-18",
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "n": 47,
+     "rho": 0.1,
+     "kelompokRendah": {
+      "n": 15,
+      "nilaiTengahHasil": 4.65
+     },
+     "kelompokTinggi": {
+      "n": 15,
+      "nilaiTengahHasil": 4.6
+     },
+     "selisihNilaiTengah": -0.05,
+     "ambangPraktis": 0.3,
+     "satuanHasil": "jam",
+     "mannWhitney": {
+      "U": 126.5,
+      "UkelompokLain": 98.5,
+      "z": 0.58,
+      "pDuaSisi": 0.5614
+     },
+     "arahSearah": false,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| 0.1 < 0.3",
+      "|selisih median| -0.05 < ambang praktis 0.3 (durasiTidurJam)",
+      "arah kelompok tidak searah rho/selisih median"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-17",
+      "2026-10-02",
+      "2026-10-05"
+     ]
+    },
+    "cekPerancuDalamBulanNovember": {
+     "n": 25,
+     "rho": -0.26,
+     "kelompokRendah": {
+      "n": 8,
+      "nilaiTengahHasil": 5.44
+     },
+     "kelompokTinggi": {
+      "n": 8,
+      "nilaiTengahHasil": 4.65
+     },
+     "selisihNilaiTengah": -0.79,
+     "ambangPraktis": 0.3,
+     "satuanHasil": "jam",
+     "mannWhitney": {
+      "U": 21.0,
+      "UkelompokLain": 43.0,
+      "z": -1.16,
+      "pDuaSisi": 0.248
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| -0.26 < 0.3"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-11-06",
+      "2026-11-03",
+      "2026-11-01"
+     ]
+    },
+    "lolosSemua": false,
+    "tahanPerancu": false,
+    "terbit": false
+   },
+   {
+    "id": "suhuMin-vs-hrvMalam",
+    "label": "Suhu minimum malam (luar) vs HRV malam yang sama",
+    "prediktor": "suhuMinMalamC",
+    "hasilMetrik": "hrvMalam",
+    "geserTanggalHasil": "tanggal D yang sama",
+    "utama": {
+     "n": 56,
+     "rho": 0.05,
+     "kelompokRendah": {
+      "n": 18,
+      "nilaiTengahHasil": 81.5
+     },
+     "kelompokTinggi": {
+      "n": 18,
+      "nilaiTengahHasil": 84.5
+     },
+     "selisihNilaiTengah": 3.0,
+     "ambangPraktis": 3.0,
+     "satuanHasil": "ms",
+     "mannWhitney": {
+      "U": 166.5,
+      "UkelompokLain": 157.5,
+      "z": 0.14,
+      "pDuaSisi": 0.8868
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| 0.05 < 0.3"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-17",
+      "2026-10-14",
+      "2026-10-02"
+     ]
+    },
+    "cekPerancuTanpaMalamTenisSelasa": {
+     "jumlahMalamDikeluarkan": 9,
+     "tanggalDikeluarkan": [
+      "2026-10-07",
+      "2026-10-14",
+      "2026-10-21",
+      "2026-10-28",
+      "2026-11-04",
+      "2026-11-11",
+      "2026-11-18",
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "n": 47,
+     "rho": 0.18,
+     "kelompokRendah": {
+      "n": 15,
+      "nilaiTengahHasil": 84.0
+     },
+     "kelompokTinggi": {
+      "n": 15,
+      "nilaiTengahHasil": 89.0
+     },
+     "selisihNilaiTengah": 5.0,
+     "ambangPraktis": 3.0,
+     "satuanHasil": "ms",
+     "mannWhitney": {
+      "U": 141.0,
+      "UkelompokLain": 84.0,
+      "z": 1.18,
+      "pDuaSisi": 0.2372
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| 0.18 < 0.3"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-17",
+      "2026-10-02",
+      "2026-10-05"
+     ]
+    },
+    "cekPerancuDalamBulanNovember": {
+     "n": 25,
+     "rho": 0.02,
+     "kelompokRendah": {
+      "n": 8,
+      "nilaiTengahHasil": 80.0
+     },
+     "kelompokTinggi": {
+      "n": 8,
+      "nilaiTengahHasil": 89.0
+     },
+     "selisihNilaiTengah": 9.0,
+     "ambangPraktis": 3.0,
+     "satuanHasil": "ms",
+     "mannWhitney": {
+      "U": 38.0,
+      "UkelompokLain": 26.0,
+      "z": 0.63,
+      "pDuaSisi": 0.5286
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| 0.02 < 0.3"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-11-06",
+      "2026-11-03",
+      "2026-11-01"
+     ]
+    },
+    "lolosSemua": false,
+    "tahanPerancu": false,
+    "terbit": false
+   },
+   {
+    "id": "suhuMin-vs-skorTidur",
+    "label": "Suhu minimum malam (luar) vs skor tidur malam itu",
+    "prediktor": "suhuMinMalamC",
+    "hasilMetrik": "skorTidur",
+    "geserTanggalHasil": "tanggal D yang sama",
+    "utama": {
+     "n": 56,
+     "rho": 0.03,
+     "kelompokRendah": {
+      "n": 18,
+      "nilaiTengahHasil": 45.0
+     },
+     "kelompokTinggi": {
+      "n": 18,
+      "nilaiTengahHasil": 50.0
+     },
+     "selisihNilaiTengah": 5.0,
+     "ambangPraktis": 5.0,
+     "satuanHasil": "poin",
+     "mannWhitney": {
+      "U": 162.0,
+      "UkelompokLain": 162.0,
+      "z": 0.0,
+      "pDuaSisi": 1.0
+     },
+     "arahSearah": false,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| 0.03 < 0.3",
+      "arah kelompok tidak searah rho/selisih median"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-17",
+      "2026-10-14",
+      "2026-10-02"
+     ]
+    },
+    "cekPerancuTanpaMalamTenisSelasa": {
+     "jumlahMalamDikeluarkan": 9,
+     "tanggalDikeluarkan": [
+      "2026-10-07",
+      "2026-10-14",
+      "2026-10-21",
+      "2026-10-28",
+      "2026-11-04",
+      "2026-11-11",
+      "2026-11-18",
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "n": 47,
+     "rho": 0.09,
+     "kelompokRendah": {
+      "n": 15,
+      "nilaiTengahHasil": 45.0
+     },
+     "kelompokTinggi": {
+      "n": 15,
+      "nilaiTengahHasil": 54.0
+     },
+     "selisihNilaiTengah": 9.0,
+     "ambangPraktis": 5.0,
+     "satuanHasil": "poin",
+     "mannWhitney": {
+      "U": 128.0,
+      "UkelompokLain": 97.0,
+      "z": 0.64,
+      "pDuaSisi": 0.5203
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| 0.09 < 0.3"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-17",
+      "2026-10-02",
+      "2026-10-05"
+     ]
+    },
+    "cekPerancuDalamBulanNovember": {
+     "n": 25,
+     "rho": -0.36,
+     "kelompokRendah": {
+      "n": 8,
+      "nilaiTengahHasil": 62.5
+     },
+     "kelompokTinggi": {
+      "n": 8,
+      "nilaiTengahHasil": 50.5
+     },
+     "selisihNilaiTengah": -12.0,
+     "ambangPraktis": 5.0,
+     "satuanHasil": "poin",
+     "mannWhitney": {
+      "U": 19.0,
+      "UkelompokLain": 45.0,
+      "z": -1.37,
+      "pDuaSisi": 0.1722
+     },
+     "arahSearah": true,
+     "lolosAmbang": true,
+     "alasanDitahan": [],
+     "contohTanggalPrediktorRendah": [
+      "2026-11-06",
+      "2026-11-03",
+      "2026-11-01"
+     ]
+    },
+    "lolosSemua": false,
+    "tahanPerancu": false,
+    "terbit": false
+   },
+   {
+    "id": "kelembapan-vs-durasiTidur",
+    "label": "Kelembapan rata-rata malam (luar) vs durasi tidur malam itu",
+    "prediktor": "kelembapanRataMalamPersen",
+    "hasilMetrik": "durasiTidurJam",
+    "geserTanggalHasil": "tanggal D yang sama",
+    "utama": {
+     "n": 56,
+     "rho": -0.01,
+     "kelompokRendah": {
+      "n": 18,
+      "nilaiTengahHasil": 4.51
+     },
+     "kelompokTinggi": {
+      "n": 18,
+      "nilaiTengahHasil": 4.43
+     },
+     "selisihNilaiTengah": -0.07,
+     "ambangPraktis": 0.3,
+     "satuanHasil": "jam",
+     "mannWhitney": {
+      "U": 143.5,
+      "UkelompokLain": 180.5,
+      "z": -0.59,
+      "pDuaSisi": 0.5583
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| -0.01 < 0.3",
+      "|selisih median| -0.07 < ambang praktis 0.3 (durasiTidurJam)"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-18",
+      "2026-10-22",
+      "2026-10-11"
+     ]
+    },
+    "cekPerancuTanpaMalamTenisSelasa": {
+     "jumlahMalamDikeluarkan": 9,
+     "tanggalDikeluarkan": [
+      "2026-10-07",
+      "2026-10-14",
+      "2026-10-21",
+      "2026-10-28",
+      "2026-11-04",
+      "2026-11-11",
+      "2026-11-18",
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "n": 47,
+     "rho": 0.04,
+     "kelompokRendah": {
+      "n": 15,
+      "nilaiTengahHasil": 4.65
+     },
+     "kelompokTinggi": {
+      "n": 15,
+      "nilaiTengahHasil": 4.45
+     },
+     "selisihNilaiTengah": -0.2,
+     "ambangPraktis": 0.3,
+     "satuanHasil": "jam",
+     "mannWhitney": {
+      "U": 123.5,
+      "UkelompokLain": 101.5,
+      "z": 0.46,
+      "pDuaSisi": 0.6482
+     },
+     "arahSearah": false,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| 0.04 < 0.3",
+      "|selisih median| -0.2 < ambang praktis 0.3 (durasiTidurJam)",
+      "arah kelompok tidak searah rho/selisih median"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-18",
+      "2026-10-22",
+      "2026-10-11"
+     ]
+    },
+    "cekPerancuDalamBulanNovember": {
+     "n": 25,
+     "rho": -0.22,
+     "kelompokRendah": {
+      "n": 8,
+      "nilaiTengahHasil": 4.76
+     },
+     "kelompokTinggi": {
+      "n": 8,
+      "nilaiTengahHasil": 4.53
+     },
+     "selisihNilaiTengah": -0.22,
+     "ambangPraktis": 0.3,
+     "satuanHasil": "jam",
+     "mannWhitney": {
+      "U": 24.0,
+      "UkelompokLain": 40.0,
+      "z": -0.84,
+      "pDuaSisi": 0.4008
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| -0.22 < 0.3",
+      "|selisih median| -0.22 < ambang praktis 0.3 (durasiTidurJam)"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-11-01",
+      "2026-11-15",
+      "2026-11-08"
+     ]
+    },
+    "lolosSemua": false,
+    "tahanPerancu": false,
+    "terbit": false
+   },
+   {
+    "id": "kelembapan-vs-hrvMalam",
+    "label": "Kelembapan rata-rata malam (luar) vs HRV malam yang sama",
+    "prediktor": "kelembapanRataMalamPersen",
+    "hasilMetrik": "hrvMalam",
+    "geserTanggalHasil": "tanggal D yang sama",
+    "utama": {
+     "n": 56,
+     "rho": 0.1,
+     "kelompokRendah": {
+      "n": 18,
+      "nilaiTengahHasil": 80.5
+     },
+     "kelompokTinggi": {
+      "n": 18,
+      "nilaiTengahHasil": 83.5
+     },
+     "selisihNilaiTengah": 3.0,
+     "ambangPraktis": 3.0,
+     "satuanHasil": "ms",
+     "mannWhitney": {
+      "U": 167.0,
+      "UkelompokLain": 157.0,
+      "z": 0.16,
+      "pDuaSisi": 0.8743
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| 0.1 < 0.3"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-18",
+      "2026-10-22",
+      "2026-10-11"
+     ]
+    },
+    "cekPerancuTanpaMalamTenisSelasa": {
+     "jumlahMalamDikeluarkan": 9,
+     "tanggalDikeluarkan": [
+      "2026-10-07",
+      "2026-10-14",
+      "2026-10-21",
+      "2026-10-28",
+      "2026-11-04",
+      "2026-11-11",
+      "2026-11-18",
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "n": 47,
+     "rho": 0.24,
+     "kelompokRendah": {
+      "n": 15,
+      "nilaiTengahHasil": 81.0
+     },
+     "kelompokTinggi": {
+      "n": 15,
+      "nilaiTengahHasil": 89.0
+     },
+     "selisihNilaiTengah": 8.0,
+     "ambangPraktis": 3.0,
+     "satuanHasil": "ms",
+     "mannWhitney": {
+      "U": 170.5,
+      "UkelompokLain": 54.5,
+      "z": 2.41,
+      "pDuaSisi": 0.0161
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| 0.24 < 0.3"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-18",
+      "2026-10-22",
+      "2026-10-11"
+     ]
+    },
+    "cekPerancuDalamBulanNovember": {
+     "n": 25,
+     "rho": -0.12,
+     "kelompokRendah": {
+      "n": 8,
+      "nilaiTengahHasil": 83.0
+     },
+     "kelompokTinggi": {
+      "n": 8,
+      "nilaiTengahHasil": 74.0
+     },
+     "selisihNilaiTengah": -9.0,
+     "ambangPraktis": 3.0,
+     "satuanHasil": "ms",
+     "mannWhitney": {
+      "U": 25.0,
+      "UkelompokLain": 39.0,
+      "z": -0.74,
+      "pDuaSisi": 0.4622
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| -0.12 < 0.3"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-11-01",
+      "2026-11-15",
+      "2026-11-08"
+     ]
+    },
+    "lolosSemua": false,
+    "tahanPerancu": false,
+    "terbit": false
+   },
+   {
+    "id": "suhuMin-vs-rhrPagiBerikut",
+    "label": "Suhu minimum malam (luar) vs detak jantung istirahat hari berikutnya",
+    "prediktor": "suhuMinMalamC",
+    "hasilMetrik": "rhrPagiBerikut",
+    "geserTanggalHasil": "resting_hr tanggal D+1",
+    "utama": {
+     "n": 57,
+     "rho": -0.22,
+     "kelompokRendah": {
+      "n": 19,
+      "nilaiTengahHasil": 52.0
+     },
+     "kelompokTinggi": {
+      "n": 19,
+      "nilaiTengahHasil": 51.0
+     },
+     "selisihNilaiTengah": -1.0,
+     "ambangPraktis": 1.0,
+     "satuanHasil": "bpm",
+     "mannWhitney": {
+      "U": 126.0,
+      "UkelompokLain": 235.0,
+      "z": -1.59,
+      "pDuaSisi": 0.1116
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| -0.22 < 0.3"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-17",
+      "2026-10-14",
+      "2026-10-02"
+     ]
+    },
+    "cekPerancuTanpaMalamTenisSelasa": {
+     "jumlahMalamDikeluarkan": 9,
+     "tanggalDikeluarkan": [
+      "2026-10-07",
+      "2026-10-14",
+      "2026-10-21",
+      "2026-10-28",
+      "2026-11-04",
+      "2026-11-11",
+      "2026-11-18",
+      "2026-11-25",
+      "2026-12-02"
+     ],
+     "n": 49,
+     "rho": -0.21,
+     "kelompokRendah": {
+      "n": 16,
+      "nilaiTengahHasil": 52.5
+     },
+     "kelompokTinggi": {
+      "n": 16,
+      "nilaiTengahHasil": 50.5
+     },
+     "selisihNilaiTengah": -2.0,
+     "ambangPraktis": 1.0,
+     "satuanHasil": "bpm",
+     "mannWhitney": {
+      "U": 82.5,
+      "UkelompokLain": 173.5,
+      "z": -1.71,
+      "pDuaSisi": 0.0864
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| -0.21 < 0.3"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-10-17",
+      "2026-10-02",
+      "2026-10-05"
+     ]
+    },
+    "cekPerancuDalamBulanNovember": {
+     "n": 25,
+     "rho": -0.03,
+     "kelompokRendah": {
+      "n": 8,
+      "nilaiTengahHasil": 50.0
+     },
+     "kelompokTinggi": {
+      "n": 8,
+      "nilaiTengahHasil": 49.5
+     },
+     "selisihNilaiTengah": -0.5,
+     "ambangPraktis": 1.0,
+     "satuanHasil": "bpm",
+     "mannWhitney": {
+      "U": 24.5,
+      "UkelompokLain": 39.5,
+      "z": -0.79,
+      "pDuaSisi": 0.4309
+     },
+     "arahSearah": true,
+     "lolosAmbang": false,
+     "alasanDitahan": [
+      "|rho| -0.03 < 0.3",
+      "|selisih median| -0.5 < ambang praktis 1.0 (rhrPagiBerikut)"
+     ],
+     "contohTanggalPrediktorRendah": [
+      "2026-11-06",
+      "2026-11-03",
+      "2026-11-01"
+     ]
+    },
+    "lolosSemua": false,
+    "tahanPerancu": false,
+    "terbit": false
+   }
+  ]
+ }
+}

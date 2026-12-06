@@ -1,0 +1,7 @@
+[gate] suite pipeline penuh: /usr/bin/python3 /home/hatch/workspace/garmin_base/tests_pipeline.py --payload-out /home/hatch/workspace/garmin_base/.gate_tests_payload.json (cwd=/tmp)
+payload tes tertulis di /home/hatch/workspace/garmin_base/.gate_tests_payload.json | {'PASS': 38, 'FAIL': 2}
+
+[gate] DIBATALKAN: suite pipeline FAIL: C02, C03
+  [OK] sync.lock diambil + deploy_state.json ditulis
+  [OK] pindai penanda pemotongan bersih
+  [GAGAL] suite pipeline FAIL: C02, C03
