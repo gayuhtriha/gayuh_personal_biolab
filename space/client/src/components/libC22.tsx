@@ -59,7 +59,12 @@ export function chatOriginForDirect(modelId: string): string {
 
 export function answerOriginLabel(origin: string | null | undefined): string | null {
   if (!origin) return null;
-  if (origin === CHAT_ORIGIN_BAWAAN) return "via jalur bawaan";
+  if (origin === CHAT_ORIGIN_BAWAAN) return "via Tri-Core Nexus";
+  if (origin === "nexus") return "via Tri-Core Nexus";
+  if (origin.startsWith("nexus:")) {
+    const m = origin.slice("nexus:".length).trim();
+    return m ? `via Tri-Core Nexus • ${m}` : "via Tri-Core Nexus";
+  }
   if (origin === "direct") return "via Direct Gemini";
   if (origin.startsWith("direct:")) {
     const m = origin.slice("direct:".length).trim();
@@ -83,7 +88,7 @@ export function chatRouteBadgeModel(input: { hasKey: boolean; modelId: string; t
   if (input.hasKey) {
     return { route: "direct", label: "Direct Gemini aktif", detail: `${input.modelId} • ${levelLabel}`, dotClass: "bg-emerald-500" };
   }
-  return { route: "bawaan", label: "Jalur bawaan", detail: "Direct Gemini belum diatur", dotClass: "bg-slate-400" };
+  return { route: "bawaan", label: "Tri-Core Nexus aktif", detail: "Sidang 3-Core AI + Log Memori Terpadu", dotClass: "bg-emerald-500" };
 }
 
 // Pemberitahuan halus saat jalur Direct Gemini gagal dan pertanyaan

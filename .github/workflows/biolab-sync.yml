@@ -6,6 +6,10 @@ on:
     - cron: '45 0 * * *'
     # 12:30 WIB (05:30 UTC) — Sinkronisasi tengah hari
     - cron: '30 5 * * *'
+    # 18:00 WIB (11:00 UTC) — Sinkronisasi sore pasca-aktivitas harian
+    - cron: '0 11 * * *'
+    # 23:30 WIB (16:30 UTC) — Sinkronisasi penutup malam sebelum tengah malam
+    - cron: '30 16 * * *'
   workflow_dispatch:
     inputs:
       trigger:

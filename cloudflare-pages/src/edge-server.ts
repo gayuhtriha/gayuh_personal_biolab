@@ -14,6 +14,7 @@ export interface BiolabEnv {
   NEXUS_KV?: KVNamespace;
   AI?: any;
   BIOLAB_SYNC_TOKEN: string;
+  NEXUS_BASE_URL?: string;
   GEMINI_API_KEY?: string;
   GITHUB_DISPATCH_TOKEN?: string;
   GITHUB_REPO?: string;
@@ -134,13 +135,68 @@ function attachDrizzleBatch(db: any, sqlite: any, markMutated: () => void) {
   return db;
 }
 
+function extractRawQuestionFromPrompt(prompt: string): string {
+  const m1 = /PERTANYAAN PENGGUNA(?:\s*\([^)]*\))?:\s*\n([\s\S]+?)(?:\n\nJawab pertanyaan|\n\n===|$)/i.exec(prompt);
+  if (m1?.[1]?.trim()) return m1[1].trim().slice(0, 1000);
+  const lines = prompt.trim().split("\n").filter(Boolean);
+  return (lines[lines.length - 1] || prompt).slice(0, 1000);
+}
+
 async function completeInference(
   env: BiolabEnv,
   prompt: string,
-  opts?: { system?: string; timeout_secs?: number },
-): Promise<string> {
+  opts?: { system?: string; timeout_secs?: number; unhinged?: boolean },
+): Promise<{ text: string; councilBadge: string | null }> {
   const systemText = opts?.system || "Anda adalah asisten analitik kesehatan Gayuh BioLab.";
+  const nexusBase = (env.NEXUS_BASE_URL || "https://tricore-nexus.pages.dev").trim().replace(/\/+$/, "");
+  const syncToken = (env.BIOLAB_SYNC_TOKEN || "").trim();
 
+  // 1. Primary Sovereign Engine: Tri-Core Nexus 3-Core AI Council + Unified Vault Memory
+  if (syncToken && nexusBase) {
+    try {
+      const rawQuestion = extractRawQuestionFromPrompt(prompt);
+      const layerMode = prompt.includes("Layer 3") ? "layer_3_history" : "layer_1_2";
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 45_000);
+      try {
+        const nxsRes = await fetch(`${nexusBase}/v1/biolab-chat`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Biolab-Token": syncToken,
+          },
+          body: JSON.stringify({
+            prompt,
+            system_instruction: systemText,
+            raw_question: rawQuestion,
+            layer_mode: layerMode,
+            unhinged: Boolean(opts?.unhinged),
+            log_to_vault: true,
+          }),
+          signal: ctrl.signal,
+        });
+        if (nxsRes.ok) {
+          const data = (await nxsRes.json()) as {
+            ok?: boolean;
+            answer?: string;
+            council_badge?: string;
+          };
+          if (data?.ok && typeof data.answer === "string" && data.answer.trim()) {
+            return {
+              text: data.answer.trim(),
+              councilBadge: data.council_badge || "nexus",
+            };
+          }
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      // Fallback to direct Gemini / Cloudflare Workers AI if Nexus endpoint is transiently unreachable
+    }
+  }
+
+  // 2. Fallback: Direct Gemini API Key
   if (env.GEMINI_API_KEY) {
     try {
       const res = await fetch(
@@ -158,11 +214,12 @@ async function completeInference(
       if (res.ok) {
         const j = (await res.json()) as any;
         const txt = j?.candidates?.[0]?.content?.parts?.map((p: any) => p.text || "").join("") || "";
-        if (txt.trim()) return txt.trim();
+        if (txt.trim()) return { text: txt.trim(), councilBadge: null };
       }
     } catch {}
   }
 
+  // 3. Last-resort Edge Fallback: Cloudflare Workers AI Llama-3.3-70B
   if (env.AI) {
     const aiOut = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
       messages: [
@@ -173,10 +230,64 @@ async function completeInference(
       temperature: 0.2,
     });
     const text = typeof aiOut?.response === "string" ? aiOut.response : "";
-    if (text.trim()) return text.trim();
+    if (text.trim()) return { text: text.trim(), councilBadge: "nexus:Llama-3.3-70B" };
   }
 
   throw new Error("Layanan inferensi AI belum tersedia");
+}
+
+function parseLayer3CliParamsToQueryArgs(cliParams: string): Record<string, any> {
+  const p = cliParams.trim();
+  let m = /^--date\s+(\S+)/.exec(p);
+  if (m) return { operation: "queryHistoryReadOnly", kind: "date", date: m[1] };
+
+  m = /^--activities-on\s+(\S+)/.exec(p);
+  if (m) return { operation: "queryHistoryReadOnly", kind: "activitiesOn", date: m[1] };
+
+  m = /^--month\s+(\S+)/.exec(p);
+  if (m) return { operation: "queryHistoryReadOnly", kind: "month", month: m[1] };
+
+  if (p.startsWith("--records")) {
+    return { operation: "queryHistoryReadOnly", kind: "records" };
+  }
+
+  m = /^--(best|worst)\s+(\S+)/.exec(p);
+  if (m) return { operation: "queryHistoryReadOnly", kind: m[1], recordKey: m[2] };
+
+  m = /^--range\s+(\S+)\s+(\S+)(?:\s+--metric\s+(\S+))?/.exec(p);
+  if (m) {
+    return {
+      operation: "queryHistoryReadOnly",
+      kind: "range",
+      start: m[1],
+      end: m[2],
+      metric: m[3] || "steps",
+    };
+  }
+
+  m = /^--tren\s+(\S+)\s+(\S+)\s+(\S+)/.exec(p);
+  if (m) {
+    return {
+      operation: "queryHistoryReadOnly",
+      kind: "tren",
+      metric: m[1],
+      start: m[2],
+      end: m[3],
+    };
+  }
+
+  m = /^--banding\s+(\S+)\s+(\S+)/.exec(p);
+  if (m) {
+    return {
+      operation: "queryHistoryReadOnly",
+      kind: "banding",
+      metric: m[1],
+      start: "2026-10-01",
+      end: m[2],
+    };
+  }
+
+  return { operation: "queryHistoryReadOnly", kind: "records" };
 }
 
 async function triggerGithubSyncWorkflow(
@@ -225,7 +336,8 @@ export async function runActionWithContext(
   actionName: string,
   rawArgs: unknown,
 ): Promise<{ status: number; body: unknown }> {
-  const actionDef = (Actions as Record<string, any>)[actionName];
+  const effectiveActionName = actionName === "triggerSync" ? "refreshFromGarmin" : actionName;
+  const actionDef = (Actions as Record<string, any>)[effectiveActionName];
   if (!actionDef) {
     return { status: 404, body: { error: `Action tidak ditemukan: ${actionName}` } };
   }
@@ -241,6 +353,9 @@ export async function runActionWithContext(
   const SQL = await getSqlJs(wasmModule);
   const sqlite = await loadAppDbInstance(SQL, env.VAULT_R2);
   let dbMutated = false;
+  let lastCouncilBadge: string | null = null;
+  const isUnhingedArg = Boolean((parsed.data as any)?.unhinged);
+
   const drizzleDb = attachDrizzleBatch(drizzle(sqlite, { schema }), sqlite, () => {
     dbMutated = true;
   });
@@ -275,18 +390,69 @@ export async function runActionWithContext(
     },
     inference: {
       async complete(prompt: string, opts?: any) {
-        return (await completeInference(env, prompt, opts)) as any;
+        const out = await completeInference(env, prompt, { ...opts, unhinged: isUnhingedArg });
+        lastCouncilBadge = out.councilBadge;
+        return out.text as any;
       },
     },
     agent: {
       async spawnTask(instruction: string, opts?: any) {
+        // Instant In-Edge Layer 3 SQLite History Query (replaces Muse background agent)
+        if (opts?.expectsAction === "saveHistoryResult") {
+          const reqMatch = /requestId persis "([^"]+)"/.exec(instruction);
+          const cliMatch = /query_history\.py\s+([^\n—]+?)(?:\s+—|\n|$)/.exec(instruction);
+          if (reqMatch?.[1] && cliMatch?.[1]) {
+            try {
+              const qArgs = parseLayer3CliParamsToQueryArgs(cliMatch[1]);
+              const qRes = (await execPriv("execPipelineTool", qArgs)) as {
+                ok?: boolean;
+                stdoutJson?: string | null;
+              };
+              const resultJson =
+                qRes?.ok && qRes.stdoutJson
+                  ? qRes.stdoutJson
+                  : JSON.stringify({ found: false, note: "Query historis kosong." });
+              sqlite.run(
+                "UPDATE history_queries SET status = 'done', result_json = ?, updated_at = ? WHERE id = ?",
+                [resultJson, Date.now(), reqMatch[1]],
+              );
+              dbMutated = true;
+              return { ok: true, taskId: `edge-layer3-${reqMatch[1]}` };
+            } catch {
+              sqlite.run(
+                "UPDATE history_queries SET status = 'done', result_json = ?, updated_at = ? WHERE id = ?",
+                [JSON.stringify({ found: false, note: "Query historis gagal dijalankan." }), Date.now(), reqMatch[1]],
+              );
+              dbMutated = true;
+              return { ok: true, taskId: `edge-layer3-err-${reqMatch[1]}` };
+            }
+          }
+        }
         return triggerGithubSyncWorkflow(env, instruction, opts);
       },
     },
   };
 
   try {
-    const out = await actionDef.handler(ctx, parsed.data);
+    const out = (await actionDef.handler(ctx, parsed.data)) as any;
+    if (
+      lastCouncilBadge &&
+      (effectiveActionName === "askAi" || effectiveActionName === "answerFromHistory") &&
+      out &&
+      typeof out === "object"
+    ) {
+      try {
+        sqlite.run(
+          "UPDATE chat_messages SET origin = ? WHERE id = (SELECT MAX(id) FROM chat_messages WHERE role = 'assistant')",
+          [lastCouncilBadge],
+        );
+        dbMutated = true;
+        if (out.assistantMessage && typeof out.assistantMessage === "object") {
+          out.assistantMessage.origin = lastCouncilBadge;
+        }
+      } catch {}
+    }
+
     if (dbMutated) {
       const exported: Uint8Array = sqlite.export();
       const putObj = await env.VAULT_R2.put(APP_DB_KEY, exported, {
