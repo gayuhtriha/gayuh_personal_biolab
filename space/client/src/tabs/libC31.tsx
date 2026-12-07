@@ -135,12 +135,12 @@ export function DiagKeamananSection({ d }: { d: ReturnType<typeof useDiagnostics
         {keyWarn ? (
           <p className="mt-1 text-xs font-semibold text-[var(--amber)]" role="alert">
             {keyInfo.daysRemaining != null && keyInfo.daysRemaining < 0
-              ? "Key SUDAH kedaluwarsa — sinkron akan gagal dengan HTTP 401. Buat key baru di Garmin Connect lalu sampaikan ke Muse agar disimpan di penyimpanan kredensial."
-              : "Key kedaluwarsa dalam ≤ 14 hari — segera buat key baru di Garmin Connect dan sampaikan ke Muse sebelum sinkron mulai gagal."}
+              ? "Key SUDAH kedaluwarsa — sinkron akan gagal dengan HTTP 401. Perbarui sesi OAuth2 Garmin lewat skrip /api/sambung agar disimpan terenkripsi di Cloudflare VAULT_R2."
+              : "Key kedaluwarsa dalam ≤ 14 hari — segera perbarui sesi OAuth2 Garmin lewat skrip /api/sambung sebelum sesi kedaluwarsa."}
           </p>
         ) : null}
         <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
-          Key tersimpan di penyimpanan kredensial Muse (tidak dipindah, tidak pernah tampil di UI/log/data mentah). Token akses 24 jam diminta baru di setiap sinkron; error 401/403/429/5xx ditangani pipeline dengan pesan Bahasa Indonesia dan retry terbatas.
+          Sesi OAuth2 tersimpan terenkripsi AES-256 di Cloudflare VAULT_R2 (tidak pernah tampil di UI/log/data mentah). Token akses 24 jam diminta baru di setiap sinkron; error 401/403/429/5xx ditangani pipeline dengan pesan Bahasa Indonesia dan retry terbatas.
         </p>
         <div className="mt-3 flex flex-wrap items-end gap-2">
           <label className="text-xs font-medium text-[var(--text)]">

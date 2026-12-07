@@ -334,7 +334,7 @@ export function App() {
             Perbarui — tombol ini mencatat permintaan; agen yang
             menjalankan sinkron manual Garmin lalu memuat hasilnya. */}
         <p className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">
-          Perbarui meminta agen menjalankan sinkron manual Garmin dan memuat hasilnya ke aplikasi ini.
+          Perbarui menarik data terbaru dari Garmin Connect lewat GitHub Actions & Cloudflare R2 lalu memuatnya otomatis.
         </p>
         {/* Paket status sinkron 2026-12-02: spanduk "sinkron tertinggal"
             berbasis jadwal DIHAPUS — salinan ini tanpa jadwal otomatis;

@@ -235,6 +235,11 @@ export function directGeminiRetryVariants(request: DirectGeminiRequest): DirectG
   };
   const last = variants[variants.length - 1];
   if (last && JSON.stringify(bare.body) !== JSON.stringify(last.body)) variants.push(bare);
+  // Fallback otomatis ke model resmi Google AI Studio (gemini-2.5-flash) bila alias lama mengembalikan 404/400
+  if (/\/models\/gemini-(4-|3\.8-|3\.5-)/.test(request.url)) {
+    const officialUrl = request.url.replace(/\/models\/[^:?]+/, "/models/gemini-2.5-flash");
+    variants.push({ ...bare, url: officialUrl });
+  }
   return variants;
 }
 

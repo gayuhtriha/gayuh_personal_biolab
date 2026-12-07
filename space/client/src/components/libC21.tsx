@@ -272,6 +272,8 @@ export const GEMINI_MODEL_PRESETS: readonly { id: string; label: string }[] = [
   { id: "gemini-4-argon", label: "Gemini 4 Argon (Efficient Frontier)" },
   { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash (Agentic & Free Tier)" },
   { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite (Ultra-Cepat & Free Tier)" },
+  { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash (Google AI Studio Resmi — Cepat & Akurat)" },
+  { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro (Google AI Studio Resmi — Penalaran Mendalam)" },
 ];
 
 export const GEMINI_CUSTOM_MODEL_VALUE = "custom";

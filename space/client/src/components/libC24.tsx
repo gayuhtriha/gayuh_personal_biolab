@@ -172,7 +172,7 @@ export function useChatPanel({ variant = "panel", contextPill, onCatatLab, suppo
         const variant = variants[i];
         if (!variant) continue;
         const res = await fetch(variant.url, { method: "POST", headers: variant.headers, body: JSON.stringify(variant.body) });
-        if (res.status === 400 && i < variants.length - 1) continue;
+        if ((res.status === 400 || res.status === 404) && i < variants.length - 1) continue;
         if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
         const reader = res.body.getReader();
         const decoder = new TextDecoder();

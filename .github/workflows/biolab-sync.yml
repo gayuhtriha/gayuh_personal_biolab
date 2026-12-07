@@ -20,6 +20,10 @@ on:
         description: 'Jumlah hari resync ulang (kosongkan atau 0 untuk normal)'
         required: false
         default: '0'
+      extra_cmd:
+        description: 'Mode khusus opsional (accept-drop / completeness:...)'
+        required: false
+        default: ''
 
 concurrency:
   group: biolab-garmin-sync
@@ -64,4 +68,5 @@ jobs:
         run: |
           TRIG="${{ github.event.inputs.trigger || 'otomatis' }}"
           DAYS="${{ github.event.inputs.days || '0' }}"
-          python pipeline/cloud_r2_runner.py --trigger "$TRIG" --days "$DAYS"
+          EXTRA="${{ github.event.inputs.extra_cmd || '' }}"
+          python pipeline/cloud_r2_runner.py --trigger "$TRIG" --days "$DAYS" --extra-cmd "$EXTRA"

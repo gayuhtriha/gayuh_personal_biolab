@@ -1,7 +1,7 @@
 import { drizzle } from "drizzle-orm/sql-js";
 import initSqlJs from "sql.js";
 import { Actions } from "../../space/server/src/actions";
-import { readDiagnostics, writeDiagnostics } from "../../space/server/src/lib/libS21";
+import { finishRunRecord, readDiagnostics, writeDiagnostics } from "../../space/server/src/lib/libS21";
 import * as schema from "../../space/server/src/schema";
 import type { Ctx } from "../sdk-shim/index";
 import { createEdgePrivilegedExecutor } from "./edge-privileged";
@@ -23,6 +23,8 @@ export interface BiolabEnv {
 
 const APP_DB_KEY = "biolab/state/app.db";
 const BLOB_PREFIX = "biolab/blobs/";
+const QUEUE_RESOLUTIONS_KEY = "biolab/state/queue_resolutions.json";
+const MUTATING_SQL_RE = /^\s*(INSERT|UPDATE|DELETE|REPLACE|CREATE|ALTER|DROP)\b/i;
 
 let sqlJsSingleton: Promise<any> | null = null;
 let cachedAppDbBytes: Uint8Array | null = null;
@@ -89,13 +91,7 @@ async function loadAppDbInstance(SQL: any, r2: R2Bucket): Promise<any> {
 function attachDrizzleBatch(db: any, sqlite: any, markMutated: () => void) {
   const origRun = sqlite.run.bind(sqlite);
   sqlite.run = (sql: string, params?: any) => {
-    const upper = String(sql || "").trimStart().slice(0, 12).toUpperCase();
-    if (
-      upper.startsWith("INSERT") ||
-      upper.startsWith("UPDATE") ||
-      upper.startsWith("DELETE") ||
-      upper.startsWith("REPLACE")
-    ) {
+    if (MUTATING_SQL_RE.test(String(sql || ""))) {
       markMutated();
     }
     return origRun(sql, params);
@@ -103,16 +99,29 @@ function attachDrizzleBatch(db: any, sqlite: any, markMutated: () => void) {
 
   const origExec = sqlite.exec.bind(sqlite);
   sqlite.exec = (sql: string, params?: any) => {
-    const upper = String(sql || "").trimStart().slice(0, 12).toUpperCase();
-    if (
-      upper.startsWith("INSERT") ||
-      upper.startsWith("UPDATE") ||
-      upper.startsWith("DELETE") ||
-      upper.startsWith("REPLACE")
-    ) {
+    if (MUTATING_SQL_RE.test(String(sql || ""))) {
       markMutated();
     }
     return origExec(sql, params);
+  };
+
+  // drizzle-orm/sql-js executes INSERT/UPDATE/DELETE via sqlite.prepare(sql) -> stmt.run(params)
+  const origPrepare = sqlite.prepare.bind(sqlite);
+  sqlite.prepare = (sql: string, params?: any) => {
+    const stmt = origPrepare(sql, params);
+    if (MUTATING_SQL_RE.test(String(sql || ""))) {
+      const origStmtRun = stmt.run.bind(stmt);
+      stmt.run = (p?: any) => {
+        markMutated();
+        return origStmtRun(p);
+      };
+      const origStmtStep = stmt.step.bind(stmt);
+      stmt.step = () => {
+        markMutated();
+        return origStmtStep();
+      };
+    }
+    return stmt;
   };
 
   db.batch = async (queries: any[]) => {
@@ -197,25 +206,27 @@ async function completeInference(
   }
 
   if (env.GEMINI_API_KEY) {
-    try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${env.GEMINI_API_KEY}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemText }] },
-            contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.2, maxOutputTokens: 2048 },
-          }),
-        },
-      );
-      if (res.ok) {
-        const j = (await res.json()) as any;
-        const txt = j?.candidates?.[0]?.content?.parts?.map((p: any) => p.text || "").join("") || "";
-        if (txt.trim()) return { text: txt.trim(), councilBadge: null };
-      }
-    } catch {}
+    for (const gemModel of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${gemModel}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemText }] },
+              contents: [{ role: "user", parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.2, maxOutputTokens: 2048 },
+            }),
+          },
+        );
+        if (res.ok) {
+          const j = (await res.json()) as any;
+          const txt = j?.candidates?.[0]?.content?.parts?.map((p: any) => p.text || "").join("") || "";
+          if (txt.trim()) return { text: txt.trim(), councilBadge: `nexus:${gemModel}` };
+        }
+      } catch {}
+    }
   }
 
   if (env.AI) {
@@ -291,7 +302,7 @@ function parseLayer3CliParamsToQueryArgs(cliParams: string): Record<string, any>
 async function triggerGithubSyncWorkflow(
   env: BiolabEnv,
   instruction: string,
-  opts?: { expectsAction?: string; dedupeKey?: string },
+  opts?: { expectsAction?: string; dedupeKey?: string; extraCmd?: string },
 ): Promise<{ ok: boolean; taskId: string | null }> {
   const ghToken = (env.GITHUB_DISPATCH_TOKEN || "").trim();
   const repo = (env.GITHUB_REPO || "gayuhtriha/gayuh_personal_biolab").trim();
@@ -299,10 +310,16 @@ async function triggerGithubSyncWorkflow(
     return { ok: false, taskId: null };
   }
 
-  const daysMatch = /--days\s+(\d+)/.exec(instruction);
+  const daysMatch = /sync\.py[^\n]*?--days\s+(\d+)/.exec(instruction);
   const trigMatch = /sync\.py[^\n]*?--trigger\s+(manual|otomatis-susulan|otomatis|dibuka)\b/.exec(instruction);
   const days = daysMatch?.[1] || "0";
   const trigger = trigMatch?.[1] || "manual";
+  const extraCmd = (opts?.extraCmd || "").trim();
+
+  const inputs: Record<string, string> = { trigger, days };
+  if (extraCmd) {
+    inputs.extra_cmd = extraCmd;
+  }
 
   const res = await fetch(
     `https://api.github.com/repos/${repo}/actions/workflows/biolab-sync.yml/dispatches`,
@@ -316,7 +333,7 @@ async function triggerGithubSyncWorkflow(
       },
       body: JSON.stringify({
         ref: "main",
-        inputs: { trigger, days },
+        inputs,
       }),
     },
   );
@@ -325,6 +342,10 @@ async function triggerGithubSyncWorkflow(
     return { ok: true, taskId: `gh-actions-${opts?.dedupeKey || Date.now()}` };
   }
   return { ok: false, taskId: null };
+}
+
+function nowJakartaIsoEdge(): string {
+  return new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().replace("Z", "+07:00");
 }
 
 function buildCtxForSqlite(
@@ -339,7 +360,7 @@ function buildCtxForSqlite(
   const drizzleDb = attachDrizzleBatch(drizzle(sqlite, { schema }), sqlite, onMutate);
   const execPriv = createEdgePrivilegedExecutor(env.VAULT_R2, async (bytes: Uint8Array) => new SQL.Database(bytes));
 
-  return {
+  const ctxObj: Ctx = {
     db() {
       return drizzleDb;
     },
@@ -374,6 +395,9 @@ function buildCtxForSqlite(
     },
     agent: {
       async spawnTask(instruction: string, opts?: any) {
+        const dedupeKey = String(opts?.dedupeKey || "");
+
+        // 1. Layer 3 History Query -> execute directly in-Edge against VAULT_R2 history.db
         if (opts?.expectsAction === "saveHistoryResult") {
           const reqMatch = /requestId persis "([^"]+)"/.exec(instruction);
           const cliMatch = /query_history\.py\s+([^\n—]+?)(?:\s+—|\n|$)/.exec(instruction);
@@ -404,10 +428,126 @@ function buildCtxForSqlite(
             }
           }
         }
+
+        // 2. Key Expiry Sync (setKeyExpiryDate) -> apply directly to config.json in VAULT_R2
+        if (dedupeKey.startsWith("garmin-key-expiry-")) {
+          const runMatch = /runId persis "([^"]+)"/.exec(instruction);
+          const dateMatch = /keyExpiryDate menjadi "(\d{4}-\d{2}-\d{2})"/.exec(instruction);
+          const runId = runMatch?.[1] || dedupeKey.replace(/^garmin-key-expiry-/, "");
+          if (dateMatch?.[1]) {
+            try {
+              const cfgObj = await env.VAULT_R2.get("biolab/state/config.json");
+              if (cfgObj) {
+                const cfg = JSON.parse(await cfgObj.text()) as Record<string, any>;
+                cfg.keyExpiryDate = dateMatch[1];
+                cfg.meta = {
+                  ...(cfg.meta || {}),
+                  updatedAt: nowJakartaIsoEdge(),
+                  source: "pengaturan",
+                  reason: `Selaraskan keyExpiryDate ${dateMatch[1]}`,
+                };
+                await env.VAULT_R2.put("biolab/state/config.json", `${JSON.stringify(cfg, null, 2)}\n`, {
+                  httpMetadata: { contentType: "application/json" },
+                });
+              }
+              await finishRunRecord(
+                ctxObj,
+                runId,
+                "selesai",
+                `Tanggal kedaluwarsa key (${dateMatch[1]}) diselaraskan langsung ke VAULT_R2.`,
+              );
+              onMutate();
+              return { ok: true, taskId: `edge-key-expiry-${runId}` };
+            } catch (err) {
+              await finishRunRecord(
+                ctxObj,
+                runId,
+                "gagal",
+                `Gagal menyelaraskan tanggal kedaluwarsa key: ${err instanceof Error ? err.message : String(err)}`,
+              );
+              onMutate();
+              return { ok: false, taskId: null };
+            }
+          }
+        }
+
+        // 3. Rerun Pipeline Tests (rerunPipelineTests) -> reload latest tests_payload.json/snapshot.json in-Edge
+        if (dedupeKey.startsWith("garmin-pipeline-tests-rerun-")) {
+          const runMatch = /runId persis "([^"]+)"/.exec(instruction);
+          const runId = runMatch?.[1] || dedupeKey.replace(/^garmin-pipeline-tests-rerun-/, "");
+          try {
+            const saveTestsDef = (Actions as Record<string, any>).savePipelineTestsByRef;
+            await saveTestsDef.handler(ctxObj, { runId });
+            onMutate();
+            return { ok: true, taskId: `edge-tests-reload-${runId}` };
+          } catch (err) {
+            await finishRunRecord(
+              ctxObj,
+              runId,
+              "gagal",
+              `Gagal memuat ulang hasil tes pipeline: ${err instanceof Error ? err.message : String(err)}`,
+            );
+            onMutate();
+            return { ok: false, taskId: null };
+          }
+        }
+
+        // 4. Load Already-Published Snapshot Without Running sync.py (muatHasilSinkron / loadSyncId)
+        if (instruction.includes("DILARANG KERAS: menjalankan sync.py")) {
+          const syncMatch = /syncId berkas itu (\d+)/.exec(instruction);
+          const runMatch = /runId persis "([^"]+)"/.exec(instruction);
+          const syncId = Number(syncMatch?.[1] || 0);
+          const runId = runMatch?.[1] || "";
+          if (syncId > 0 && runId) {
+            try {
+              const saveDef = (Actions as Record<string, any>).saveSnapshotByRef;
+              const saveRes = await saveDef.handler(ctxObj, { syncId, runId });
+              if (saveRes?.ok) {
+                await finishRunRecord(
+                  ctxObj,
+                  runId,
+                  "selesai",
+                  `Hasil sinkron #${syncId} yang sudah terbit berhasil dimuat langsung dari Cloudflare R2.`,
+                );
+              }
+              onMutate();
+              return { ok: true, taskId: `edge-load-sync-${syncId}` };
+            } catch (err) {
+              await finishRunRecord(
+                ctxObj,
+                runId,
+                "gagal",
+                `Gagal memuat snapshot #${syncId}: ${err instanceof Error ? err.message : String(err)}`,
+              );
+              onMutate();
+              return { ok: false, taskId: null };
+            }
+          }
+        }
+
+        // 5. G01 Accept Record Drop -> dispatch GitHub Actions with extra_cmd="accept-drop"
+        if (dedupeKey.startsWith("garmin-accept-drop-") || instruction.includes("sync.py --accept-drop")) {
+          return triggerGithubSyncWorkflow(env, instruction, { ...opts, extraCmd: "accept-drop" });
+        }
+
+        // 6. Completeness Confirm / Undo / Calibration -> dispatch GitHub Actions with completeness command
+        if (dedupeKey.startsWith("garmin-kelengkapan-")) {
+          const compMatch = /completeness\.py\s+([^\n—]+?)(?:\s+—|\n|$)/.exec(instruction);
+          if (compMatch?.[1]) {
+            return triggerGithubSyncWorkflow(env, instruction, {
+              ...opts,
+              extraCmd: `completeness:${compMatch[1].trim()}`,
+            });
+          }
+        }
+
+        // 7. Standard Garmin Sync / Resync (refreshFromGarmin, resyncRecentDays)
         return triggerGithubSyncWorkflow(env, instruction, opts);
       },
     },
   };
+
+  return ctxObj;
 }
 
 export async function runActionWithContext(
@@ -551,6 +691,20 @@ function toSafeIso(val: unknown, fallbackIso: string): string {
   return fallbackIso;
 }
 
+interface QueueResolutionItem {
+  id: string;
+  status: "diterapkan" | "ditolak";
+  message?: string | null;
+}
+
+interface QueueResolutionsPayload {
+  settings?: QueueResolutionItem | null;
+  lifeEvents?: QueueResolutionItem[];
+  healthRecords?: QueueResolutionItem[];
+  extraMode?: string | null;
+  extraMessage?: string | null;
+}
+
 export async function handlePromoteLatestHttp(
   request: Request,
   env: BiolabEnv,
@@ -564,6 +718,11 @@ export async function handlePromoteLatestHttp(
   const body = (await request.json().catch(() => ({}))) as { sync_id?: number };
   const stObj = await env.VAULT_R2.get("biolab/state/sync_status.json");
   const stRaw = stObj ? ((await stObj.json().catch(() => ({}))) as Record<string, any>) : {};
+
+  const qResObj = await env.VAULT_R2.get(QUEUE_RESOLUTIONS_KEY);
+  const qRes = qResObj
+    ? ((await qResObj.json().catch(() => null)) as QueueResolutionsPayload | null)
+    : null;
 
   const syncId = Number(body.sync_id || stRaw.syncId || 0);
   if (!syncId) {
@@ -588,7 +747,63 @@ export async function handlePromoteLatestHttp(
   );
 
   try {
+    // 1. Reconcile any pre-sync queued Settings / Jurnal / Medical requests executed by cloud_r2_runner.py
+    if (qRes) {
+      if (qRes.settings?.id) {
+        const markSetDef = (Actions as Record<string, any>).markSettingsRequest;
+        await markSetDef.handler(ctx, {
+          requestId: qRes.settings.id,
+          status: qRes.settings.status,
+          ...(qRes.settings.message ? { message: qRes.settings.message } : {}),
+        });
+      }
+      for (const item of qRes.lifeEvents || []) {
+        if (item?.id) {
+          const resLifeDef = (Actions as Record<string, any>).resolveLifeEventRequest;
+          await resLifeDef.handler(ctx, {
+            requestId: item.id,
+            status: item.status,
+            ...(item.message ? { message: item.message } : {}),
+          });
+        }
+      }
+      for (const item of qRes.healthRecords || []) {
+        if (item?.id) {
+          const resMedDef = (Actions as Record<string, any>).resolveHealthRecordRequest;
+          await resMedDef.handler(ctx, {
+            requestId: item.id,
+            status: item.status,
+            ...(item.message ? { message: item.message } : {}),
+          });
+        }
+      }
+      try {
+        await env.VAULT_R2.delete(QUEUE_RESOLUTIONS_KEY);
+      } catch {}
+    }
+
     const diagBefore = await readDiagnostics(ctx);
+
+    // Close special maintenance runs (accept-drop / completeness) if triggered via extra_cmd
+    if (qRes?.extraMode === "accept-drop") {
+      const acceptRun = diagBefore.runs.find((r) => r.kind === "accept" && r.status === "berjalan");
+      if (acceptRun) {
+        const finDef = (Actions as Record<string, any>).finishRun;
+        await finDef.handler(ctx, {
+          runId: acceptRun.id,
+          status: "selesai",
+          message: qRes.extraMessage || "Baseline G01 berhasil diperbarui lewat sync.py --accept-drop.",
+          gateAccepted: true,
+        });
+      }
+    } else if (qRes?.extraMode?.startsWith("completeness:")) {
+      const kompRun = diagBefore.runs.find((r) => r.kind === "kelengkapan" && r.status === "berjalan");
+      if (kompRun) {
+        const saveTestsDef = (Actions as Record<string, any>).savePipelineTestsByRef;
+        await saveTestsDef.handler(ctx, { runId: kompRun.id });
+      }
+    }
+
     const activeRun =
       diagBefore.runs.find(
         (r) => (r.kind === "refresh" || r.kind === "resync") && r.status === "berjalan",
@@ -622,7 +837,6 @@ export async function handlePromoteLatestHttp(
       await blockedDef.handler(ctx, {});
     }
 
-    // Read updated diagnostics + counts from SQLite after saveSnapshotByRef
     const diagAfterSave = await readDiagnostics(ctx);
     const dayCountRow = sqlite.exec("SELECT COUNT(*) FROM daily_health")?.[0]?.values?.[0]?.[0];
     const actCountRow = sqlite.exec("SELECT COUNT(*) FROM activities")?.[0]?.values?.[0]?.[0];
@@ -635,7 +849,12 @@ export async function handlePromoteLatestHttp(
       (typeof stRaw.asOf === "string" && stRaw.asOf.slice(0, 10)) ||
       finishedIso.slice(0, 10);
 
-    const pemicuLabel = trigger === "otomatis" ? "otomatis — terjadwal" : "manual — tombol Perbarui";
+    const pemicuLabel =
+      trigger === "otomatis"
+        ? "otomatis — terjadwal"
+        : activeRun?.kind === "resync"
+        ? `manual — sinkron ulang ${activeRun.days ?? 3} hari`
+        : "manual — tombol Perbarui";
     const runMsg = isSuccess
       ? `Snapshot ${genDate} tersimpan (${daysCount} hari, ${actsCount} aktivitas) · Sinkron #${syncId} (${pemicuLabel}).`
       : `Sinkron #${syncId} tertahan di gerbang: ${String(stRaw.error || "periksa rincian di tab Diagnostik")}`;
@@ -686,7 +905,7 @@ export async function handlePromoteLatestHttp(
         syncId,
         trigger,
         at: finishedIso,
-        acceptedDrop: false,
+        acceptedDrop: qRes?.extraMode === "accept-drop" ? true : false,
         blocked: gateNorm === "blokir" ? (stRaw.blocked ?? null) : null,
         ranAt: finishedIso,
       },
