@@ -149,7 +149,7 @@ export function SyncStatusRow({ freshness, latestRun, meta, gate, vm }: { freshn
             </div>
             <div className="flex gap-2">
               <dt className="w-32 shrink-0 font-semibold text-[var(--dim)]">Jenis aksi</dt>
-              <dd className="text-[var(--text)]">sync.py (pipeline garmin_base_graph)</dd>
+              <dd className="text-[var(--text)]">sync.py (GitHub Actions · Cloudflare R2 · Tri-Core Nexus)</dd>
             </div>
             <div className="flex gap-2">
               <dt className="w-32 shrink-0 font-semibold text-[var(--dim)]">Waktu mulai</dt>

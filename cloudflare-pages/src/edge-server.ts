@@ -1,6 +1,7 @@
 import { drizzle } from "drizzle-orm/sql-js";
 import initSqlJs from "sql.js";
 import { Actions } from "../../space/server/src/actions";
+import { readDiagnostics, writeDiagnostics } from "../../space/server/src/lib/libS21";
 import * as schema from "../../space/server/src/schema";
 import type { Ctx } from "../sdk-shim/index";
 import { createEdgePrivilegedExecutor } from "./edge-privileged";
@@ -151,7 +152,6 @@ async function completeInference(
   const nexusBase = (env.NEXUS_BASE_URL || "https://tricore-nexus.pages.dev").trim().replace(/\/+$/, "");
   const syncToken = (env.BIOLAB_SYNC_TOKEN || "").trim();
 
-  // 1. Primary Sovereign Engine: Tri-Core Nexus 3-Core AI Council + Unified Vault Memory
   if (syncToken && nexusBase) {
     try {
       const rawQuestion = extractRawQuestionFromPrompt(prompt);
@@ -192,11 +192,10 @@ async function completeInference(
         clearTimeout(timer);
       }
     } catch {
-      // Fallback to direct Gemini / Cloudflare Workers AI if Nexus endpoint is transiently unreachable
+      // Fallback if Nexus endpoint is transiently unreachable
     }
   }
 
-  // 2. Fallback: Direct Gemini API Key
   if (env.GEMINI_API_KEY) {
     try {
       const res = await fetch(
@@ -219,7 +218,6 @@ async function completeInference(
     } catch {}
   }
 
-  // 3. Last-resort Edge Fallback: Cloudflare Workers AI Llama-3.3-70B
   if (env.AI) {
     const aiOut = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
       messages: [
@@ -329,6 +327,89 @@ async function triggerGithubSyncWorkflow(
   return { ok: false, taskId: null };
 }
 
+function buildCtxForSqlite(
+  env: BiolabEnv,
+  sqlite: any,
+  originUrl: string,
+  SQL: any,
+  onMutate: () => void,
+  onCouncilBadge: (b: string | null) => void,
+  isUnhingedArg = false,
+): Ctx {
+  const drizzleDb = attachDrizzleBatch(drizzle(sqlite, { schema }), sqlite, onMutate);
+  const execPriv = createEdgePrivilegedExecutor(env.VAULT_R2, async (bytes: Uint8Array) => new SQL.Database(bytes));
+
+  return {
+    db() {
+      return drizzleDb;
+    },
+    invalidateQueries() {
+      onMutate();
+    },
+    executePrivileged(contract, args) {
+      return execPriv(contract, args);
+    },
+    blobs: {
+      async head(key: string) {
+        const h = await env.VAULT_R2.head(`${BLOB_PREFIX}${key}`);
+        return h ? { sizeBytes: h.size } : null;
+      },
+      async put(key: string, bytes: Uint8Array, opts?: { contentType?: string }) {
+        await env.VAULT_R2.put(`${BLOB_PREFIX}${key}`, bytes, {
+          httpMetadata: { contentType: opts?.contentType || "application/octet-stream" },
+        });
+      },
+      async getUrl(key: string) {
+        const exp = Math.floor(Date.now() / 1000) + 3600;
+        const sig = await signBlobUrl(env.BIOLAB_SYNC_TOKEN, key, exp);
+        return `${originUrl}/api/blob?key=${encodeURIComponent(key)}&exp=${exp}&sig=${sig}`;
+      },
+    },
+    inference: {
+      async complete(prompt: string, opts?: any) {
+        const out = await completeInference(env, prompt, { ...opts, unhinged: isUnhingedArg });
+        onCouncilBadge(out.councilBadge);
+        return out.text as any;
+      },
+    },
+    agent: {
+      async spawnTask(instruction: string, opts?: any) {
+        if (opts?.expectsAction === "saveHistoryResult") {
+          const reqMatch = /requestId persis "([^"]+)"/.exec(instruction);
+          const cliMatch = /query_history\.py\s+([^\n—]+?)(?:\s+—|\n|$)/.exec(instruction);
+          if (reqMatch?.[1] && cliMatch?.[1]) {
+            try {
+              const qArgs = parseLayer3CliParamsToQueryArgs(cliMatch[1]);
+              const qRes = (await execPriv("execPipelineTool", qArgs)) as {
+                ok?: boolean;
+                stdoutJson?: string | null;
+              };
+              const resultJson =
+                qRes?.ok && qRes.stdoutJson
+                  ? qRes.stdoutJson
+                  : JSON.stringify({ found: false, note: "Query historis kosong." });
+              sqlite.run(
+                "UPDATE history_queries SET status = 'done', result_json = ?, updated_at = ? WHERE id = ?",
+                [resultJson, Date.now(), reqMatch[1]],
+              );
+              onMutate();
+              return { ok: true, taskId: `edge-layer3-${reqMatch[1]}` };
+            } catch {
+              sqlite.run(
+                "UPDATE history_queries SET status = 'done', result_json = ?, updated_at = ? WHERE id = ?",
+                [JSON.stringify({ found: false, note: "Query historis gagal dijalankan." }), Date.now(), reqMatch[1]],
+              );
+              onMutate();
+              return { ok: true, taskId: `edge-layer3-err-${reqMatch[1]}` };
+            }
+          }
+        }
+        return triggerGithubSyncWorkflow(env, instruction, opts);
+      },
+    },
+  };
+}
+
 export async function runActionWithContext(
   env: BiolabEnv,
   wasmModule: WebAssembly.Module,
@@ -356,82 +437,19 @@ export async function runActionWithContext(
   let lastCouncilBadge: string | null = null;
   const isUnhingedArg = Boolean((parsed.data as any)?.unhinged);
 
-  const drizzleDb = attachDrizzleBatch(drizzle(sqlite, { schema }), sqlite, () => {
-    dbMutated = true;
-  });
-
-  const execPriv = createEdgePrivilegedExecutor(env.VAULT_R2, async (bytes: Uint8Array) => new SQL.Database(bytes));
-
-  const ctx: Ctx = {
-    db() {
-      return drizzleDb;
-    },
-    invalidateQueries() {
+  const ctx = buildCtxForSqlite(
+    env,
+    sqlite,
+    originUrl,
+    SQL,
+    () => {
       dbMutated = true;
     },
-    executePrivileged(contract, args) {
-      return execPriv(contract, args);
+    (b) => {
+      lastCouncilBadge = b;
     },
-    blobs: {
-      async head(key: string) {
-        const h = await env.VAULT_R2.head(`${BLOB_PREFIX}${key}`);
-        return h ? { sizeBytes: h.size } : null;
-      },
-      async put(key: string, bytes: Uint8Array, opts?: { contentType?: string }) {
-        await env.VAULT_R2.put(`${BLOB_PREFIX}${key}`, bytes, {
-          httpMetadata: { contentType: opts?.contentType || "application/octet-stream" },
-        });
-      },
-      async getUrl(key: string) {
-        const exp = Math.floor(Date.now() / 1000) + 3600;
-        const sig = await signBlobUrl(env.BIOLAB_SYNC_TOKEN, key, exp);
-        return `${originUrl}/api/blob?key=${encodeURIComponent(key)}&exp=${exp}&sig=${sig}`;
-      },
-    },
-    inference: {
-      async complete(prompt: string, opts?: any) {
-        const out = await completeInference(env, prompt, { ...opts, unhinged: isUnhingedArg });
-        lastCouncilBadge = out.councilBadge;
-        return out.text as any;
-      },
-    },
-    agent: {
-      async spawnTask(instruction: string, opts?: any) {
-        // Instant In-Edge Layer 3 SQLite History Query (replaces Muse background agent)
-        if (opts?.expectsAction === "saveHistoryResult") {
-          const reqMatch = /requestId persis "([^"]+)"/.exec(instruction);
-          const cliMatch = /query_history\.py\s+([^\n—]+?)(?:\s+—|\n|$)/.exec(instruction);
-          if (reqMatch?.[1] && cliMatch?.[1]) {
-            try {
-              const qArgs = parseLayer3CliParamsToQueryArgs(cliMatch[1]);
-              const qRes = (await execPriv("execPipelineTool", qArgs)) as {
-                ok?: boolean;
-                stdoutJson?: string | null;
-              };
-              const resultJson =
-                qRes?.ok && qRes.stdoutJson
-                  ? qRes.stdoutJson
-                  : JSON.stringify({ found: false, note: "Query historis kosong." });
-              sqlite.run(
-                "UPDATE history_queries SET status = 'done', result_json = ?, updated_at = ? WHERE id = ?",
-                [resultJson, Date.now(), reqMatch[1]],
-              );
-              dbMutated = true;
-              return { ok: true, taskId: `edge-layer3-${reqMatch[1]}` };
-            } catch {
-              sqlite.run(
-                "UPDATE history_queries SET status = 'done', result_json = ?, updated_at = ? WHERE id = ?",
-                [JSON.stringify({ found: false, note: "Query historis gagal dijalankan." }), Date.now(), reqMatch[1]],
-              );
-              dbMutated = true;
-              return { ok: true, taskId: `edge-layer3-err-${reqMatch[1]}` };
-            }
-          }
-        }
-        return triggerGithubSyncWorkflow(env, instruction, opts);
-      },
-    },
-  };
+    isUnhingedArg,
+  );
 
   try {
     const out = (await actionDef.handler(ctx, parsed.data)) as any;
@@ -525,6 +543,14 @@ export async function handleBlobHttp(request: Request, env: BiolabEnv): Promise<
   });
 }
 
+function toSafeIso(val: unknown, fallbackIso: string): string {
+  if (typeof val === "string" && val.trim()) {
+    const ms = Date.parse(val);
+    if (Number.isFinite(ms)) return new Date(ms).toISOString();
+  }
+  return fallbackIso;
+}
+
 export async function handlePromoteLatestHttp(
   request: Request,
   env: BiolabEnv,
@@ -536,19 +562,155 @@ export async function handlePromoteLatestHttp(
   }
 
   const body = (await request.json().catch(() => ({}))) as { sync_id?: number };
-  let syncId = Number(body.sync_id || 0);
-  if (!syncId) {
-    const stObj = await env.VAULT_R2.get("biolab/state/sync_status.json");
-    if (stObj) {
-      const st = JSON.parse(await stObj.text()) as { syncId?: number };
-      syncId = Number(st.syncId || 0);
-    }
-  }
+  const stObj = await env.VAULT_R2.get("biolab/state/sync_status.json");
+  const stRaw = stObj ? ((await stObj.json().catch(() => ({}))) as Record<string, any>) : {};
+
+  const syncId = Number(body.sync_id || stRaw.syncId || 0);
   if (!syncId) {
     return Response.json({ ok: false, error: "sync_id tidak ditemukan" }, { status: 400 });
   }
 
   const originUrl = new URL(request.url).origin;
-  const res = await runActionWithContext(env, wasmModule, originUrl, "saveSnapshotByRef", { syncId });
-  return Response.json(res.body, { status: res.status });
+  const SQL = await getSqlJs(wasmModule);
+  const sqlite = await loadAppDbInstance(SQL, env.VAULT_R2);
+  let dbMutated = false;
+
+  const ctx = buildCtxForSqlite(
+    env,
+    sqlite,
+    originUrl,
+    SQL,
+    () => {
+      dbMutated = true;
+    },
+    () => {},
+    false,
+  );
+
+  try {
+    const diagBefore = await readDiagnostics(ctx);
+    const activeRun =
+      diagBefore.runs.find(
+        (r) => (r.kind === "refresh" || r.kind === "resync") && r.status === "berjalan",
+      ) ?? null;
+
+    const nowIso = new Date().toISOString();
+    const startedIso = toSafeIso(stRaw.startedAt, activeRun?.startedAt || nowIso);
+    const finishedIso = toSafeIso(stRaw.finishedAt, nowIso);
+    const trigRaw = String(stRaw.trigger || activeRun?.trigger || "otomatis");
+    const trigger =
+      trigRaw === "otomatis" || trigRaw === "dibuka" || trigRaw === "otomatis-susulan"
+        ? trigRaw
+        : "manual";
+    const gateNorm =
+      stRaw.gate === "blokir"
+        ? "blokir"
+        : stRaw.gate === "lulus_dengan_peringatan" || stRaw.gate === "peringatan"
+        ? "lulus_dengan_peringatan"
+        : "lulus";
+    const isSuccess = stRaw.status !== "gagal" && gateNorm !== "blokir";
+
+    let saveOut: any = null;
+    if (isSuccess) {
+      const saveDef = (Actions as Record<string, any>).saveSnapshotByRef;
+      saveOut = await saveDef.handler(ctx, {
+        syncId,
+        ...(activeRun ? { runId: activeRun.id } : {}),
+      });
+    } else {
+      const blockedDef = (Actions as Record<string, any>).saveBlockedRunTests;
+      await blockedDef.handler(ctx, {});
+    }
+
+    // Read updated diagnostics + counts from SQLite after saveSnapshotByRef
+    const diagAfterSave = await readDiagnostics(ctx);
+    const dayCountRow = sqlite.exec("SELECT COUNT(*) FROM daily_health")?.[0]?.values?.[0]?.[0];
+    const actCountRow = sqlite.exec("SELECT COUNT(*) FROM activities")?.[0]?.values?.[0]?.[0];
+    const metaGenRow = sqlite.exec("SELECT generated_for_date FROM snapshot_meta LIMIT 1")?.[0]?.values?.[0]?.[0];
+
+    const daysCount = Number(saveOut?.days ?? dayCountRow ?? 14);
+    const actsCount = Number(saveOut?.activities ?? actCountRow ?? 0);
+    const genDate =
+      (typeof metaGenRow === "string" && metaGenRow) ||
+      (typeof stRaw.asOf === "string" && stRaw.asOf.slice(0, 10)) ||
+      finishedIso.slice(0, 10);
+
+    const pemicuLabel = trigger === "otomatis" ? "otomatis — terjadwal" : "manual — tombol Perbarui";
+    const runMsg = isSuccess
+      ? `Snapshot ${genDate} tersimpan (${daysCount} hari, ${actsCount} aktivitas) · Sinkron #${syncId} (${pemicuLabel}).`
+      : `Sinkron #${syncId} tertahan di gerbang: ${String(stRaw.error || "periksa rincian di tab Diagnostik")}`;
+
+    let updatedRuns = [...diagAfterSave.runs];
+    if (activeRun) {
+      updatedRuns = updatedRuns.map((r) =>
+        r.id === activeRun.id
+          ? {
+              ...r,
+              status: isSuccess ? ("selesai" as const) : ("gagal" as const),
+              startedAt: startedIso,
+              finishedAt: finishedIso,
+              message: runMsg,
+            }
+          : r,
+      );
+    } else {
+      const syntheticId = `run-sync-${syncId}`;
+      const runLabel =
+        trigger === "otomatis"
+          ? `Sinkron otomatis #${syncId} (sync.py)`
+          : `Perbarui data #${syncId} (sync.py)`;
+      const newEntry = {
+        id: syntheticId,
+        kind: "refresh" as const,
+        label: runLabel,
+        status: isSuccess ? ("selesai" as const) : ("gagal" as const),
+        startedAt: startedIso,
+        finishedAt: finishedIso,
+        message: runMsg,
+        trigger: trigger as any,
+        retryOf: null,
+        retriedBy: null,
+        days: null,
+        followupDate: null,
+      };
+      updatedRuns = [newEntry, ...updatedRuns.filter((r) => r.id !== syntheticId)].slice(0, 30);
+    }
+
+    await writeDiagnostics(ctx, {
+      runs: updatedRuns,
+      lastGate: {
+        status: gateNorm,
+        blokirGagal: Array.isArray(stRaw.blokirGagal) ? stRaw.blokirGagal : [],
+        peringatan: Array.isArray(stRaw.peringatan) ? stRaw.peringatan : [],
+        missingRecords: stRaw.missingRecords ?? null,
+        syncId,
+        trigger,
+        at: finishedIso,
+        acceptedDrop: false,
+        blocked: gateNorm === "blokir" ? (stRaw.blocked ?? null) : null,
+        ranAt: finishedIso,
+      },
+    });
+    dbMutated = true;
+
+    if (dbMutated) {
+      const exported: Uint8Array = sqlite.export();
+      const putObj = await env.VAULT_R2.put(APP_DB_KEY, exported, {
+        httpMetadata: { contentType: "application/x-sqlite3" },
+      });
+      cachedAppDbBytes = exported;
+      cachedAppDbEtag = putObj?.etag ?? null;
+    }
+
+    return Response.json({
+      ok: isSuccess,
+      syncId,
+      days: daysCount,
+      activities: actsCount,
+      generatedForDate: genDate,
+      runMessage: runMsg,
+    });
+  } finally {
+    sqlite.close();
+  }
 }
