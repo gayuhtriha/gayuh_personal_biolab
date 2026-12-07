@@ -300,7 +300,7 @@ async function triggerGithubSyncWorkflow(
   }
 
   const daysMatch = /--days\s+(\d+)/.exec(instruction);
-  const trigMatch = /--trigger\s+([a-zA-Z0-9_-]+)/.exec(instruction);
+  const trigMatch = /sync\.py[^\n]*?--trigger\s+(manual|otomatis-susulan|otomatis|dibuka)\b/.exec(instruction);
   const days = daysMatch?.[1] || "0";
   const trigger = trigMatch?.[1] || "manual";
 
