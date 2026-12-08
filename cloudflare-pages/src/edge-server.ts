@@ -178,11 +178,26 @@ function attachDrizzleBatch(db: any, sqlite: any, markMutated: () => void) {
   return db;
 }
 
+function stripAndroidDynamicFooter(q: string): string {
+  return q.replace(/\s*\[Mode:\s*(?:Teks|Suara)[\s\S]*?\]\s*$/i, "").trim();
+}
+
 function extractRawQuestionFromPrompt(prompt: string): string {
-  const m1 = /PERTANYAAN PENGGUNA(?:\s*\([^)]*\))?:\s*\n([\s\S]+?)(?:\n\nJawab pertanyaan|\n\n===|$)/i.exec(prompt);
-  if (m1?.[1]?.trim()) return m1[1].trim().slice(0, 1000);
-  const lines = prompt.trim().split("\n").filter(Boolean);
-  return (lines[lines.length - 1] || prompt).slice(0, 1000);
+  const m1 = /PERTANYAAN\s+(?:TERBARU\s+)?PENGGUNA(?:\s*\([^)]*\))?:\s*\n([\s\S]+?)(?:\n\nJawab pertanyaan|\n\n===|$)/i.exec(prompt);
+  if (m1?.[1]?.trim()) return stripAndroidDynamicFooter(m1[1].trim()).slice(0, 1000);
+  const cleaned = stripAndroidDynamicFooter(prompt.trim());
+  const lines = cleaned.split("\n").map((l) => l.trim()).filter((l) => l && !/^Jawab pertanyaan/i.test(l));
+  return (lines[lines.length - 1] || cleaned).slice(0, 1000);
+}
+
+function buildCompactExtraContextForNexus(prompt: string, rawQuestion: string, systemText: string): string | null {
+  if (prompt.length <= rawQuestion.length + 30) return null;
+  const maxTotal = 18_000;
+  const bodySlice =
+    prompt.length <= maxTotal
+      ? prompt
+      : `${prompt.slice(0, 11_500)}\n...[DIPADATKAN]...\n${prompt.slice(-5_500)}`;
+  return `[ATURAN KONTEKS BIOLAB]: Gunakan HANYA angka resmi yang tertulis pada bahan konteks; jangan menyebut metrik yang tidak diekspos Garmin (seperti VO2max atau usia kebugaran) jika tidak ada di konteks.\n${systemText.slice(0, 900)}\n\n${bodySlice}`;
 }
 
 async function completeInference(
@@ -212,7 +227,7 @@ async function completeInference(
             surface: "gayuh_health",
             question: rawQuestion,
             raw_question: rawQuestion,
-            extra_context: prompt.length > rawQuestion.length + 20 ? prompt.slice(0, 14_000) : null,
+            extra_context: buildCompactExtraContextForNexus(prompt, rawQuestion, systemText),
             system_instruction: systemText,
             layer_mode: layerMode,
             unhinged: Boolean(opts?.unhinged),
@@ -368,7 +383,7 @@ async function triggerGithubSyncWorkflow(
       headers: {
         Authorization: `Bearer ${ghToken}`,
         Accept: "application/vnd.github+json",
-        "User-Agent": "Gayuh-BioLab-Cloudflare-Pages/1.6.0",
+        "User-Agent": "Gayuh-BioLab-Cloudflare-Pages/1.6.1",
         "X-GitHub-Api-Version": "2022-11-28",
       },
       body: JSON.stringify({
@@ -646,7 +661,7 @@ async function fastReadLongitudinalSeries(r2: R2Bucket, rawArgs: any): Promise<{
     status: 200,
     body: {
       ok: true,
-      version: "1.6.0",
+      version: "1.6.1",
       generatedForDate: snap.generatedForDate ?? null,
       totalDays: sliced.length,
       firstDate: sliced[0]?.date ?? null,
