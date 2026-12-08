@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cloud_r2_runner.py — Orkestrator GitHub Actions untuk Gayuh BioLab + Tri-Core Nexus.
+"""cloud_r2_runner.py — Orkestrator GitHub Actions untuk Gayuh BioLab + Tri-Core Nexus v1.6.0.
 
 Menjalankan siklus sinkronisasi penuh secara stateless dan aman:
 1. Menarik state kanonik (history.db, series.db, app.db [baca-saja antrean], config.json, snapshot.json, PDF, raw_archive) dari VAULT_R2.
@@ -7,15 +7,15 @@ Menjalankan siklus sinkronisasi penuh secara stateless dan aman:
 3. Memuat & mendekripsi sesi OAuth Garmin dari VAULT_R2 ke RAM (/dev/shm) memakai .vault_key.
 4. Menjalankan sync.py utuh (R-DEV-01: 100% rumus Python tetap menjadi kebenaran tunggal).
 5. Menyimpan kembali sesi OAuth yang sudah disegarkan (auto-refresh) secara terenkripsi ke VAULT_R2.
-6. Menulis status_backup_github.json berformat D191-G (agar probe Diagnostik 5/5 PASS), membangkitkan chat_context.json + nexus_manifest.json, mengunggah state ke VAULT_R2 (tanpa menimpa app.db pada mode live), dan mendorong pembaruan ke Tri-Core Nexus (/v1/biolab-sync) + BioLab Pages (/api/promote-latest).
+6. Menulis status_backup_github.json berformat D191-G (agar probe Diagnostik 5/5 PASS), membangkitkan chat_context.json + nexus_manifest.json, mengunggah state ke VAULT_R2 (tanpa menimpa app.db pada mode live), dan mendorong pembaruan ke Tri-Core Nexus (/v1/biolab-sync beserta history_batch longitudinal) + BioLab Pages (/api/promote-latest).
 """
 import argparse
 import hashlib
 import json
 import os
 import shlex
-import shutil
 import sqlite3
+import statistics
 import subprocess
 import sys
 import tarfile
@@ -207,7 +207,6 @@ def process_pending_space_queues(work_dir: Path, app_db_path: Path, env: dict) -
         print("INFO: Tidak dapat membaca antrean app.db:", e)
         return resolutions
 
-    # 1. Pending Settings Request (reset-defaults or queued set)
     sreq = diag.get("settingsRequest")
     if isinstance(sreq, dict) and sreq.get("status") == "menunggu" and sreq.get("id"):
         cur_ver = 1
@@ -262,7 +261,6 @@ def process_pending_space_queues(work_dir: Path, app_db_path: Path, env: dict) -
                     "message": _extract_cli_error(proc),
                 }
 
-    # 2. Pending Jurnal / Logger Requests (oldest first)
     lreqs = [
         r for r in (diag.get("lifeEventRequests") or [])
         if isinstance(r, dict) and r.get("status") == "menunggu" and r.get("id")
@@ -362,7 +360,6 @@ def process_pending_space_queues(work_dir: Path, app_db_path: Path, env: dict) -
                 "message": _extract_cli_error(proc),
             })
 
-    # 3. Pending Medical / Lab Record Requests (oldest first)
     mreqs = [
         r for r in (diag.get("healthRecordRequests") or [])
         if isinstance(r, dict) and r.get("status") == "menunggu" and r.get("id")
@@ -512,7 +509,7 @@ def build_nexus_manifest(work_dir: Path, app_db_path: Path, snap: dict) -> dict:
             pass
 
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.6",
         "source": "gayuh_personal_biolab",
         "sync_id": sync_id,
         "synced_at": datetime.now(JKT).isoformat(),
@@ -533,6 +530,102 @@ def map_hrv_status(raw_status: str) -> str:
     if "POOR" in s or "BURUK" in s:
         return "POOR"
     return "BALANCED"
+
+
+def build_history_batch_from_snapshot(snap: dict) -> list:
+    """SRV-FEAT-03: Build longitudinal history_batch from dailyHistoryCompact + days for Supabase biolab_daily_metrics."""
+    compact = snap.get("dailyHistoryCompact")
+    if not isinstance(compact, str) or not compact.strip():
+        return []
+    days_by_date = {
+        str(d.get("date")): d
+        for d in (snap.get("days") or [])
+        if isinstance(d, dict) and d.get("date")
+    }
+    parsed_rows = []
+    for raw_line in compact.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("TANGGAL|"):
+            continue
+        cols = line.split("|")
+        if len(cols) < 6:
+            continue
+        dt = cols[0].strip()
+        if len(dt) != 10:
+            continue
+
+        def _num(s):
+            s = (s or "").strip()
+            if not s or s == "-":
+                return None
+            try:
+                return float(s)
+            except ValueError:
+                return None
+
+        parsed_rows.append({
+            "date": dt,
+            "hrv": _num(cols[1]),
+            "rhr": _num(cols[2]),
+            "sleep_h": _num(cols[3]),
+            "sleep_score": _num(cols[4]),
+            "stress": _num(cols[5]),
+            "sport": cols[6].strip() if len(cols) > 6 else "-",
+            "event": cols[7].strip() if len(cols) > 7 else "-",
+        })
+
+    hrv_vals = [r["hrv"] for r in parsed_rows if r["hrv"] is not None and r["hrv"] > 0]
+    rhr_vals = [r["rhr"] for r in parsed_rows if r["rhr"] is not None and r["rhr"] > 0]
+    med_hrv = statistics.median(hrv_vals) if hrv_vals else 75.0
+    med_rhr = statistics.median(rhr_vals) if rhr_vals else 53.0
+    pita = snap.get("pitaHrv") or {}
+    band_low = float(pita.get("batasBawah") or (med_hrv * 0.88))
+    band_high = float(pita.get("batasAtas") or (med_hrv * 1.14))
+
+    batch = []
+    for r in parsed_rows[-180:]:
+        hrv_val = r["hrv"]
+        if hrv_val is not None:
+            if hrv_val < band_low * 0.86:
+                hst = "LOW"
+            elif hrv_val < band_low or hrv_val > band_high * 1.12:
+                hst = "UNBALANCED"
+            else:
+                hst = "BALANCED"
+        else:
+            hst = "BALANCED"
+
+        slp_sc = int(round(r["sleep_score"])) if r["sleep_score"] is not None else None
+        rhr_int = int(round(r["rhr"])) if r["rhr"] is not None else None
+        slp_part = (slp_sc * 0.52) if slp_sc is not None else (
+            min(95.0, (r["sleep_h"] / 7.5) * 85.0) * 0.52 if r["sleep_h"] and r["sleep_h"] >= 1.5 else 38.0
+        )
+        hrv_part = 36.0 if hst == "BALANCED" else (25.0 if hst == "UNBALANCED" else 16.0)
+        rhr_delta = (rhr_int - med_rhr) if rhr_int is not None else 0.0
+        stress_pen = ((r["stress"] - 35.0) * 0.35) if (r["stress"] is not None and r["stress"] > 35.0) else 0.0
+        rdy = max(15, min(99, int(round(slp_part + hrv_part + 10.0 - max(-4.0, rhr_delta * 1.6) - stress_pen))))
+
+        dfull = days_by_date.get(r["date"]) or {}
+        flags = []
+        if r["sleep_h"] is not None:
+            flags.append(f"sleep_h:{r['sleep_h']}")
+        if dfull.get("steps") is not None:
+            flags.append(f"steps:{dfull['steps']}")
+        if r["sport"] and r["sport"] != "-":
+            flags.append(f"sport:{r['sport'][:48]}")
+
+        batch.append({
+            "metric_date": r["date"],
+            "device_profile": "Garmin Forerunner 965",
+            "hrv_overnight_ms": hrv_val,
+            "hrv_status": hst,
+            "rhr_bpm": rhr_int,
+            "recovery_sleep_score": slp_sc,
+            "training_load_acwr": 1.0,
+            "readiness_index": rdy,
+            "clinical_flags": flags,
+        })
+    return batch
 
 
 def push_to_nexus_and_biolab_pages(snap: dict, chat_ctx: dict, manifest: dict):
@@ -593,6 +686,7 @@ def push_to_nexus_and_biolab_pages(snap: dict, chat_ctx: dict, manifest: dict):
                 "biolab_dashboard_url": biolab_pages_url,
             },
             "chat_context_capsule": chat_ctx,
+            "history_batch": build_history_batch_from_snapshot(snap),
         }
         req = urllib.request.Request(
             f"{nexus_url}/v1/biolab-sync",
@@ -605,7 +699,7 @@ def push_to_nexus_and_biolab_pages(snap: dict, chat_ctx: dict, manifest: dict):
             method="POST",
         )
         with urllib.request.urlopen(req, timeout=25) as resp:
-            print("Pushed live BioLab state + 100% context to Tri-Core Nexus:", resp.status)
+            print("Pushed live BioLab state + longitudinal history_batch to Tri-Core Nexus:", resp.status)
 
         try:
             req_p = urllib.request.Request(
@@ -769,8 +863,6 @@ def main():
                 r2_upload_file(s3, bucket, fp, f"{R2_PREFIX}/{fname}", ctype_map.get(fp.suffix, "application/octet-stream"))
         r2_upload_file(s3, bucket, manifest_path, "nexus_manifest.json", "application/json")
 
-        # CRITICAL: Never overwrite biolab/state/app.db during normal live syncs!
-        # Cloudflare Edge (/actions + /api/promote-latest) is the sole writer of app.db.
         if args.seed_only and app_db_path.exists():
             r2_upload_file(s3, bucket, app_db_path, f"{R2_PREFIX}/app.db", "application/x-sqlite3")
 
@@ -799,7 +891,10 @@ def main():
         print("Cloud R2 seed/sync completed! sync_id =", manifest["sync_id"], "files =", len(manifest["files"]))
     finally:
         vk_path.unlink(missing_ok=True)
-        shutil.rmtree(sess_dir, ignore_errors=True)
+        if sess_dir.exists():
+            for p in sess_dir.glob("*"):
+                p.unlink(missing_ok=True)
+            sess_dir.rmdir()
 
 
 if __name__ == "__main__":
