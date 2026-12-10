@@ -3,8 +3,9 @@
 
 Scans 90-day chunks backwards from today until two consecutive chunks
 return no daily data (the account's first recorded day is 2026-10-01 as
-of the first backfill), then upserts daily rows, sleep, HRV and all
-activity summaries into history.db inside GARMIN_HOME (see history_store.py).
+of the first backfill), then upserts daily rows, sleep (including WIB
+sleepStartLocal & sleepEndLocal), HRV and all activity summaries into
+history.db inside GARMIN_HOME (see history_store.py).
 Safe to re-run: everything is upserted by date / activity id.
 """
 import argparse
@@ -12,16 +13,25 @@ import json
 import os
 import subprocess
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
 from history_store import (GARMIN_HOME, connect, upsert_daily, upsert_activities,
                            day_row_to_history, history_range)
 
 HELPER = str(Path(__file__).resolve().parent / "garmin_helper.py")  # Base's own helper copy (Step 0.3 closing, D8)
-from datetime import datetime
-from zoneinfo import ZoneInfo
+_JKT_TZ = ZoneInfo("Asia/Jakarta")
+
+
+def _ms_to_local_iso(ms):
+    if not ms:
+        return None
+    try:
+        return datetime.fromtimestamp(float(ms) / 1000.0, tz=_JKT_TZ).isoformat()
+    except Exception:
+        return None
 
 
 def _asof_today():
@@ -33,7 +43,7 @@ def _asof_today():
             return datetime.fromisoformat(raw).date()
         except ValueError:
             pass
-    return datetime.now(ZoneInfo("Asia/Jakarta")).date()
+    return datetime.now(_JKT_TZ).date()
 
 
 TODAY = _asof_today()
@@ -78,12 +88,7 @@ def _fetch_sleep_chunk(start, end):
 def _galat_batas_laju_atau_timeout(e):
     """D180-G Poin 2: deteksi galat yang menandakan pembatasan laju
     (HTTP 429) atau timeout, dari RuntimeError yang dibungkus run()
-    (helper garmin.py melempar teks status sesudah mencoba ulang
-    429/5xx di dalamnya) maupun dari pengecualian timeout langsung
-    (mis. subprocess.TimeoutExpired dari batas 180 dtk di run()).
-    Hanya galat jenis ini yang boleh memicu fallback serial;
-    galat lain (termasuk HTTP 500 dari endpoint wajib) TIDAK
-    memicunya dan tetap melempar seperti sebelumnya."""
+    maupun dari pengecualian timeout langsung."""
     if e is None:
         return False
     nama = type(e).__name__.lower()
@@ -100,14 +105,6 @@ def _galat_batas_laju_atau_timeout(e):
 
 
 def fetch_chunk(start, end):
-    # dailysummaries adalah endpoint WAJIB (D20 butir 3): kegagalan =
-    # run gagal SESAAT (helper sudah mencoba ulang 429/5xx di dalamnya;
-    # sync.py mencoba ulang fase ini 1x). run_soft TIDAK dipakai di
-    # sini lagi — respons kosong yang sah tetap HTTP 200 ber-body kosong.
-    # WP-6 (D175-G): tiga kelompok panggilan ini saling bebas —
-    # dijalankan sejajar agar waktu tunggu jaringan tidak serial;
-    # hasil dan semantik kegagalannya identik dengan urutan lama
-    # (kegagalan endpoint wajib tetap melempar dari kelompoknya).
     from concurrent.futures import ThreadPoolExecutor
 
     def _ambil_daily():
@@ -135,18 +132,11 @@ def fetch_chunk(start, end):
             return f_daily.result(), f_sleeps.result(), f_hrv.result()
 
     def _jalankan_serial():
-        # Urutan seri lama persis: satu per satu, tanpa paralel.
         daily_s = _ambil_daily()
         sleeps_s = _ambil_sleeps()
         hrv_s = _ambil_hrv()
         return daily_s, sleeps_s, hrv_s
 
-    # D180-G Poin 2: fallback serial OTOMATIS satu kali bila jalur
-    # paralel kena HTTP 429 / timeout. Tidak ada loop / pengulangan
-    # agresif: sesudah satu percobaan serial, galat apa pun dari
-    # jalur serial melempar seperti biasa (semantik endpoint wajib
-    # tidak berubah; HTTP 400 tidur tetap sah-kosong lewat
-    # _fetch_sleep_chunk; HRV tetap soft lewat run_soft).
     try:
         daily, sleeps, hrv = _jalankan_paralel()
     except Exception as e:
@@ -197,9 +187,8 @@ def fetch_chunk(start, end):
             "sleepScore": score,
             "sleepAvgSpO2": sl.get("averageSpO2Value"),
             "sleepAvgHeartRate": sl.get("avgHeartRate"),
-            # Step 0.9 (D7 aktivasi): respirasi tidur dari ringkasan
-            # tidur yang sama (averageRespirationValue); absen -> None
-            # -> NULL di daily (aturan kehadiran D20).
+            "sleepStartLocal": _ms_to_local_iso(sl.get("sleepStartTimestampGMT")),
+            "sleepEndLocal": _ms_to_local_iso(sl.get("sleepEndTimestampGMT")),
             "respirasiTidur": sl.get("averageRespirationValue"),
             "hrvLastNightAvg": hv.get("lastNightAvg"),
             "hrvWeeklyAvg": hv.get("weeklyAvg"),
@@ -211,17 +200,7 @@ def fetch_chunk(start, end):
 
 
 def _rentang_target_seri(conn, lo, hi, today):
-    """SI-28(c) (D140-G): rentang tanggal target ingest seri
-    HR/BB. Mengembalikan (daftar rentang (awal, akhir) inklusif
-    yang bersebelahan, sapuan_penuh bool).
-
-    Aturan: tanggal belum FINAL menurut tabel date_finality
-    tersimpan ∪ 14 hari terakhir sampai `today`, diiris ke
-    [lo, hi]. Sapuan penuh (seluruh [lo, hi]) bila penanda meta
-    'sapuan_seri_penuh_terakhir' belum ada atau berusia ≥ 7
-    hari; penanda diperbarui pada sapuan penuh. Tabel finalitas
-    tak terbaca -> jendela 14 hari saja (perilaku aman: tanggal
-    lama dianggap selesai)."""
+    """SI-28(c) (D140-G): rentang tanggal target ingest seri HR/BB."""
     sapuan_penuh = False
     try:
         row = conn.execute(
@@ -283,10 +262,6 @@ def main():
     total = 0
 
     def _guard_missing_daily(start, end, rows):
-        """D23 (Step 0.5c): record harian yang tersimpan tetapi hilang
-        dari respons Garmin dalam SATU sinkron = BLOKIR (jalan keluar
-        F08 tetap berlaku). Hanya tanggal di dalam rentang yang baru
-        diambil yang dinilai."""
         fetched = {r["date"] for r in rows}
         stored = {r[0] for r in conn.execute(
             "SELECT date FROM daily WHERE date BETWEEN ? AND ?",
@@ -309,13 +284,6 @@ def main():
     else:
         end = TODAY
         empty_streak = 0
-        # SI-28(a) (D140-G): berhenti di lantai data — tanggal
-        # daily paling awal yang tersimpan dibaca dari basis data
-        # (BUKAN tanggal tertanam): bongkahan yang seluruhnya
-        # sebelum lantai terbukti selalu kosong (payload HRV
-        # 0 byte) dan hanya membuang panggilan. Basis data kosong
-        # (lantai None) mempertahankan perilaku lama persis
-        # (berhenti sesudah 2 bongkahan kosong berurutan).
         _lr = conn.execute("SELECT MIN(date) FROM daily").fetchone()
         lantai = None
         if _lr and _lr[0]:
@@ -358,18 +326,11 @@ def main():
         "elevation_gain": a.get("elevationGain"),
         "elevation_loss": a.get("elevationLoss"),
     } for a in acts if isinstance(a, dict)]
-    # --- Tombstone aktivitas (D23(b), Step 0.5c) ---
-    # Aktivitas yang absen dari respons daftar pada 2 sinkron sukses
-    # berturut-turut ditandai DIHAPUS_DI_GARMIN: barisnya tetap (dihitung
-    # G01), tetapi keluar dari semua perhitungan. Absen > 2 aktivitas
-    # dalam satu sinkron = BLOKIR. Karena pekerjaan ini terjadi di DB
-    # kandidat sync.py, absen yang tercatat hanya bertahan bila gate
-    # lulus (sinkron sukses) — sesuai bunyi D23.
+
     from history_store import current_seq, ensure_integrity_schema
     ensure_integrity_schema(conn)
     seq = current_seq(conn)
-    asof_iso = os.environ.get("SYNC_ASOF") or datetime.now(
-        ZoneInfo("Asia/Jakarta")).isoformat()
+    asof_iso = os.environ.get("SYNC_ASOF") or datetime.now(_JKT_TZ).isoformat()
     fetched_ids = {a["id"] for a in arows if a.get("id") is not None}
     stored_flags = {r[0]: (r[1] or 0) for r in conn.execute(
         "SELECT id, deleted_in_garmin FROM activities")}
@@ -391,7 +352,7 @@ def main():
             conn.execute("DELETE FROM activity_absence WHERE id = ?", (aid,))
             print(f"tombstone D23: aktivitas {aid} ditandai DIHAPUS_DI_GARMIN")
         elif ab and ab[1] >= seq:
-            pass  # absen tercatat di run yang sama (fase berulang)
+            pass
         elif ab:
             conn.execute(
                 "UPDATE activity_absence SET first_seq = ?, last_seq = ?"
@@ -410,8 +371,7 @@ def main():
     conn.commit()
     print("upserted daily rows (with overlap):", total, "| activities:", len(arows))
     print("history range:", history_range(conn))
-    # Step 0.3: ingest the raw response index, then explicitly mark every
-    # fetched date that returned no daily summary as "tidak ada data".
+
     import raw_store
     n_raw = raw_store.ingest(conn)
     missing = []
@@ -423,22 +383,9 @@ def main():
             d += timedelta(days=1)
     n_mark = raw_store.mark_no_data(
         conn, missing, os.environ.get("SYNC_ASOF")
-        or datetime.now(ZoneInfo("Asia/Jakarta")).isoformat())
+        or datetime.now(_JKT_TZ).isoformat())
     print(f"raw responses ingested: {n_raw} | 'tidak ada data' markers: {n_mark}")
-    # SI-28(c) (D140-G): jendela ingest seri dibatasi ke tanggal
-    # yang masih bisa berubah — tanggal belum FINAL (finalitas
-    # tersimpan) ditambah 14 hari terakhir — diiris ke rentang
-    # yang baru diambil. Mitigasi sesuai rumusan usulan: sapuan
-    # penuh mingguan (meta 'sapuan_seri_penuh_terakhir'; sapuan
-    # pertama sesudah aturan ini berlaku juga penuh). Tanggal
-    # FINAL di luar jendela tidak diambil ulang: serinya sudah
-    # tersimpan dan tanggal FINAL menurut kontrak D21 tidak
-    # berubah lagi.
-    # WP-10: fetched_ranges bisa KOSONG bila lantai data
-    # (SI-28a) berada sesudah TODAY — mis. basis data yang hanya
-    # memuat tanggal masa depan. Dulu baris di bawah mogok
-    # (min() atas himpunan kosong); kini rentang seri kosong
-    # secara sah: tidak ada yang diambil, tidak ada yang ditelan.
+
     if fetched_ranges:
         lo_r = min(s for s, _ in fetched_ranges)
         hi_r = max(e for _, e in fetched_ranges)
@@ -448,12 +395,6 @@ def main():
         rentang_seri, sapuan_penuh = [], False
     if sapuan_penuh:
         print("ingest seri: sapuan penuh mingguan (SI-28c)")
-    # Step 0.9b: ingest seri Body Battery intraday (kartu Ambient
-    # Strain) untuk rentang target seri. Kegagalan bersifat soft
-    # (pola run_soft HRV): seri BB hanya bahan kartu
-    # informasional — endpoint-nya tidak boleh menggagalkan
-    # sinkron inti; kekosongan data terbaca jujur di blok
-    # ambientStrain.
     try:
         import ambient_strain_v2
         for (a, b) in rentang_seri:
@@ -461,12 +402,6 @@ def main():
                   ambient_strain_v2.ingest_bb_window(conn, a, b))
     except Exception as e:
         print(f"  (soft-fail bodyBattery reports: {str(e)[:120]})")
-    # Gelombang 3 Graph (D68-G, menggantikan pola D40): ingest
-    # seri detak jantung intraday untuk rentang target seri,
-    # termasuk tanda "jam menyala tapi detak tidak terbaca" yang
-    # kini disimpan ke hr_unreadable — bahan kartu Beban di luar
-    # olahraga (ambient_strain_v2). Soft-fail dengan pola yang
-    # sama: seri HR hanya bahan kartu informasional.
     try:
         import ambient_strain_v2
         for (a, b) in rentang_seri:
