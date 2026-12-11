@@ -9,15 +9,16 @@ Mengekspor 3 bundel pendamping lossless ke VAULT_R2 tanpa mengubah kontrak 16-bl
    `activityDetails` + `analisisPascaOlahraga` + `kecerdasanLari` + `kecerdasanIntermiten` (VO2Max per sesi, Garmin Training Load,
    Aerobic & Anaerobic TE, Running Power, Cadence, GCT, Stride Length, Vertical Oscillation, Vertical Ratio, HR Zones Z1-Z5,
    Banister TRIMP, Efficiency Factor EF, Aerobic Decoupling, pemulihan tidur & HRV malam berikutnya).
-3. `garmin_fr965_telemetry.json` — Telemetri performa asli Garmin Forerunner 965 via DI OAuth2 (`Training Readiness`, `VO2 Max`,
-   `Fitness Age`, `Training Status & Load Focus`, `Race Predictions 5K/10K/HM/FM`, `Lactate Threshold`, `Endurance & Hill Score`)
-   + tren VO2Max dari arsip `raw/` + salinan utuh seluruh 29 blok perhitungan ilmiah BioLab!
+3. `garmin_fr965_telemetry.json` — Telemetri performa asli Garmin Forerunner 965 via DI OAuth2 + Move IQ `Berkendara Motor`
+   (`dailyEvents` `CYCLING` non-olahraga -> 0 beban kardio) + salinan utuh seluruh 29 blok perhitungan ilmiah BioLab!
 """
 import json
 import statistics
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from cloud_move_iq_motor import collect_move_iq_motor_commute
 
 JKT = ZoneInfo("Asia/Jakarta")
 
@@ -71,7 +72,7 @@ def _fmt_race_sec(sec):
 
 def harvest_raw_garmin_archives(raw_dir: Path | None) -> dict:
     """Pindai seluruh berkas raw/index.jsonl untuk memanen field asli Garmin yang belum disimpan di SQLite."""
-    out = {"sleep_extra": {}, "daily_extra": {}, "activity_extra": {}, "vo2max_history": []}
+    out = {"sleep_extra": {}, "daily_extra": {}, "activity_extra": {}, "vo2max_history": [], "raw_dir": raw_dir}
     if not raw_dir or not (raw_dir / "index.jsonl").exists():
         return out
     vo2_by_date = {}
@@ -440,14 +441,16 @@ def build_sport_biomechanics_payload(conn, snap: dict, raw_harvest: dict | None 
 
 
 def collect_live_fr965_and_full_science(snap: dict, raw_harvest: dict | None = None, sess_dir: Path | None = None) -> dict:
-    """Tarik endpoint performa Garmin FR965 (bila sesi DI OAuth2 aktif) + kemas seluruh 29 blok ilmiah BioLab."""
+    """Tarik endpoint performa Garmin FR965 + Move IQ dailyEvents (Berkendara Motor) + kemas seluruh 29 blok ilmiah BioLab."""
     target_dt = str(snap.get("generatedForDate") or datetime.now(JKT).date().isoformat())
     fr965_live = {}
+    garmin_client = None
     if sess_dir and sess_dir.exists() and (sess_dir / "garmin_tokens.json").exists():
         try:
             from garminconnect import Garmin
             g = Garmin()
             g.login(str(sess_dir))
+            garmin_client = g
             for key, fn in (
                 ("training_readiness", lambda: g.get_training_readiness(target_dt)),
                 ("max_metrics_vo2", lambda: g.get_max_metrics(target_dt)),
@@ -467,10 +470,16 @@ def collect_live_fr965_and_full_science(snap: dict, raw_harvest: dict | None = N
         except Exception:
             pass
 
+    move_iq_motor = collect_move_iq_motor_commute(
+        target_dt=target_dt,
+        garmin_client=garmin_client,
+        raw_dir=(raw_harvest or {}).get("raw_dir"),
+        snap=snap,
+    )
+
     vo2_hist = (raw_harvest or {}).get("vo2max_history") or []
     latest_vo2 = vo2_hist[-1] if vo2_hist else None
 
-    # Format race predictions cleanly if returned
     rp = fr965_live.get("race_predictions")
     rp_clean = None
     if isinstance(rp, dict):
@@ -481,7 +490,6 @@ def collect_live_fr965_and_full_science(snap: dict, raw_harvest: dict | None = N
             "marathon": _fmt_race_sec(rp.get("timeMarathon")),
         }
 
-    # Preserve ALL 29 BioLab computed blocks losslessly (excluding bulky raw per-point series/tests)
     science_keys = (
         "kesiapan", "pelatihTidur", "bebanLatihan", "pitaHrv", "hrMalam", "kerataanMinggu",
         "keteraturanSirkadian", "kecerdasanIntermiten", "kecerdasanLari", "efisiensiTermalAqi",
@@ -496,12 +504,13 @@ def collect_live_fr965_and_full_science(snap: dict, raw_harvest: dict | None = N
     biolab_science["historyRange"] = (snap.get("layers") or {}).get("historyRange")
 
     return {
-        "schema_version": "1.8.2",
+        "schema_version": "1.8.3",
         "generated_at": datetime.now(JKT).isoformat(),
         "target_date": target_dt,
         "vo2max_latest_from_activities": latest_vo2,
         "vo2max_history": vo2_hist[-30:],
         "race_predictions_formatted": rp_clean,
+        "move_iq_motor_commute": move_iq_motor,
         "fr965_live_endpoints": fr965_live,
         "biolab_full_science": biolab_science,
     }
