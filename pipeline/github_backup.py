@@ -336,7 +336,10 @@ def dorong(mirror, target):
             return "belum-terkonfigurasi"
         env = {"GIT_ASKPASS": str(ASKPASS_PATH), "GIT_TERMINAL_PROMPT": "0"}
     git(["push", target, "main"], mirror, env=env)
-    git(["push", "--force", target, "state-lengkap"], mirror, env=env)
+    if os.environ.get("BIOLAB_STATE_PUSH") == "1":
+        git(["push", "--force", target, "state-lengkap"], mirror, env=env)
+    else:
+        print("INFO: push state-lengkap dinonaktifkan (default aman; set BIOLAB_STATE_PUSH=1 hanya setelah migrasi enkripsi age).")
     return "terkirim"
 
 def jalankan(args):
