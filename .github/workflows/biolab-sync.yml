@@ -25,6 +25,9 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: read
+
 concurrency:
   group: biolab-garmin-sync
   cancel-in-progress: false
@@ -53,9 +56,23 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r pipeline/requirements.txt
 
+      - name: Verify Python Syntax, Test Facades & <600-Line Warning Gate
+        run: |
+          python -m py_compile pipeline/github_backup.py pipeline/tests_hermetik.py pipeline/tests_pipeline.py pipeline/tests_report.py
+          echo "=== <600-line modular gate (warning) ==="
+          find pipeline -maxdepth 1 -name '*.py' -print0 | xargs -0 wc -l | awk '$1 > 600 && $2 != "total" { print "::warning file=" $2 "::File has " $1 " lines (>600)" }'
+          if [ -f "pipeline/config.json" ]; then
+            (cd pipeline && python tests_hermetik.py && python tests_pipeline.py && python tests_report.py)
+          else
+            echo "::warning::pipeline/config.json tidak tersedia di runner; pengujian hermetik penuh membutuhkan config.json dari vault."
+          fi
+
       - name: Execute BioLab R2 + Nexus Sync Pipeline
         env:
           TZ: Asia/Jakarta
+          INPUT_TRIGGER: ${{ github.event.inputs.trigger || 'otomatis' }}
+          INPUT_DAYS: ${{ github.event.inputs.days || '0' }}
+          INPUT_EXTRA_CMD: ${{ github.event.inputs.extra_cmd || '' }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -66,7 +83,4 @@ jobs:
           BIOLAB_SYNC_TOKEN: ${{ secrets.BIOLAB_SYNC_TOKEN }}
           GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
         run: |
-          TRIG="${{ github.event.inputs.trigger || 'otomatis' }}"
-          DAYS="${{ github.event.inputs.days || '0' }}"
-          EXTRA="${{ github.event.inputs.extra_cmd || '' }}"
-          python pipeline/cloud_r2_runner.py --trigger "$TRIG" --days "$DAYS" --extra-cmd "$EXTRA"
+          python pipeline/cloud_r2_runner.py --trigger "$INPUT_TRIGGER" --days "$INPUT_DAYS" --extra-cmd "$INPUT_EXTRA_CMD"
