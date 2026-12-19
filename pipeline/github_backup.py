@@ -41,13 +41,19 @@ NAMA_LEWATI_ISI = {"config.json", ".vault_key"}
 DIR_KECUALI = {"node_modules", "__pycache__", ".git", "raw", "vault", "audits",
                "blobs", "dist", "dist-cvm", ".space-build", ".bun-cache",
                ".staging", ".generated"}
+STATE_ALLOWLIST_FILES = (
+    "history.db", "series.db", "app.db",
+    "config.json", "snapshot.json", "tanda_terima_muat.json",
+    ".vault_key",
+)
 BERKAS_KECUALI = {"snapshot.json", "config.json", "tanda_terima_muat.json",
+                  "seedData.ts", "state-backup.tar.gz", "state-backup.tar.gz.age",
                   "laporan_terbaru.json", "sync_status.json",
                   "status_backup_github.json", "chat_context.json",
                   "code_manifest.json", "tool_integrity.json",
                   ".vault_key", ".github_backup.lock", "sync.lock",
                   "deploy.lock", "deploy_state.json"}
-AKHIR_KECUALI = (".db", ".db-wal", ".db-shm", ".pdf", ".pyc")
+AKHIR_KECUALI = (".db", ".db-wal", ".db-shm", ".pdf", ".pyc", ".log", ".zip", ".age")
 GITIGNORE_MIRROR = ("# State/biner hidup di cabang state-lengkap.\n"
                     "node_modules/\n*venv*/\n__pycache__/\n.tmp*/\n.staging/\ndist/\ndist-cvm/\n.space-build/\nblobs/\n*.db\n*.pdf\n"
                     "snapshot.json\nconfig.json\ntanda_terima_muat.json\nlaporan_terbaru.json\nsync_status.json\nstatus_backup_github.json\n"
@@ -183,32 +189,90 @@ def pecah_arsip(path, batas=BATAS_PECAH):
     path.unlink()
     return hasil
 
-def rakit_state(stage):
-    """Rakit isi state-lengkap di folder sementara terpisah (worktree
-    main tidak diganggu): (a) 3 basis data konsisten, (b) config +
-    snapshot + tanda terima + penunjuk & 3 PDF laporan, (c) kunci
-    brankas + set vault terbaru, (d) arsip raw, (e) skrip pulih."""
+def enkripsi_age(sumber_path, tujuan_path, public_key):
+    """WO-8.6: Enkripsi arsip state menggunakan CLI `age` ke penerima publik."""
+    pk = (public_key or "").strip()
+    if not pk.startswith("age1"):
+        raise ValueError("AGE_PUBLIC_KEY wajib diawali 'age1' (backup terenkripsi ditolak).")
+    age_bin = shutil.which("age")
+    if not age_bin:
+        raise RuntimeError("CLI 'age' tidak ditemukan di PATH.")
+    r = subprocess.run(
+        [age_bin, "-r", pk, "-o", str(tujuan_path), str(sumber_path)],
+        capture_output=True, text=True, timeout=TIMEOUT_GIT
+    )
+    if r.returncode != 0:
+        raise RuntimeError("age enkripsi gagal: " + (r.stderr or "")[-200:])
+
+
+def jalankan_gitleaks(target_dir):
+    """WO-8.6: Pindai gitleaks fail-closed sebelum komit/push bila CLI tersedia."""
+    gl_bin = shutil.which("gitleaks")
+    if not gl_bin:
+        return
+    r = subprocess.run(
+        [gl_bin, "detect", "--source", str(target_dir), "--no-git", "--no-banner", "--redact=100", "--exit-code", "1"],
+        capture_output=True, text=True, timeout=TIMEOUT_GIT
+    )
+    if r.returncode != 0:
+        raise TemuanToken("gitleaks mendeteksi potensi kredensial di berkas backup")
+
+
+def rakit_state(stage, age_public_key=None):
+    """WO-8.6: Rakit state-lengkap terenkripsi `age` penuh.
+    Tidak ada berkas plaintext `.vault_key`, `.db`, `config.json`, `seedData.ts`,
+    log, atau zip yang di-stage langsung ke branch git."""
+    pk = (age_public_key if age_public_key is not None else os.environ.get("AGE_PUBLIC_KEY", "")).strip()
+    if not pk:
+        raise ValueError("AGE_PUBLIC_KEY belum disetel; backup state-lengkap ditolak (fail-closed).")
     stage.mkdir(parents=True, exist_ok=True)
-    for nama in ("history.db", "series.db"):
-        salin_db_konsisten(HERE / nama, stage / nama)
-    salin_db_konsisten(SPACE / "app.db", stage / "app.db")
-    for nama in ("config.json", "snapshot.json", "tanda_terima_muat.json"):
-        shutil.copy2(HERE / nama, stage / nama)
-    folder_lap = HERE / "docs" / "laporan_contoh"
-    penunjuk = json.loads((folder_lap / "laporan_terbaru.json").read_text(encoding="utf-8"))
-    (stage / "laporan").mkdir(exist_ok=True)
-    shutil.copy2(folder_lap / "laporan_terbaru.json", stage / "laporan" / "laporan_terbaru.json")
-    for kunci in ("mingguan", "bulanan", "klinis"):
-        shutil.copy2(folder_lap / penunjuk[kunci]["berkas"], stage / "laporan" / penunjuk[kunci]["berkas"])
-    shutil.copy2(HERE / ".vault_key", stage / ".vault_key")
-    set_vault = sorted((HERE / "vault").glob("set-*"))
-    if set_vault:
-        shutil.copytree(set_vault[-1], stage / "vault_terbaru" / set_vault[-1].name)
-    with tarfile.open(stage / "raw_archive.tar.gz", "w:gz") as tar:
-        tar.add(HERE / "raw", arcname="raw")
-    pecah_arsip(stage / "raw_archive.tar.gz")
-    (stage / "pulihkan_penuh.sh").write_text(PULIHKAN_SH, encoding="utf-8")
-    os.chmod(stage / "pulihkan_penuh.sh", 0o755)
+    with tempfile.TemporaryDirectory(prefix="biolab-state-plain-") as plain_dir_str:
+        plain = Path(plain_dir_str)
+        for nama in ("history.db", "series.db"):
+            src = HERE / nama
+            if src.exists():
+                salin_db_konsisten(src, plain / nama)
+        app_db = SPACE / "app.db"
+        if app_db.exists():
+            salin_db_konsisten(app_db, plain / "app.db")
+        for nama in ("config.json", "snapshot.json", "tanda_terima_muat.json", ".vault_key"):
+            src = HERE / nama
+            if src.exists():
+                shutil.copy2(src, plain / nama)
+        folder_lap = HERE / "docs" / "laporan_contoh"
+        if (folder_lap / "laporan_terbaru.json").exists():
+            penunjuk = json.loads((folder_lap / "laporan_terbaru.json").read_text(encoding="utf-8"))
+            (plain / "laporan").mkdir(exist_ok=True)
+            shutil.copy2(folder_lap / "laporan_terbaru.json", plain / "laporan" / "laporan_terbaru.json")
+            for kunci in ("mingguan", "bulanan", "klinis"):
+                bf = folder_lap / penunjuk[kunci]["berkas"]
+                if bf.exists():
+                    shutil.copy2(bf, plain / "laporan" / penunjuk[kunci]["berkas"])
+        set_vault = sorted((HERE / "vault").glob("set-*")) if (HERE / "vault").exists() else []
+        if set_vault:
+            shutil.copytree(set_vault[-1], plain / "vault_terbaru" / set_vault[-1].name)
+        raw_dir = HERE / "raw"
+        if raw_dir.exists():
+            with tarfile.open(plain / "raw_archive.tar.gz", "w:gz") as tar:
+                tar.add(raw_dir, arcname="raw")
+        plain_tar = plain / "state-backup.tar.gz"
+        with tarfile.open(plain_tar, "w:gz") as tar:
+            for item in sorted(plain.iterdir()):
+                if item.name == plain_tar.name:
+                    continue
+                if item.name.endswith((".log", ".zip")) or item.name == "seedData.ts":
+                    continue
+                tar.add(item, arcname=item.name)
+        enc_path = stage / "state-backup.tar.gz.age"
+        enkripsi_age(plain_tar, enc_path, pk)
+    pecah_arsip(stage / "state-backup.tar.gz.age")
+    manifest = {
+        "format": "age-encrypted-tar-gz",
+        "encrypted": True,
+        "dibuatPada": datetime.now(JKT).isoformat(timespec="seconds"),
+        "catatan": "Dekripsi lokal dengan: age -d -i <kunci-privat.age> state-backup.tar.gz.age | tar -xzf -",
+    }
+    (stage / "state_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (stage / "CARA_DEPLOY_ULANG.md").write_text(CARA_MD, encoding="utf-8")
     return sum(1 for p in stage.rglob("*") if p.is_file())
 
@@ -312,6 +376,11 @@ def komit_state(mirror, stage):
         temuan = pindai_berkas([(stage / n, n) for n in nama])
         if temuan:
             raise TemuanToken("; ".join(temuan[:5]))
+        # WO-8.6: pastikan tidak ada file plaintext sensitif lolos ke stage git
+        terlarang = [n for n in nama if n.endswith((".db", ".db-wal", ".db-shm", ".vault_key", ".pdf", ".log", ".zip")) or Path(n).name in (".vault_key", "config.json", "seedData.ts")]
+        if terlarang:
+            raise TemuanToken("Berkas plaintext terlarang di state-lengkap: " + ", ".join(terlarang[:5]))
+        jalankan_gitleaks(stage)
         pohon = git(["write-tree"], mirror, env=env).stdout.strip()
         pesan = ("state-lengkap " + label_komit() + " "
                  + datetime.now(JKT).strftime("%Y-%m-%d %H:%M WIB"))
@@ -336,7 +405,12 @@ def dorong(mirror, target):
             return "belum-terkonfigurasi"
         env = {"GIT_ASKPASS": str(ASKPASS_PATH), "GIT_TERMINAL_PROMPT": "0"}
     git(["push", target, "main"], mirror, env=env)
-    git(["push", "--force", target, "state-lengkap"], mirror, env=env)
+    if os.environ.get("BIOLAB_STATE_PUSH") == "1":
+        if not os.environ.get("AGE_PUBLIC_KEY", "").strip().startswith("age1"):
+            raise RuntimeError("Push state-lengkap ditolak: AGE_PUBLIC_KEY wajib disetel (WO-8.6).")
+        git(["push", "--force", target, "state-lengkap"], mirror, env=env)
+    else:
+        print("INFO: push state-lengkap dinonaktifkan (default aman; set BIOLAB_STATE_PUSH=1 & AGE_PUBLIC_KEY).")
     return "terkirim"
 
 def jalankan(args):
@@ -358,8 +432,12 @@ def jalankan(args):
             hm, _ = komit_main(mirror)
             stage = Path(tempfile.mkdtemp(prefix="tests-hermetik-state-"))
             try:
-                rakit_state(stage)
-                hs = komit_state(mirror, stage)
+                if os.environ.get("AGE_PUBLIC_KEY", "").strip():
+                    rakit_state(stage)
+                    hs = komit_state(mirror, stage)
+                else:
+                    hs = None
+                    print("INFO: AGE_PUBLIC_KEY belum disetel; snapshot state-lengkap dilewati.")
             finally:
                 shutil.rmtree(stage, ignore_errors=True)
         except TemuanToken as e:
